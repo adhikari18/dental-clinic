@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #173B45;
+    --color-secondary: #7FAEAC;
+    --color-bg-soft: #F7F9F7;
+    --color-sand: #E8E3D9;
+    --color-charcoal: #263238;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #F7F9F7;
+    color: #263238;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* High-contrast visible keyboard focus ring for WCAG 2.2 AA compliance */
+  :focus-visible {
+    outline: 3px solid #173B45;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading), system-ui, sans-serif;
+    letter-spacing: -0.012em;
+    color: #173B45;
+  }
+
+  body {
+    font-family: var(--font-body), system-ui, sans-serif;
+    line-height: 1.65;
+    color: #263238;
+  }
+}
+
+/* Native accessible details/summary accordion marker reset */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
