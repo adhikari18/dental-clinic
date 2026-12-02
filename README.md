@@ -1,85 +1,68 @@
-# [Dental Clinic Name] — Modern, SEO-Optimized Dental Clinic Website
+# Dental Clinic Website Templates
 
-A complete, production-ready, WCAG 2.2 AA accessible, and Core Web Vitals–optimized dental practice website built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**.
+Five complete, SEO-friendly dental clinic websites built from the same content. Each template is a
+standalone Next.js 15 app in its own folder. Pick one, deploy that folder, and you have the full site.
 
----
+| Template | Folder | Style | Best for |
+| --- | --- | --- | --- |
+| **Editorial** (original) | [`templates/editorial`](templates/editorial) | Quiet magazine layout, deep teal + sand | Adults who want calm, unhurried care |
+| **Bright** | [`templates/bright`](templates/bright) | Friendly and rounded, sky blue + sunshine yellow | Families, kids, first-time patients |
+| **Clinical** | [`templates/clinical`](templates/clinical) | Modern medical, navy + sky blue, info-dense | Seniors, detail-oriented patients |
+| **Serene** | [`templates/serene`](templates/serene) | Boutique spa, serif type, teal + brass, arches | Cosmetic and smile-makeover patients |
+| **Bold** | [`templates/bold`](templates/bold) | Contemporary bento grids, ink + lime | Younger adults, busy professionals |
 
-## 1. Missing Clinic-Specific Information Audit (Update Before Launch)
+Every template includes the same pages: home, about, 20 treatment pages, services index, new patients,
+patient forms, insurance and financing, 8 blog articles, FAQ, contact with map, booking form with the
+`/api/appointment` route, thank-you, reviews, smile gallery, special offers, privacy, accessibility,
+terms, 404 and error pages, plus `sitemap.xml`, `robots.txt`, canonical URLs, Open Graph tags and JSON-LD
+(Dentist/LocalBusiness, Service, FAQPage, BlogPosting, BreadcrumbList).
 
-To adhere to strict clinical and SEO ethics, **no credentials, reviews, star ratings, or appointment slots have been fabricated**. All clinic-specific placeholders are isolated in **[`src/content/clinicConfig.ts`](file:///Users/ashokadhikari/Dental/Website/src/content/clinicConfig.ts)**:
+## Preview all templates
 
-1. **Practice Identity & NAP (`clinicConfig`)**:
-   - Replace `"[Dental Clinic Name]"`, `"[City]"`, `"[State]"`, `"[Neighborhood]"`, and `"[1200 Wellness Way, Suite 200]"` with the clinic's exact legal name and physical address matching your Google Business Profile.
-   - Replace `GeoCoordinates` (`latitude`, `longitude`) with exact practice coordinates.
-   - Replace `phoneDisplay`, `phoneHref`, and `email` with live practice numbers.
-2. **Dentist Credentials (`dentists` array in `src/content/clinicConfig.ts`)**:
-   - Replace the sample biography, dental school (`institution`), residency, and ADA/state association membership statuses with verified practitioner records.
-3. **Offered vs. Unoffered Dental Services (`src/content/servicesGeneralRestorative.ts` & `src/content/servicesCosmeticSpecialty.ts`)**:
-   - Every service includes an `isOffered: boolean` flag. If the clinic does **not** offer a specific treatment (for example, `same-day-crowns`, `pediatric-dentistry`, or `sedation-dentistry`), set `isOffered: false`. It will automatically be excluded from static route generation, navigation menus, internal links, and `sitemap.xml`.
-4. **Patient Testimonials & Smile Gallery (`src/content/clinicConfig.ts`)**:
-   - Replace the sample testimonial slots and case study cards exclusively with written, HIPAA-consented patient stories and photographs.
-5. **Special Offers & Insurance List (`src/content/clinicConfig.ts`)**:
-   - Verify active PPO insurance plans, In-House Membership pricing, and promotional terms before enabling.
-
----
-
-## 2. Content Editing Instructions (No UI Code Changes Needed)
-
-All content is decoupled from React components and lives in `src/content/`:
-
-- **Clinic Hours, Phone, Address, Insurance & Offers**: Edit [`src/content/clinicConfig.ts`](file:///Users/ashokadhikari/Dental/Website/src/content/clinicConfig.ts).
-- **Dentist & Team Profiles**: Edit the `dentists` and `teamMembers` arrays in [`src/content/clinicConfig.ts`](file:///Users/ashokadhikari/Dental/Website/src/content/clinicConfig.ts).
-- **General & Restorative Services**: Edit [`src/content/servicesGeneralRestorative.ts`](file:///Users/ashokadhikari/Dental/Website/src/content/servicesGeneralRestorative.ts).
-- **Cosmetic & Specialty Services**: Edit [`src/content/servicesCosmeticSpecialty.ts`](file:///Users/ashokadhikari/Dental/Website/src/content/servicesCosmeticSpecialty.ts).
-- **Educational Blog Articles**: Add or edit articles in [`src/content/blogPosts.ts`](file:///Users/ashokadhikari/Dental/Website/src/content/blogPosts.ts). Every article includes a `reviewerId` and `updatedAt` date for clinical review governance.
-
-After editing any content file, run `npm run validate` to verify that all internal links, metadata, and structured data remain 100% valid.
-
----
-
-## 3. Environment Configuration & Deployment Instructions
-
-### Local Development
 ```bash
-npm install
-npm run dev
+npm run dev        # dev servers for all five templates + the showcase page
+npm run preview    # production builds + the showcase page (builds on first run; `npm run build` refreshes them)
 ```
 
-### Automated Validation & Production Build
+- Showcase landing page: <http://localhost:3000> (uses the next free port if 3000 is busy)
+- Templates: Editorial `:3001`, Bright `:3002`, Clinical `:3003`, Serene `:3004`, Bold `:3005`
+
+The root has no dependencies. Each template installs its own (`npm run setup` installs all five).
+The showcase is a static page in [`showcase/`](showcase/index.html). To link it to deployed previews instead
+of localhost, fill in the `url` fields in the `TEMPLATES` list at the bottom of that file. It can then be
+hosted anywhere as plain static files.
+
+## Deploy one template
+
+Each folder under `templates/` has its own `package.json`, lockfile, `.env.example`, `.gitignore` and README.
+
+- **Azure Static Web Apps** (see [`infra/`](infra)): set `app_location` to `templates/<name>`, leave
+  `output_location` empty. Next.js runs in hybrid mode so the appointment API route works.
+- **Vercel / Netlify:** set the project's Root Directory to `templates/<name>`.
+- **Own repo:** copy `templates/<name>` out on its own; nothing references files outside it.
+
+## Editing content
+
+Content and logic that don't depend on the design are identical in every template:
+`src/content`, `src/lib`, `src/app/api`, `src/app/robots.ts`, `src/app/sitemap.ts`, `public/images`,
+`scripts/validate-site.ts`, `next.config.ts`, `.env.example`.
+
+Edit them in one template, then copy them to the rest:
+
 ```bash
-npm run typecheck   # Zero-error TypeScript check
-npm run validate    # Automated SEO, link, schema & accessibility validator
-npm run build       # Static / ISR production build
+npm run sync-content -- --from bright
 ```
 
-### Deploying to Vercel
-1. Copy `.env.example` to `.env.local` (or configure in Vercel Project Settings -> Environment Variables):
-   - `NEXT_PUBLIC_SITE_URL`: Your canonical production domain (e.g., `https://www.yourdentalclinic.com`)
-   - `NEXT_PUBLIC_GA4_MEASUREMENT_ID`: Google Analytics 4 ID (Optional)
-   - `NEXT_PUBLIC_GTM_ID`: Google Tag Manager ID (Optional)
-   - `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`: Google Search Console verification token
-   - `NEXT_PUBLIC_EXTERNAL_SCHEDULER_URL`: Live practice management booking link (e.g., NexHealth, LocalMed) if available
-   - `APPOINTMENT_WEBHOOK_URL`: Server-side webhook endpoint for appointment requests
-2. Push the repository to GitHub/GitLab and import into Vercel. Next.js 15 App Router routes, `sitemap.xml`, `robots.txt`, and 301 redirects in `next.config.ts` deploy automatically with zero extra configuration.
+Design files (components, home and services pages, `globals.css`, `tailwind.config.ts`, `layout.tsx`)
+differ per template and are never touched by the sync. Inside each template, `npm run validate` checks
+links, metadata and structured data, and `npm run build` produces the production build.
 
----
+## Root scripts
 
-## 4. Local SEO Launch Checklist
-
-- [ ] **NAP Consistency**: Verify that `name`, `address`, and `phoneDisplay` in `src/content/clinicConfig.ts` match your Google Business Profile character-for-character.
-- [ ] **Service Toggles**: Set `isOffered: false` on any treatment not performed at the clinic.
-- [ ] **Google Search Console**: Add `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and submit `https://yourdomain.com/sitemap.xml`.
-- [ ] **Google Business Profile Linking**: Update `urls.googleMapsDirections` and `urls.googleBusinessProfile` in `src/content/clinicConfig.ts` with your live Google Maps CID/Place URL.
-- [ ] **Rich Results Test**: Validate the deployed homepage, a service page, and a blog post in Google's Rich Results Test (`Dentist`, `LocalBusiness`, `MedicalWebPage`, `Service`, `FAQPage`, `BlogPosting`, `BreadcrumbList`).
-- [ ] **301 Redirects**: Add any legacy URLs from the clinic's old website to `redirects()` in `next.config.ts`.
-
----
-
-## 5. Testing & Validation Checklist
-
-- [x] **TypeScript Strict Mode**: `npm run typecheck` passes with 0 errors.
-- [x] **Static Generation**: All 43 public and dynamic routes compile cleanly as static HTML (`○` / `●`) with First Load JS ~102–108 kB.
-- [x] **Internal Link Integrity**: All 135+ static internal links and related service/blog cross-links verified by `scripts/validate-site.ts`.
-- [x] **WCAG 2.2 AA Accessibility**: Skip-to-content link, keyboard-accessible dropdowns and mobile drawer, native `<details>` FAQ accordions, explicit form `<label htmlFor>` bindings, `aria-invalid`/`role="alert"` validation, `prefers-reduced-motion` support, and high-contrast Deep Teal (`#173B45`) & Charcoal (`#263238`) color pairings.
-- [x] **Privacy & HIPAA Marketing Safeguards**: Appointment form restricts inputs to 6 non-PHI scheduling fields; `src/lib/analytics.ts` strips all PII/PHI from conversion events.
-
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | `next dev` in every template + showcase server |
+| `npm run preview` | Builds any template without a build, then `next start` in each + showcase |
+| `npm run build` | Production build of every template |
+| `npm run setup` | `npm install` in every template |
+| `npm run sync-content -- --from <name>` | Copy shared content/logic from one template to the others |

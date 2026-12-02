@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f5f9ff;
+    color: #1c2b3a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* High-contrast visible keyboard focus ring (WCAG 2.2 AA) */
+  :focus-visible {
+    outline: 3px solid #1e5aa8;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading), system-ui, sans-serif;
+    letter-spacing: -0.01em;
+    color: #163f78;
+  }
+
+  /* Slightly larger base text for comfortable reading at every age */
+  body {
+    font-family: var(--font-body), system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: #1c2b3a;
+  }
+}
+
+@layer components {
+  /* Soft organic blob used to frame photos */
+  .blob {
+    border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%;
+  }
+  .blob-alt {
+    border-radius: 58% 42% 40% 60% / 50% 58% 42% 50%;
+  }
+}
+
+/* Native accessible details/summary accordion marker reset */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}

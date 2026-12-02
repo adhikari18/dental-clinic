@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dental Website Templates — Showcase</title>
+  <meta name="description" content="Five complete, SEO-friendly dental clinic website templates. Pick one and deploy its folder." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Cpath d='M16 7.5c-2.8 0-4.2.9-5.6.9v5.8c0 4.8 2.3 9.6 3.7 9.6s.9-4.8 1.9-4.8.9 4.8 1.9 4.8 3.7-4.8 3.7-9.6V8.4c-1.4 0-2.8-.9-5.6-.9z' fill='%23fff'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --ink: #14181f;
+      --muted: #5b6472;
+      --line: #e5e7eb;
+      --bg: #f6f7f9;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0;
+      font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    header.top { padding: 64px 0 40px; }
+    .kicker { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; letter-spacing: -0.03em; margin: 12px 0 16px; }
+    .lede { max-width: 720px; font-size: 1.15rem; color: var(--muted); margin: 0; }
+    .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+    .facts li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 500; }
+
+    .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); padding-bottom: 72px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .2s, transform .2s; }
+    .card:hover { box-shadow: 0 24px 48px -28px rgba(20, 24, 31, .35); transform: translateY(-2px); }
+    .shots { position: relative; aspect-ratio: 16 / 10; background: #eef0f3; overflow: hidden; }
+    .shots img.desktop { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .shots img.mobile { position: absolute; right: 14px; top: 14px; width: 17%; height: auto; border-radius: 10px; border: 3px solid #fff; box-shadow: 0 12px 30px -10px rgba(0,0,0,.45); }
+    .body { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    h2 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
+    .tag { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #eef0f3; color: var(--muted); white-space: nowrap; }
+    .tag.orig { background: #e7f3f1; color: #1f5a55; }
+    p.desc { margin: 0; color: var(--muted); }
+    dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14px; }
+    dt { color: var(--muted); }
+    dd { margin: 0; font-weight: 500; }
+    .swatches { display: flex; gap: 6px; }
+    .swatches span { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(0,0,0,.08); }
+    .actions { margin-top: auto; padding-top: 8px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 12px; font-weight: 600; font-size: 14px; text-decoration: none; }
+    .btn.primary { background: var(--ink); color: #fff; }
+    .btn.primary:hover { background: #2a3140; }
+    .btn.ghost { border: 1px solid var(--line); }
+    .btn.ghost:hover { border-color: var(--ink); }
+    code { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: #f1f2f4; border-radius: 6px; padding: 2px 6px; }
+    .status { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #c7cbd1; }
+    .dot.up { background: #16a34a; }
+
+    section.how { background: #fff; border-top: 1px solid var(--line); padding: 56px 0 72px; }
+    section.how h2 { font-size: 1.8rem; }
+    .steps { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 24px; }
+    .step { border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+    .step h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .step p { margin: 0; color: var(--muted); font-size: 15px; }
+    :focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; border-radius: 8px; }
+    @media (prefers-reduced-motion: reduce) { .card, .card:hover { transition: none; transform: none; } }
+  </style>
+</head>
+<body>
+  <header class="top wrap">
+    <p class="kicker">Dental clinic website templates</p>
+    <h1>Five complete sites.<br />Pick one, deploy its folder.</h1>
+    <p class="lede">
+      Every template has the same pages and content: 20 treatment pages, 8 articles, booking, insurance, FAQ and
+      legal pages, plus structured data and a sitemap. Each one is a standalone Next.js app with its own layout,
+      typography and color system.
+    </p>
+    <ul class="facts">
+      <li>Next.js 15 · static pages</li>
+      <li>~103 kB shared JS</li>
+      <li>Self-hosted fonts</li>
+      <li>WCAG 2.2 AA focus &amp; motion</li>
+      <li>JSON-LD · sitemap · canonical URLs</li>
+    </ul>
+  </header>
+
+  <main class="wrap">
+    <div class="grid" id="templates"></div>
+  </main>
+
+  <section class="how" aria-labelledby="how-heading">
+    <div class="wrap">
+      <h2 id="how-heading">Preview &amp; deploy</h2>
+      <div class="steps">
+        <div class="step">
+          <h3>Preview all locally</h3>
+          <p>From the repository root run <code>npm run dev</code>. This page is served on port 3000 and each template on its own port (3001–3005).</p>
+        </div>
+        <div class="step">
+          <h3>Deploy one</h3>
+          <p>Point your host at a single folder, e.g. <code>templates/bright</code>. Each folder has its own <code>package.json</code>, lockfile and README.</p>
+        </div>
+        <div class="step">
+          <h3>Edit content once</h3>
+          <p>Update <code>src/content</code> in one template, then run <code>npm run sync-content -- --from &lt;name&gt;</code> to copy it to the others.</p>
+        </div>
+        <div class="step">
+          <h3>Link deployed previews</h3>
+          <p>Add each template's live URL to the <code>TEMPLATES</code> list at the bottom of this file. The links then point there instead of localhost.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Set `url` to a deployed address to link there; leave it empty to link to
+    // the local server on `port` (started by `npm run dev` at the repo root).
+    const TEMPLATES = [
+      {
+        id: "editorial",
+        name: "Editorial",
+        tag: "Original",
+        port: 3001,
+        url: "",
+        desc: "The original design. Quiet, magazine-style layout with full-bleed photography and numbered service rows.",
+        audience: "Adults who want calm, unhurried care",
+        fonts: "Plus Jakarta Sans + DM Sans",
+        colors: ["#173B45", "#7FAEAC", "#E8E3D9", "#F7F9F7"],
+      },
+      {
+        id: "bright",
+        name: "Bright",
+        tag: "Family",
+        port: 3002,
+        url: "",
+        desc: "Friendly and rounded, with sky blue and sunshine yellow. Quick-action cards and a “care for every age” section for kids, adults and seniors.",
+        audience: "Families, kids & first-time patients",
+        fonts: "Nunito + Nunito Sans",
+        colors: ["#1E5AA8", "#FFC94D", "#FF7A66", "#2BB58F"],
+      },
+      {
+        id: "clinical",
+        name: "Clinical",
+        tag: "Trust",
+        port: 3003,
+        url: "",
+        desc: "Modern medical look in navy and sky blue. Info bar with hours, trust strip, technology section and a sticky table of contents on treatment pages.",
+        audience: "Seniors & detail-oriented patients",
+        fonts: "Manrope + Inter",
+        colors: ["#0B3B6F", "#0EA5E9", "#0F9F6E", "#F5F8FC"],
+      },
+      {
+        id: "serene",
+        name: "Serene",
+        tag: "Boutique",
+        port: 3004,
+        url: "",
+        desc: "Spa-like and elegant. Serif headings, ivory, deep teal and brass, arch-shaped photos and a centered two-row header.",
+        audience: "Cosmetic & smile-makeover patients",
+        fonts: "Fraunces + Jost",
+        colors: ["#22423F", "#B08D57", "#E9E1D4", "#FAF7F2"],
+      },
+      {
+        id: "bold",
+        name: "Bold",
+        tag: "Contemporary",
+        port: 3005,
+        url: "",
+        desc: "High-contrast ink and lime with oversized type, bento-grid layouts, a floating pill nav and a scrolling service ribbon.",
+        audience: "Younger adults & busy professionals",
+        fonts: "Space Grotesk + Public Sans",
+        colors: ["#111827", "#B9F26B", "#ECEEE7", "#FFFFFF"],
+      },
+    ];
+
+    const host = location.hostname || "localhost";
+    const hrefFor = (t) => t.url || `http://${host}:${t.port}/`;
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    document.getElementById("templates").innerHTML = TEMPLATES.map((t) => `
+      <article class="card" aria-labelledby="t-${t.id}">
+        <a class="shots" href="${esc(hrefFor(t))}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img class="desktop" src="previews/${t.id}-desktop.webp" alt="" width="960" height="600" loading="lazy" />
+          <img class="mobile" src="previews/${t.id}-mobile.webp" alt="" width="195" height="422" loading="lazy" />
+        </a>
+        <div class="body">
+          <div class="title-row">
+            <h2 id="t-${t.id}">${esc(t.name)}</h2>
+            <span class="tag ${t.tag === "Original" ? "orig" : ""}">${esc(t.tag)}</span>
+          </div>
+          <p class="desc">${esc(t.desc)}</p>
+          <dl>
+            <dt>Best for</dt><dd>${esc(t.audience)}</dd>
+            <dt>Fonts</dt><dd>${esc(t.fonts)}</dd>
+            <dt>Folder</dt><dd><code>templates/${t.id}</code></dd>
+            <dt>Palette</dt><dd class="swatches">${t.colors.map((c) => `<span style="background:${c}" title="${c}"></span>`).join("")}</dd>
+          </dl>
+          <p class="status" data-status="${t.id}"><span class="dot"></span><span>${t.url ? "Deployed preview" : `Local: port ${t.port}`}</span></p>
+          <div class="actions">
+            <a class="btn primary" href="${esc(hrefFor(t))}" target="_blank" rel="noopener">Open ${esc(t.name)} ↗</a>
+            <a class="btn ghost" href="${esc(hrefFor(t))}services/dental-implants" target="_blank" rel="noopener">Sample service page</a>
+          </div>
+        </div>
+      </article>`).join("");
+
+    // Show a green dot when a local template server is reachable.
+    TEMPLATES.filter((t) => !t.url).forEach((t) => {
+      fetch(hrefFor(t), { mode: "no-cors", cache: "no-store" })
+        .then(() => {
+          const el = document.querySelector(`[data-status="${t.id}"]`);
+          el.querySelector(".dot").classList.add("up");
+          el.lastElementChild.textContent = `Running on port ${t.port}`;
+        })
+        .catch(() => {});
+    });
+  </script>
+</body>
+</html>
