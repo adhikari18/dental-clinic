@@ -8,13 +8,13 @@ export async function POST(request: Request) {
       phone,
       email,
       preferredDate,
-      patientType,
       appointmentReason,
+      notes,
     } = body;
 
-    if (!name || !phone || !email || !preferredDate || !appointmentReason) {
+    if (!name || !phone) {
       return NextResponse.json(
-        { error: "Missing required scheduling fields." },
+        { error: "Name and phone number are required." },
         { status: 400 }
       );
     }
@@ -30,8 +30,8 @@ export async function POST(request: Request) {
           phone,
           email,
           preferredDate,
-          patientType,
           appointmentReason,
+          notes,
           submittedAt: new Date().toISOString(),
         }),
       });
@@ -40,7 +40,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       ok: true,
       message:
-        "Appointment request received. Our coordinator will confirm your time shortly.",
+        "Appointment request received. Our coordinator will contact you shortly.",
     });
   } catch {
     return NextResponse.json(
@@ -49,4 +49,3 @@ export async function POST(request: Request) {
     );
   }
 }
-
