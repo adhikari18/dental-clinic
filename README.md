@@ -26,11 +26,41 @@ npm run preview    # production builds + the showcase page (builds on first run;
 
 - Showcase landing page: <http://localhost:3000> (uses the next free port if 3000 is busy)
 - Templates: Editorial `:3001`, Bright `:3002`, Clinical `:3003`, Serene `:3004`, Bold `:3005`
+  (a busy port is swapped for the next free one; the terminal and the showcase links show the actual ports)
 
 The root has no dependencies. Each template installs its own (`npm run setup` installs all five).
 The showcase is a static page in [`showcase/`](showcase/index.html). To link it to deployed previews instead
 of localhost, fill in the `url` fields in the `TEMPLATES` list at the bottom of that file. It can then be
 hosted anywhere as plain static files.
+
+## Deploy all five templates and the showcase to one Azure Static Web App
+
+The showcase is served at `/` and the templates at `/editorial/`, `/bright/`,
+`/clinical/`, `/serene/`, and `/bold/`. The combined deployment uses static
+Next.js exports and one managed Azure Function at `/api/appointment`.
+
+1. Create one Azure Static Web App with deployment source **Other**, or provision
+   one with [the Bicep template](infra/main.bicep).
+2. In the GitHub repository's **Settings → Secrets and variables → Actions**,
+   add the app's deployment token as the secret `AZURE_STATIC_WEB_APPS_API_TOKEN`
+   and its public HTTPS origin as the variable `AZURE_SITE_URL`. Use the Azure
+   default hostname or the final custom domain, without a path.
+3. In the Azure app settings, set `APPOINTMENT_WEBHOOK_URL` to the clinic's
+   booking webhook. Without it, the shared API returns an error and the form
+   tells the visitor to retry or call.
+4. Push to `main` or run **Deploy dental showcase to Azure** from GitHub Actions.
+   After deployment, open the showcase, follow each card, reload a nested page,
+   and verify a test booking reaches the webhook.
+
+To build the deployment artifact locally after installing template dependencies:
+
+```bash
+AZURE_SITE_URL=https://your-app.azurestaticapps.net npm run build:azure
+```
+
+The build writes `dist/`; [the workflow](.github/workflows/azure-static-web-app.yml)
+uploads it together with the managed Function in `api/`. The existing
+`npm run dev` and `npm run preview` commands still serve the standalone templates.
 
 ## Deploy one template
 

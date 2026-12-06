@@ -30,6 +30,7 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
   const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const validate = (): boolean => {
     const nextErrors: FormErrors = {};
@@ -51,13 +52,14 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
     if (!validate()) return;
 
     setIsSubmitting(true);
+    setSubmitError("");
 
     trackConversionEvent("appointment_form_submit", {
       ui_location: uiLocation,
     });
 
     try {
-      await fetch("/api/appointment", {
+      const response = await fetch("/api/appointment", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -69,11 +71,12 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
           notes,
         }),
       });
+      if (!response.ok) throw new Error("Appointment request failed");
+      router.push("/thank-you");
     } catch {
-      // Proceed to confirmation screen
+      setSubmitError("We couldn't send your request. Please try again or call the clinic.");
+      setIsSubmitting(false);
     }
-
-    router.push("/thank-you");
   };
 
   const todayIso = new Date().toISOString().split("T")[0];
@@ -286,6 +289,7 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
+      {submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
     </form>
   );
 }

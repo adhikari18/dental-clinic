@@ -11,14 +11,12 @@ import { clinicConfig } from "@/content/clinicConfig";
 
 const headingFont = Nunito({
   subsets: ["latin"],
-  weight: ["700", "800"],
   variable: "--font-heading",
   display: "swap",
 });
 
 const bodyFont = Nunito_Sans({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
   variable: "--font-body",
   display: "swap",
 });

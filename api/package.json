@@ -1,0 +1,7 @@
+{
+  "name": "dental-showcase-api",
+  "private": true,
+  "main": "appointment.js",
+  "engines": { "node": "22.x" },
+  "dependencies": { "@azure/functions": "4.17.1" }
+}

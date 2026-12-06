@@ -11,7 +11,6 @@ import { clinicConfig } from "@/content/clinicConfig";
 
 const headingFont = Fraunces({
   subsets: ["latin"],
-  weight: ["400", "500"],
   style: ["normal", "italic"],
   variable: "--font-heading",
   display: "swap",
@@ -19,7 +18,6 @@ const headingFont = Fraunces({
 
 const bodyFont = Jost({
   subsets: ["latin"],
-  weight: ["400", "500"],
   variable: "--font-body",
   display: "swap",
 });

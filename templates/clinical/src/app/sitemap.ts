@@ -4,6 +4,8 @@ import { allOfferedServices } from "@/content/services";
 import { blogArticles } from "@/content/blogPosts";
 import { specialOffers, testimonials, smileGalleryCases } from "@/content/clinicConfig";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = clinicConfig.urls.siteUrl.replace(/\/$/, "");
   const lastModified = new Date("2026-10-20");

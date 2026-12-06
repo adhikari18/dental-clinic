@@ -3,6 +3,9 @@
  * Helper for working with all templates at once. No dependencies.
  *
  *   node scripts/templates.mjs dev                 # next dev for every template + showcase on :3000
+ *
+ * Preferred ports are 3000 (showcase) and 3001-3005 (templates). Any that are busy
+ * are swapped for the next free port, and the showcase reads the final ports from /ports.json.
  *   node scripts/templates.mjs preview             # build (if needed) + next start for every template + showcase
  *   node scripts/templates.mjs build               # production build of every template
  *   node scripts/templates.mjs setup               # npm install in every template
@@ -12,6 +15,7 @@
  */
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
+import { createServer as createNetServer } from "node:net";
 import { cpSync, existsSync, readFileSync, rmSync, statSync } from "node:fs";
 import { extname, join, normalize, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -63,11 +67,43 @@ async function ensureInstalled(t, i) {
   }
 }
 
-function serveShowcase() {
+/** Resolves to `port` if nothing is listening on it, otherwise the next free port not in `skip`. */
+function freePort(port, skip) {
+  return new Promise((res) => {
+    if (skip.has(port)) return res(freePort(port + 1, skip));
+    const probe = createNetServer();
+    probe.once("error", () => res(freePort(port + 1, skip)));
+    probe.once("listening", () => probe.close(() => res(port)));
+    probe.listen(port);
+  });
+}
+
+/** Assigns each template (and the showcase) a free port. Free preferred ports are kept; only busy ones move. */
+async function assignPorts() {
+  const preferred = new Set([SHOWCASE_PORT, ...TEMPLATES.map((t) => t.port)]);
+  const busy = [];
+  for (const t of TEMPLATES) if ((await freePort(t.port, new Set())) !== t.port) busy.push(t);
+  const used = new Set([...preferred]);
+  for (const t of busy) {
+    const from = t.port;
+    t.port = await freePort(from, used);
+    used.add(t.port);
+    console.log(`  Port ${from} is busy; ${t.name} will use ${t.port}.`);
+  }
+  const showcasePort = (await freePort(SHOWCASE_PORT, new Set())) === SHOWCASE_PORT ? SHOWCASE_PORT : await freePort(SHOWCASE_PORT, used);
+  if (showcasePort !== SHOWCASE_PORT) console.log(`  Port ${SHOWCASE_PORT} is busy; the showcase will use ${showcasePort}.`);
+  return showcasePort;
+}
+
+function serveShowcase(port) {
   const base = join(root, "showcase");
   const types = { ".html": "text/html; charset=utf-8", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".css": "text/css", ".js": "text/javascript" };
+  const ports = JSON.stringify(Object.fromEntries(TEMPLATES.map((t) => [t.name, t.port])));
   const server = createServer((req, res) => {
     const url = decodeURIComponent((req.url || "/").split("?")[0]);
+    if (url === "/ports.json") {
+      return res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" }).end(ports);
+    }
     let file = normalize(join(base, url));
     if (!file.startsWith(base)) return res.writeHead(403).end();
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
@@ -75,16 +111,7 @@ function serveShowcase() {
     res.writeHead(200, { "Content-Type": types[extname(file)] || "application/octet-stream" });
     res.end(readFileSync(file));
   });
-  // Fall back to the next free port if 3000 is taken (skipping template ports).
-  const taken = new Set(TEMPLATES.map((t) => t.port));
-  let port = SHOWCASE_PORT;
-  server.on("error", (err) => {
-    if (err.code !== "EADDRINUSE" || port > SHOWCASE_PORT + 20) throw err;
-    do port++; while (taken.has(port));
-    server.listen(port);
-  });
   server.on("listening", () => {
-    if (port !== SHOWCASE_PORT) console.log(`\n  Port ${SHOWCASE_PORT} is busy; using ${port} for the showcase.`);
     console.log(`\n  Showcase:  http://localhost:${port}\n`);
     TEMPLATES.forEach((t) => console.log(`  ${t.name.padEnd(10)} http://localhost:${t.port}`));
     console.log("");
@@ -92,7 +119,8 @@ function serveShowcase() {
   server.listen(port);
 }
 
-function startAll(mode) {
+async function startAll(mode) {
+  const showcasePort = await assignPorts();
   const children = TEMPLATES.map((t, i) => {
     // Run the template's own next binary directly so signals reach it (npx adds a wrapper process).
     const bin = process.platform === "win32" ? "npx" : join(dir(t), "node_modules", ".bin", "next");
@@ -117,7 +145,7 @@ function startAll(mode) {
     console.error(err);
     process.exit(1);
   });
-  serveShowcase();
+  serveShowcase(showcasePort);
 }
 
 function sync(from) {
@@ -144,14 +172,14 @@ try {
   switch (cmd) {
     case "dev":
       await Promise.all(TEMPLATES.map(ensureInstalled));
-      startAll("dev");
+      await startAll("dev");
       break;
     case "preview":
       for (const [i, t] of TEMPLATES.entries()) {
         await ensureInstalled(t, i);
         if (!existsSync(join(dir(t), ".next", "BUILD_ID"))) await run("npx", ["next", "build"], dir(t), prefix(t, i));
       }
-      startAll("start");
+      await startAll("start");
       break;
     case "build":
       for (const [i, t] of TEMPLATES.entries()) {

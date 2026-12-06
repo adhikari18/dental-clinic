@@ -11,14 +11,12 @@ import { clinicConfig } from "@/content/clinicConfig";
 
 const headingFont = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["500", "700"],
   variable: "--font-heading",
   display: "swap",
 });
 
 const bodyFont = Public_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-body",
   display: "swap",
 });

@@ -60,5 +60,14 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+const basePath = process.env.DENTAL_EXPORT_BASE_PATH;
+
+export default basePath
+  ? {
+      output: "export",
+      basePath,
+      trailingSlash: true,
+      images: { unoptimized: true },
+    } satisfies NextConfig
+  : nextConfig;
 
