@@ -50,7 +50,7 @@ Next.js exports and one managed Azure Function at `/api/appointment`.
 3. In the Azure app settings, set `APPOINTMENT_WEBHOOK_URL` to the clinic's
    booking webhook. Without it, the shared API returns an error and the form
    tells the visitor to retry or call.
-4. Push to `main` or run **Deploy dental showcase to Azure** from GitHub Actions.
+4. Push to `main` or run **Azure Static Web Apps CI/CD** from GitHub Actions.
    After deployment, open the showcase, follow each card, reload a nested page,
    and verify a test booking reaches the webhook.
 
