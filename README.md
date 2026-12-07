@@ -39,12 +39,14 @@ The showcase is served at `/` and the templates at `/editorial/`, `/bright/`,
 `/clinical/`, `/serene/`, and `/bold/`. The combined deployment uses static
 Next.js exports and one managed Azure Function at `/api/appointment`.
 
-1. Create one Azure Static Web App with deployment source **Other**, or provision
-   one with [the Bicep template](infra/main.bicep).
+1. This repository deploys to the GitHub-connected `dental-showcase` Static
+   Web App. Keep the Azure-generated workflow filename in place because Azure
+   uses it to identify the app during GitHub OIDC authentication.
 2. In the GitHub repository's **Settings → Secrets and variables → Actions**,
-   add the app's deployment token as the secret `AZURE_STATIC_WEB_APPS_API_TOKEN`
-   and its public HTTPS origin as the variable `AZURE_SITE_URL`. Use the Azure
-   default hostname or the final custom domain, without a path.
+   keep the app's deployment token in the secret
+   `AZURE_STATIC_WEB_APPS_API_TOKEN_KIND_ISLAND_0DD62CB10`. The workflow defaults
+   to the Azure hostname. Set the optional `AZURE_SITE_URL` variable to override
+   it with your public HTTPS origin, without a path.
 3. In the Azure app settings, set `APPOINTMENT_WEBHOOK_URL` to the clinic's
    booking webhook. Without it, the shared API returns an error and the form
    tells the visitor to retry or call.
@@ -58,7 +60,7 @@ To build the deployment artifact locally after installing template dependencies:
 AZURE_SITE_URL=https://your-app.azurestaticapps.net npm run build:azure
 ```
 
-The build writes `dist/`; [the workflow](.github/workflows/azure-static-web-app.yml)
+The build writes `dist/`; [the workflow](.github/workflows/azure-static-web-apps-kind-island-0dd62cb10.yml)
 uploads it together with the managed Function in `api/`. The existing
 `npm run dev` and `npm run preview` commands still serve the standalone templates.
 
