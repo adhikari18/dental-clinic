@@ -17,7 +17,7 @@ import { spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { createServer as createNetServer } from "node:net";
 import { cpSync, existsSync, readFileSync, rmSync, statSync } from "node:fs";
-import { extname, join, normalize, resolve, dirname } from "node:path";
+import { basename, extname, join, normalize, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -45,6 +45,8 @@ const SHARED_PATHS = [
   "next.config.ts",
   ".env.example",
 ];
+
+const API_SHARED_FILE = "src/lib/appointmentRequest.mjs";
 
 const dir = (t) => join(root, "templates", t.name);
 const colors = [36, 33, 34, 35, 32, 31];
@@ -164,7 +166,10 @@ function sync(from) {
     }
     console.log(`  synced ${source.name} → ${t.name}`);
   }
-  console.log(`\nCopied: ${SHARED_PATHS.join(", ")}`);
+  // The Azure Function in /api runs the same appointment handler as the templates.
+  cpSync(join(dir(source), API_SHARED_FILE), join(root, "api", basename(API_SHARED_FILE)));
+  console.log(`  synced ${source.name} → api`);
+  console.log(`\nCopied: ${SHARED_PATHS.join(", ")}, ${API_SHARED_FILE} → api/`);
 }
 
 const [cmd, ...rest] = process.argv.slice(2);

@@ -8,6 +8,7 @@
     "build": "node scripts/templates.mjs build",
     "build:azure": "node scripts/build-azure.mjs",
     "setup": "node scripts/templates.mjs setup",
-    "sync-content": "node scripts/templates.mjs sync"
+    "sync-content": "node scripts/templates.mjs sync",
+    "test": "node --test scripts/*.test.mjs"
   }
 }

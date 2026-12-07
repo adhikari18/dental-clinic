@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { basename, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,6 +10,16 @@ const imageWidths = [320, 480, 640, 768, 896, 1200, 1376];
 const origin = new URL(process.env.AZURE_SITE_URL || "");
 if (!["http:", "https:"].includes(origin.protocol) || origin.href !== origin.origin + "/") {
   throw new Error("AZURE_SITE_URL must be the public site origin without a path.");
+}
+
+// /api deploys straight from the repo, so its copy of the shared appointment handler
+// must match the templates' copy (`npm run sync-content` refreshes it).
+const handlerFile = "src/lib/appointmentRequest.mjs";
+const apiHandler = readFileSync(join(root, "api/appointmentRequest.mjs"), "utf8");
+for (const name of templates) {
+  if (readFileSync(join(root, "templates", name, handlerFile), "utf8") !== apiHandler) {
+    throw new Error(`api/appointmentRequest.mjs differs from templates/${name}/${handlerFile}. Run \`npm run sync-content\`.`);
+  }
 }
 
 const work = mkdtempSync(join(root, ".azure-build-"));

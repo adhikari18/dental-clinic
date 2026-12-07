@@ -4,6 +4,7 @@ import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, AlertCircle } from "lucide-react";
 import { trackConversionEvent } from "@/lib/analytics";
+import { FIELD_LIMITS } from "@/lib/appointmentRequest.mjs";
 
 interface FormErrors {
   name?: string;
@@ -54,10 +55,6 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
     setIsSubmitting(true);
     setSubmitError("");
 
-    trackConversionEvent("appointment_form_submit", {
-      ui_location: uiLocation,
-    });
-
     try {
       const response = await fetch("/api/appointment", {
         method: "POST",
@@ -71,10 +68,20 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
           notes,
         }),
       });
-      if (!response.ok) throw new Error("Appointment request failed");
+      if (!response.ok) {
+        const data: { error?: unknown } | null = await response.json().catch(() => null);
+        throw new Error(typeof data?.error === "string" ? data.error : "");
+      }
+      // Count the conversion only once the clinic has actually received the request.
+      trackConversionEvent("appointment_form_submit", {
+        ui_location: uiLocation,
+      });
       router.push("/thank-you");
-    } catch {
-      setSubmitError("We couldn't send your request. Please try again or call the clinic.");
+    } catch (error) {
+      setSubmitError(
+        (error instanceof Error && error.message) ||
+          "We couldn't send your request. Please try again or call the clinic."
+      );
       setIsSubmitting(false);
     }
   };
@@ -167,6 +174,7 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
           <input
             id="patient-name"
             name="name"
+            maxLength={FIELD_LIMITS.name}
             type="text"
             required
             autoComplete="name"
@@ -200,6 +208,7 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
             <input
               id="patient-phone"
               name="phone"
+              maxLength={FIELD_LIMITS.phone}
               type="tel"
               required
               autoComplete="tel"
@@ -232,6 +241,7 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
             <input
               id="patient-email"
               name="email"
+              maxLength={FIELD_LIMITS.email}
               type="email"
               autoComplete="email"
               value={email}
@@ -270,6 +280,7 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
           <input
             id="patient-notes"
             name="notes"
+            maxLength={FIELD_LIMITS.notes}
             type="text"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}

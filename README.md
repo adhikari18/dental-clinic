@@ -85,6 +85,10 @@ Edit them in one template, then copy them to the rest:
 npm run sync-content -- --from bright
 ```
 
+The sync also copies `src/lib/appointmentRequest.mjs` to `api/`. That file holds the appointment
+validation and webhook delivery, and both the Next.js route and the Azure Function use it.
+`npm run build:azure` stops if the `api/` copy differs from the templates' copy.
+
 Design files (components, home and services pages, `globals.css`, `tailwind.config.ts`, `layout.tsx`)
 differ per template and are never touched by the sync. Inside each template, `npm run validate` checks
 links, metadata and structured data, and `npm run build` produces the production build.
@@ -97,4 +101,5 @@ links, metadata and structured data, and `npm run build` produces the production
 | `npm run preview` | Builds any template without a build, then `next start` in each + showcase |
 | `npm run build` | Production build of every template |
 | `npm run setup` | `npm install` in every template |
-| `npm run sync-content -- --from <name>` | Copy shared content/logic from one template to the others |
+| `npm run sync-content -- --from <name>` | Copy shared content/logic from one template to the others and to `api/` |
+| `npm test` | Tests for the appointment request handler (Node's built-in test runner, no install needed) |

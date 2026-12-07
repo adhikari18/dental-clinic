@@ -22,6 +22,8 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: templates/*/package-lock.json
+      - name: Test the appointment handler
+        run: npm test
       - name: Install template dependencies
         run: |
           for template in editorial bright clinical serene bold; do
