@@ -28,7 +28,7 @@ jobs:
           done
       - name: Build the combined site
         env:
-          AZURE_SITE_URL: ${{ vars.AZURE_SITE_URL }}
+          AZURE_SITE_URL: ${{ vars.AZURE_SITE_URL || 'https://kind-island-0dd62cb10.6.azurestaticapps.net' }}
         run: npm run build:azure
       - name: Deploy site and appointment API
         uses: Azure/static-web-apps-deploy@v1
