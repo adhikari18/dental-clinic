@@ -64,13 +64,11 @@ try {
     "",
   ].join("\n"));
   writeFileSync(join(output, "staticwebapp.config.json"), JSON.stringify({
-    routes: templates.flatMap((name) => Object.entries(aliases).flatMap(([from, to]) =>
-      ["", "/"].map((suffix) => ({
-        route: `/${name}${from}${suffix}`,
-        redirect: `/${name}${to}/`,
-        statusCode: 301,
-      })),
-    )),
+    routes: templates.flatMap((name) => Object.entries(aliases).map(([from, to]) => ({
+      route: `/${name}${from}`,
+      redirect: `/${name}${to}/`,
+      statusCode: 301,
+    }))),
     globalHeaders: {
       "X-Content-Type-Options": "nosniff",
       "Referrer-Policy": "strict-origin-when-cross-origin",
