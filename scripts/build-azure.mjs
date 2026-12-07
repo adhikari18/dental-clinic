@@ -1,10 +1,12 @@
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { basename, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const templates = ["editorial", "bright", "clinical", "serene", "bold"];
+const imageWidths = [320, 480, 640, 768, 896, 1200, 1376];
 const origin = new URL(process.env.AZURE_SITE_URL || "");
 if (!["http:", "https:"].includes(origin.protocol) || origin.href !== origin.origin + "/") {
   throw new Error("AZURE_SITE_URL must be the public site origin without a path.");
@@ -23,7 +25,27 @@ const aliases = {
 try {
   cpSync(join(root, "showcase"), output, { recursive: true });
   // Local image URLs are shared by all five templates.
-  cpSync(join(root, "templates/editorial/public/images"), join(output, "images"), { recursive: true });
+  const editorial = join(root, "templates/editorial");
+  const imageSource = join(editorial, "public/images");
+  cpSync(imageSource, join(output, "images"), { recursive: true });
+
+  // Azure serves static files, so resize each shared JPEG once before export.
+  const sharp = createRequire(join(editorial, "package.json"))("sharp");
+  const responsiveImages = join(output, "images/responsive");
+  mkdirSync(responsiveImages);
+  const imageNames = {};
+  for (const filename of readdirSync(imageSource)) {
+    if (!/^[a-z0-9-]+\.jpg$/.test(filename)) continue;
+    const name = basename(filename, ".jpg");
+    imageNames[`/images/${filename}`] = name;
+    for (const width of imageWidths) {
+      await sharp(join(imageSource, filename))
+        .autoOrient()
+        .resize({ width })
+        .webp({ quality: 72 })
+        .toFile(join(responsiveImages, `${name}-${width}.webp`));
+    }
+  }
 
   for (const name of templates) {
     const template = join(root, "templates", name);
@@ -39,6 +61,14 @@ try {
     }
     // Next and its build plugins resolve from the installed template dependencies.
     symlinkSync(join(template, "node_modules"), join(project, "node_modules"), "junction");
+    writeFileSync(join(project, "azure-image-loader.js"), `
+const images = ${JSON.stringify(imageNames)};
+
+export default function imageLoader({ src, width }) {
+  const name = images[src];
+  return typeof name === "string" ? \`/images/responsive/\${name}-\${width}.webp\` : src;
+}
+`);
 
     console.log(`Building /${name}/`);
     const result = spawnSync(process.execPath, [next, "build"], {

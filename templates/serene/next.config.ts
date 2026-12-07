@@ -67,7 +67,12 @@ export default basePath
       output: "export",
       basePath,
       trailingSlash: true,
-      images: { unoptimized: true },
+      images: {
+        loader: "custom",
+        loaderFile: "./azure-image-loader.js",
+        deviceSizes: [320, 480, 640, 768, 896, 1200, 1376],
+        imageSizes: [],
+      },
     } satisfies NextConfig
   : nextConfig;
 
