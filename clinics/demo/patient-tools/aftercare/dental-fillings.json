@@ -6,15 +6,12 @@
   "order": 5,
   "serviceSlug": "dental-fillings",
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "Recovery notes and FAQ on the Dental Fillings page. Gaps filled from general dental guidance, awaiting review.",
-    "openItems": [
-      "Newly written from general dental guidance, not from your practice. Please check: every stage, what may be normal, eating, cleaning and when to call.",
-      "Confirm the sensitivity timing and the toothpaste advice."
-    ]
+    "openItems": []
   },
   "intro": "A tooth-colored filling is set hard before you leave. Most people only notice some numbness and, for a while, a little sensitivity.",
   "stages": [

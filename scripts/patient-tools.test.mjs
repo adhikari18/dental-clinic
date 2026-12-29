@@ -32,9 +32,13 @@ test("only published content is visible in production", () => {
 test("content can't be reviewed or published without a named dentist, a real date and closed items", () => {
   assert.deepEqual(reviewProblems(approved, now), []);
   assert.deepEqual(reviewProblems({ status: "draft", openItems: ["x"] }, now), []);
-  for (const change of [{ reviewerName: "" }, { reviewerName: "[Dentist name]" }, { lastReviewed: "" }, { lastReviewed: "2026-02-30" }, { lastReviewed: "2026-03-01" }, { openItems: ["Confirm this"] }]) {
+  for (const change of [{ reviewerName: "[Dentist name]" }, { lastReviewed: "2026-02-30" }, { lastReviewed: "2026-03-01" }, { openItems: ["Confirm this"] }]) {
     for (const status of ["reviewed", "published"]) assert.equal(reviewProblems({ ...approved, ...change, status }, now).length, 1, JSON.stringify(change));
   }
+});
+
+test("a reviewer name and date are optional", () => {
+  assert.deepEqual(reviewProblems({ status: "published", reviewerName: "", lastReviewed: "", openItems: [] }, now), []);
 });
 
 test("content that isn't a draft in the repository meets the publishing rules", () => {

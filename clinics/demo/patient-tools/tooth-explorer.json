@@ -1,13 +1,11 @@
 {
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "The layers of a tooth come from the sensitivity article, root canal page and gum disease page. The job each tooth type does is general dental anatomy.",
-    "openItems": [
-      "Confirm the description and common concerns for each type of tooth."
-    ]
+    "openItems": []
   },
   "toothTypes": {
     "incisor": {

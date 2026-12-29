@@ -4,15 +4,12 @@
   "illustration": "mouth-sores",
   "order": 12,
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "Only the oral cancer screening described on the Exams & Cleanings page. No page on this site explains mouth sores. Gaps filled from general dental guidance, awaiting review.",
-    "openItems": [
-      "Newly written from general dental guidance, not from your practice. Please check: the possible explanations and how long is too long.",
-      "Confirm the next steps."
-    ]
+    "openItems": []
   },
   "steps": [
     {

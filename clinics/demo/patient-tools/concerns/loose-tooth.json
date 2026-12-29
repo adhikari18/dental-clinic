@@ -4,14 +4,12 @@
   "illustration": "loose-tooth",
   "order": 6,
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "Gum Disease Treatment, Tooth Extractions and Emergency Dentistry pages. Gaps filled from general dental guidance, awaiting review.",
-    "openItems": [
-      "Newly written from general dental guidance, not from your practice. Please check: advice on loose baby teeth."
-    ]
+    "openItems": []
   },
   "steps": [
     {

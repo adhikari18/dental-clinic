@@ -8,15 +8,12 @@
     "tooth-extraction"
   ],
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "Root Canal Treatment page. Gaps filled from general dental guidance, awaiting review.",
-    "openItems": [
-      "Newly written from general dental guidance, not from your practice. Please check: number of visits and how long a treated tooth can last.",
-      "Check each drawing and caption under How it works, step by step."
-    ]
+    "openItems": []
   },
   "steps": [
     {

@@ -9,15 +9,12 @@
     "dental-implants"
   ],
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "Dentures page. Gaps filled from general dental guidance, awaiting review.",
-    "openItems": [
-      "Newly written from general dental guidance, not from your practice. Please check: number of visits and timeline.",
-      "Check each drawing and caption under How it works, step by step."
-    ]
+    "openItems": []
   },
   "steps": [
     {

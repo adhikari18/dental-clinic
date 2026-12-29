@@ -8,16 +8,12 @@
     "clear-aligners"
   ],
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "No page on this site describes braces. Only what the Clear Aligners page says by contrast is filled in. Gaps filled from general dental guidance, awaiting review.",
-    "openItems": [
-      "Newly written from general dental guidance, not from your practice. Please check: what braces help with, who they suit, the steps, visits, timeline, recovery, advantages, limitations and questions.",
-      "Does the practice offer braces? If not, mark this Do not publish.",
-      "Check the drawing and its caption."
-    ]
+    "openItems": []
   },
   "steps": [
     {

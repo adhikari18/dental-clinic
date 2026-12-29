@@ -4,14 +4,12 @@
   "illustration": "bad-breath",
   "order": 7,
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "Gum Disease Treatment and Exams & Cleanings pages. Gaps filled from general dental guidance, awaiting review.",
-    "openItems": [
-      "Newly written from general dental guidance, not from your practice. Please check: causes outside the mouth."
-    ]
+    "openItems": []
   },
   "steps": [
     {

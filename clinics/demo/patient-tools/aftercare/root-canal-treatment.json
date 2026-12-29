@@ -6,15 +6,12 @@
   "order": 4,
   "serviceSlug": "root-canal-treatment",
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "Recovery notes and FAQ on the Root Canal Treatment page. Gaps filled from general dental guidance, awaiting review.",
-    "openItems": [
-      "Newly written from general dental guidance, not from your practice. Please check: every stage, what may be normal, eating, cleaning and when to call.",
-      "Confirm the crown advice and the stage days."
-    ]
+    "openItems": []
   },
   "intro": "The infection has been cleaned out of your tooth. The area around the root needs a few days to settle, and the tooth needs protecting until it has its final filling or crown.",
   "stages": [

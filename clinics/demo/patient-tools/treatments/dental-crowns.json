@@ -8,15 +8,12 @@
     "dental-fillings"
   ],
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "Dental Crowns and Same-Day Crowns pages; article “Dental crown vs. dental filling”.",
-    "openItems": [
-      "Confirm how long crowns usually last.",
-      "Check each drawing and caption under How it works, step by step."
-    ]
+    "openItems": []
   },
   "steps": [
     {

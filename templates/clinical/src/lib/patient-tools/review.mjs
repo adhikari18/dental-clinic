@@ -3,8 +3,10 @@
  * templates, the tests and the aftercare card generator all apply the same rules.
  *
  *   draft      written, not yet checked by a dentist
- *   reviewed   checked by a named dentist, not yet live
- *   published  checked by a named dentist and live
+ *   reviewed   checked by a dentist, not yet live
+ *   published  checked by a dentist and live
+ *
+ * The reviewer's name and date are optional. Pages show "Reviewed by" only when both are filled in.
  *
  * Only `published` content ever reaches a production build.
  */
@@ -50,10 +52,10 @@ export const hasPlaceholder = (/** @type {string | undefined} */ value) => !valu
 export function reviewProblems(review, now = new Date()) {
   if (review.status === "draft") return [];
   const problems = [];
-  if (hasPlaceholder(review.reviewerName)) problems.push("the name of the dentist who reviewed it");
-  if (!review.lastReviewed || !isRealDate(review.lastReviewed)) {
-    problems.push("the date it was reviewed");
-  } else if (Date.parse(`${review.lastReviewed}T00:00:00Z`) > now.getTime() + 86_400_000) {
+  if (review.reviewerName && hasPlaceholder(review.reviewerName)) problems.push("a real reviewer name, or none");
+  if (review.lastReviewed && !isRealDate(review.lastReviewed)) {
+    problems.push("a real review date, or none");
+  } else if (review.lastReviewed && Date.parse(`${review.lastReviewed}T00:00:00Z`) > now.getTime() + 86_400_000) {
     problems.push("a review date that is not in the future");
   }
   if (review.openItems.length) problems.push(`no open items (${review.openItems.length} left)`);

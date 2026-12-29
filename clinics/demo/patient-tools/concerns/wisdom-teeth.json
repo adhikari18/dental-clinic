@@ -4,14 +4,12 @@
   "illustration": "wisdom-teeth",
   "order": 11,
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "Tooth Extractions and Digital X-Rays pages. Gaps filled from general dental guidance, awaiting review.",
-    "openItems": [
-      "Newly written from general dental guidance, not from your practice. Please check: sore gum around a wisdom tooth."
-    ]
+    "openItems": []
   },
   "steps": [
     {

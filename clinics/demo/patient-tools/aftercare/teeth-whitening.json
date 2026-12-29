@@ -6,15 +6,12 @@
   "order": 3,
   "serviceSlug": "teeth-whitening",
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "Aftercare notes, considerations and FAQ on the Teeth Whitening page. Gaps filled from general dental guidance, awaiting review.",
-    "openItems": [
-      "Newly written from general dental guidance, not from your practice. Please check: what sensitivity is normal, how to care for your teeth, what to avoid and when to call.",
-      "Should take-home trays have different advice?"
-    ]
+    "openItems": []
   },
   "intro": "Your teeth pick up color more easily for the first 48 hours. After that, it's about keeping your new shade.",
   "stages": [

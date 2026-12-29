@@ -55,7 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...visibleGuides.map((g) => ({ path: `/aftercare/${g.slug}`, review: g.review })),
   ]
     .filter(({ review }) => !isPreview(review))
-    .map(({ path, review }) => ({ url: `${baseUrl}${path}`, lastModified: new Date(review.lastReviewed ?? lastModified), changeFrequency: "monthly", priority: 0.7 }));
+    .map(({ path, review }) => ({ url: `${baseUrl}${path}`, lastModified: new Date(review.lastReviewed || lastModified), changeFrequency: "monthly", priority: 0.7 }));
 
   const serviceEntries: MetadataRoute.Sitemap = allOfferedServices.map(
     (service) => ({

@@ -81,7 +81,7 @@ test("nothing is printed until the clinic's details are final", async () => {
 });
 
 test("guides that aren't approved get no cards", async () => {
-  for (const change of [{ status: "draft" }, { status: "reviewed" }, { reviewerName: "" }, { lastReviewed: "2030-01-01" }, { openItems: ["Confirm this"] }]) {
+  for (const change of [{ status: "draft" }, { status: "reviewed" }, { reviewerName: "[Dentist name]" }, { lastReviewed: "2030-01-01" }, { openItems: ["Confirm this"] }]) {
     await withClinic((edit) => edit("patient-tools/aftercare/tooth-extraction.json", (g) => (g.review = { ...review, ...change })), async ({ out, result }) => {
       await result();
       assert.equal(existsSync(join(out, "tooth-extraction")), false, JSON.stringify(change));

@@ -8,6 +8,7 @@ import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 import { JsonLd } from "@/components/JsonLd";
 import { getDentistLocalBusinessSchema } from "@/lib/structuredData";
 import { clinicConfig } from "@/content/clinicConfig";
+import { DemoClinicName } from "@/lib/demoClinicName";
 import { patientNavLinks } from "@/content/patientTools";
 
 const headingFont = Plus_Jakarta_Sans({
@@ -70,6 +71,7 @@ export default function RootLayout({
 
         <Footer />
         <MobileStickyCTA />
+        <DemoClinicName placeholder={clinicConfig.name} />
         <AnalyticsScripts basePath={process.env.NEXT_PUBLIC_BASE_PATH ?? ""} />
       </body>
     </html>

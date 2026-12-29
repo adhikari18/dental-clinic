@@ -178,11 +178,11 @@ All clinical text lives in `clinics/demo/patient-tools/`. Every entry has a revi
 | --- | --- | --- |
 | **Draft**: not checked by a dentist | Shown, looking like any other page | Hidden |
 | **Reviewed**: approved by a dentist, held back | Shown | Hidden |
-| **Published**: approved by a dentist | Shown | Shown, with the reviewer's name and date |
+| **Published**: approved by a dentist | Shown | Shown. "Reviewed by" appears only if a name and date are filled in |
 
-Everything in this repository starts as a draft. The build stops if an entry is marked Reviewed or
-Published without the dentist's name, the review date, all required text, or with open items left. It also
-stops if something it depends on isn't published:
+The build stops if an entry is marked Reviewed or Published without all required text, or with open items
+left. The dentist's name and review date are optional. It also stops if something it depends on isn't
+published:
 
 1. **Urgent help** comes first. The navigator and every aftercare guide need it.
 2. **Navigator questions**, then **Concerns**.
@@ -196,14 +196,23 @@ Preview pages don't say which content is unapproved, so check the status in the 
 before relying on one. `npm run dev` always shows drafts. A production build shows them only with `PATIENT_TOOLS_PREVIEW=true`,
 which the workflow sets for pull requests. Never set it for the live site.
 
+New entries start as drafts.
+
 ### Publish content
 
 In the CMS, open an entry under **Patient tools**. With the dentist, settle each item in **Open items for
-the dentist** and delete it. Enter the dentist's name, credentials and review date, and set the status to
-Published. The dentist must have approved that exact text; after a later change to it, have it reviewed
-again and update the date.
+the dentist** and delete it. Set the status to Published. The dentist's name, credentials and review date are
+optional; enter them only with the dentist's agreement. The dentist must have approved that exact text; after a later change to it, have it reviewed
+again.
 
 **Tools & contact settings** turns tools on and off, and sets the after-hours number and the cards' logo.
+
+### Show the site under another clinic's name
+
+While the clinic name is still a placeholder, add `?clinic=` to any address to show a different name, for
+example `/clinical/?clinic=Bright+Smiles+Dental`. It stays for the rest of the browser tab, and the showcase
+page passes it on to the templates it opens. Only the name changes: the address, phone and city stay as
+configured. Once `clinic.json` holds a real name, the parameter does nothing.
 
 ### Review on paper
 

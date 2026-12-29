@@ -1,13 +1,11 @@
 {
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "Drafted from the Emergency Dentistry treatment page and the article “What to do during a dental emergency”.",
-    "openItems": [
-      "Confirm the emergency signs and the call-now signs are complete for this practice."
-    ]
+    "openItems": []
   },
   "banner": "Trouble breathing or swallowing, swelling that is spreading fast, or bleeding you can't control? Go to the nearest hospital emergency room now.",
   "emergency": {

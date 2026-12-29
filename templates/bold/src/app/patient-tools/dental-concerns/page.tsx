@@ -39,7 +39,7 @@ export default function DentalConcernsPage() {
     services: serviceLinks(c.relatedServiceSlugs),
     comparisons: comparisonsFor(c.relatedServiceSlugs),
     articles: articleLinks(c.relatedArticleSlugs),
-    ...(c.review.status === "published" ? { reviewedBy: `Reviewed by ${c.review.reviewerName}, ${c.review.lastReviewed}` } : {}),
+    ...(c.review.status === "published" && c.review.reviewerName && c.review.lastReviewed ? { reviewedBy: `Reviewed by ${c.review.reviewerName}, ${c.review.lastReviewed}` } : {}),
   }));
 
   return (

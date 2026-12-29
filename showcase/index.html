@@ -194,12 +194,15 @@
       });
 
     function render() {
+    // ?clinic=Bright+Smiles on this page is passed on to every template.
+    const clinic = new URLSearchParams(location.search).get("clinic");
+    const query = clinic === null ? "" : `?clinic=${encodeURIComponent(clinic)}`;
     const hrefFor = (t) => t.url || `http://${host}:${t.port}/`;
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
     document.getElementById("templates").innerHTML = TEMPLATES.map((t) => `
       <article class="card" aria-labelledby="t-${t.id}">
-        <a class="shots" href="${esc(hrefFor(t))}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="shots" href="${esc(hrefFor(t) + query)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <img class="desktop" src="previews/${t.id}-desktop.webp" alt="" width="960" height="600" loading="lazy" />
           <img class="mobile" src="previews/${t.id}-mobile.webp" alt="" width="195" height="422" loading="lazy" />
         </a>
@@ -217,8 +220,8 @@
           </dl>
           <p class="status" data-status="${t.id}"><span class="dot"></span><span>${t.url ? "Deployed preview" : `Local: port ${t.port}`}</span></p>
           <div class="actions">
-            <a class="btn primary" href="${esc(hrefFor(t))}" target="_blank" rel="noopener">Open ${esc(t.name)} ↗</a>
-            <a class="btn ghost" href="${esc(hrefFor(t))}services/dental-implants" target="_blank" rel="noopener">Sample service page</a>
+            <a class="btn primary" href="${esc(hrefFor(t) + query)}" target="_blank" rel="noopener">Open ${esc(t.name)} ↗</a>
+            <a class="btn ghost" href="${esc(hrefFor(t) + "services/dental-implants" + query)}" target="_blank" rel="noopener">Sample service page</a>
           </div>
         </div>
       </article>`).join("");

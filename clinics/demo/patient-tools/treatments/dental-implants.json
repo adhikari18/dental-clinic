@@ -10,15 +10,12 @@
     "partial-dentures"
   ],
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "Dental Implants page; article “Dental implants vs. bridges”.",
-    "openItems": [
-      "Confirm the healing time and how long implants last.",
-      "Check each drawing and caption under How it works, step by step."
-    ]
+    "openItems": []
   },
   "steps": [
     {

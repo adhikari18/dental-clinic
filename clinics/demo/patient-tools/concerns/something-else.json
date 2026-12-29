@@ -4,7 +4,7 @@
   "illustration": "something-else",
   "order": 14,
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",

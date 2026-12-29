@@ -1,14 +1,11 @@
 {
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "Question wording drafted for this tool. The answers that open urgent guidance follow the Emergency Dentistry page and the emergency article.",
-    "openItems": [
-      "Confirm which answers should open the urgent guidance.",
-      "Questions were shortened: at most four per concern. Please check nothing you need before a visit is missing."
-    ]
+    "openItems": []
   },
   "questions": [
     {

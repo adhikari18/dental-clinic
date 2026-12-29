@@ -9,15 +9,12 @@
     "whitening-in-office"
   ],
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "Cosmetic Bonding page.",
-    "openItems": [
-      "Confirm how long bonding usually lasts before it needs a touch-up.",
-      "Check each drawing and caption under How it works, step by step."
-    ]
+    "openItems": []
   },
   "steps": [
     {

@@ -362,8 +362,8 @@ collections:
                   - { label: "Reviewed: approved by a dentist, not live yet", value: reviewed }
                   - { label: "Published: approved by a dentist and live", value: published }
                 default: draft
-                hint: "Reviewed and Published need the dentist's name, the review date and no open items. The site won't build otherwise."
-              - { label: Reviewed by, name: reviewerName, widget: string, required: false, hint: "The dentist who read and approved this exact text. Never enter a name without their approval." }
+                hint: "Reviewed and Published mean a dentist approved this text, and need no open items. The site won't build otherwise."
+              - { label: Reviewed by, name: reviewerName, widget: string, required: false, hint: "Optional. Shown on the page with the date. Never enter a name without their approval." }
               - { label: Credentials, name: reviewerCredentials, widget: string, required: false, hint: "For example: DDS" }
               - { label: Last reviewed, name: lastReviewed, widget: datetime, required: false, default: "", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
               - { label: Where the draft came from, name: sourceNotes, widget: text, required: false, hint: "For the dentist. Not shown to patients." }

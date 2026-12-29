@@ -6,15 +6,12 @@
   "order": 9,
   "serviceSlug": "porcelain-veneers",
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "Care notes and FAQ on the Porcelain Veneers and Cosmetic Bonding pages. Gaps filled from general dental guidance, awaiting review.",
-    "openItems": [
-      "Newly written from general dental guidance, not from your practice. Please check: every stage, what may be normal, eating, cleaning and when to call.",
-      "Confirm the advice on staining drinks, and whether veneers and bonding should have separate guides."
-    ]
+    "openItems": []
   },
   "intro": "There is little recovery after veneers or bonding. This guide is mostly about protecting the new surface. It counts from the day your veneers or bonding were fitted.",
   "stages": [

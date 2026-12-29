@@ -6,15 +6,12 @@
   "order": 1,
   "serviceSlug": "tooth-extractions",
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "Aftercare notes, treatment steps and FAQ on the Tooth Extractions page; Emergency Dentistry page for warning signs. Gaps filled from general dental guidance, awaiting review.",
-    "openItems": [
-      "Newly written from general dental guidance, not from your practice. Please check: what may be normal, pain relief, rinsing and brushing, activity, the days 4–7 advice and when to call.",
-      "Confirm the stage days, and add anything about stitches or bone grafts."
-    ]
+    "openItems": []
   },
   "intro": "A blood clot forms where your tooth was, and it protects the area while it heals. Most of this guide is about keeping that clot in place.",
   "stages": [

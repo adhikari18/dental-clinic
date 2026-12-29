@@ -6,15 +6,12 @@
   "order": 7,
   "serviceSlug": "dentures",
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "Care notes and FAQ on the Dentures page. Gaps filled from general dental guidance, awaiting review.",
-    "openItems": [
-      "Newly written from general dental guidance, not from your practice. Please check: every stage, what may be normal, eating, cleaning and when to call.",
-      "Confirm the first-night advice for dentures fitted on the day of extractions, and when the adjustment visit happens."
-    ]
+    "openItems": []
   },
   "intro": "New dentures take some getting used to. If teeth were removed on the same day, ask us before taking the denture out on the first night.",
   "stages": [

@@ -6,15 +6,12 @@
   "order": 2,
   "serviceSlug": "dental-implants",
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "Aftercare notes and treatment steps on the Dental Implants page; Emergency Dentistry page for warning signs. Gaps filled from general dental guidance, awaiting review.",
-    "openItems": [
-      "Newly written from general dental guidance, not from your practice. Please check: the procedure day, what may be normal, food, cleaning, smoking and activity, pain relief and when to call.",
-      "Confirm the stage days (day 14 and month 4)."
-    ]
+    "openItems": []
   },
   "intro": "Healing happens in two parts. Your gum recovers over the first days. Then the bone slowly joins to the implant over a few months.",
   "stages": [

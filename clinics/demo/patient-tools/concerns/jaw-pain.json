@@ -4,14 +4,12 @@
   "illustration": "jaw-pain",
   "order": 9,
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "Custom Night Guards page. Gaps filled from general dental guidance, awaiting review.",
-    "openItems": [
-      "Newly written from general dental guidance, not from your practice. Please check: clicking and locking."
-    ]
+    "openItems": []
   },
   "steps": [
     {

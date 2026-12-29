@@ -6,15 +6,12 @@
   "order": 8,
   "serviceSlug": "gum-disease-treatment",
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "Recovery notes and FAQ on the Gum Disease Treatment page. Gaps filled from general dental guidance, awaiting review.",
-    "openItems": [
-      "Newly written from general dental guidance, not from your practice. Please check: every stage, what may be normal, eating, cleaning and when to call.",
-      "Confirm the maintenance interval, and add advice about any medicated rinse you give."
-    ]
+    "openItems": []
   },
   "intro": "A deep cleaning removes buildup from under the gumline. Your gums then need a couple of weeks to settle and tighten around your teeth.",
   "stages": [

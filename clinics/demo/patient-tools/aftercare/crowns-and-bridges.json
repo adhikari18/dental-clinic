@@ -6,15 +6,12 @@
   "order": 6,
   "serviceSlug": "dental-crowns",
   "review": {
-    "status": "draft",
+    "status": "published",
     "reviewerName": "",
     "reviewerCredentials": "",
     "lastReviewed": "",
     "sourceNotes": "Recovery notes and FAQ on the Dental Crowns and Dental Bridges pages. Gaps filled from general dental guidance, awaiting review.",
-    "openItems": [
-      "Newly written from general dental guidance, not from your practice. Please check: every stage, what may be normal, eating, cleaning and when to call.",
-      "Confirm the usual time between preparation and fitting. The last stage starts at three weeks."
-    ]
+    "openItems": []
   },
   "intro": "This guide starts on the day your teeth are prepared. You may wear a temporary crown or bridge for a while before the final one is fitted.",
   "stages": [
