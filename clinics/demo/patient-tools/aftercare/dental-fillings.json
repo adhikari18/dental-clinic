@@ -1,0 +1,166 @@
+{
+  "treatmentName": "Filling",
+  "title": "Filling aftercare guide",
+  "metaDescription": "Aftercare for a new tooth-colored filling: eating, sensitivity and when to call the clinic.",
+  "cardText": "Numbness, sensitivity and checking your bite",
+  "order": 5,
+  "serviceSlug": "dental-fillings",
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Recovery notes and FAQ on the Dental Fillings page. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: every stage, what may be normal, eating, cleaning and when to call.",
+      "Confirm the sensitivity timing and the toothpaste advice."
+    ]
+  },
+  "intro": "A tooth-colored filling is set hard before you leave. Most people only notice some numbness and, for a while, a little sensitivity.",
+  "stages": [
+    {
+      "label": "Filling day",
+      "startDay": 0,
+      "endDay": 0,
+      "headline": "Wait for the numbness to go.",
+      "expect": [
+        "Numbness usually wears off in about 1.5 to 3 hours."
+      ],
+      "normal": [
+        "A numb lip, cheek or tongue",
+        "Slight soreness where the gum was numbed"
+      ],
+      "eat": [
+        "You can eat as soon as the numbness wears off."
+      ],
+      "care": [
+        "Take care not to bite or burn your mouth while it's numb.",
+        "Take pain relief as we advised at your visit."
+      ],
+      "avoid": [
+        "Chewing while your mouth is numb"
+      ],
+      "hygiene": [
+        "Brush and floss as usual tonight."
+      ],
+      "contact": [],
+      "checklist": [
+        "I waited for the numbness to wear off before eating"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Days 1–3",
+      "startDay": 1,
+      "endDay": 3,
+      "headline": "Some sensitivity can happen.",
+      "expect": [
+        "Cold food and drink may cause a quick twinge."
+      ],
+      "normal": [
+        "Mild sensitivity to cold or sweets",
+        "Feeling the new shape with your tongue"
+      ],
+      "eat": [
+        "Eat as normal. Let very hot or cold drinks settle if they bother you."
+      ],
+      "care": [
+        "Notice how your teeth meet when you bite."
+      ],
+      "avoid": [
+        "Picking at the filling"
+      ],
+      "hygiene": [
+        "Brush twice a day and clean between your teeth daily."
+      ],
+      "contact": [
+        "Your bite feels high or uneven"
+      ],
+      "checklist": [
+        "My bite feels even",
+        "I kept the area clean"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Days 4–14",
+      "startDay": 4,
+      "endDay": 14,
+      "headline": "Sensitivity should be fading.",
+      "expect": [
+        "Deeper fillings can stay sensitive for up to two weeks."
+      ],
+      "normal": [
+        "Sensitivity that is gradually easing"
+      ],
+      "eat": [
+        "Eat as normal."
+      ],
+      "care": [
+        "Use a toothpaste for sensitive teeth if cold still bothers you."
+      ],
+      "avoid": [
+        "Ignoring sensitivity that is getting stronger"
+      ],
+      "hygiene": [
+        "Keep up your usual routine."
+      ],
+      "contact": [
+        "Sensitivity is getting worse instead of better"
+      ],
+      "checklist": [
+        "Sensitivity is less than last week"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "After two weeks",
+      "startDay": 15,
+      "endDay": null,
+      "headline": "Look after it like your other teeth.",
+      "expect": [
+        "The tooth should feel like part of your mouth again."
+      ],
+      "normal": [
+        "No discomfort"
+      ],
+      "eat": [
+        "Eat as normal."
+      ],
+      "care": [
+        "Keep up regular checkups so we can check the edges.",
+        "Tell us if you clench or grind your teeth."
+      ],
+      "avoid": [
+        "Chewing ice or other very hard things"
+      ],
+      "hygiene": [
+        "Brush twice a day and clean between your teeth daily."
+      ],
+      "contact": [],
+      "checklist": [
+        "I have my next checkup booked"
+      ],
+      "faqs": []
+    }
+  ],
+  "contactClinic": [
+    "Your bite feels high or uneven",
+    "Sensitivity lasts longer than two weeks or gets worse",
+    "The tooth aches on its own or wakes you",
+    "The filling chips, cracks or falls out",
+    "Floss keeps catching or shredding next to the filling",
+    "You notice a rash or itching after your visit"
+  ],
+  "emergencySigns": [],
+  "faqs": [
+    {
+      "question": "When can I eat?",
+      "answer": "As soon as the numbness has worn off."
+    },
+    {
+      "question": "How long will the filling last?",
+      "answer": "Often 7 to 12 years or more, depending on its size and whether you grind your teeth."
+    }
+  ]
+}

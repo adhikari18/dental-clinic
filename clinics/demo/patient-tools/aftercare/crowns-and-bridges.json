@@ -1,0 +1,169 @@
+{
+  "treatmentName": "Crown or bridge",
+  "title": "Crown and bridge aftercare guide",
+  "metaDescription": "Aftercare for crowns and bridges: looking after a temporary, cleaning, and when to call the clinic.",
+  "cardText": "Caring for a temporary and then the final fit",
+  "order": 6,
+  "serviceSlug": "dental-crowns",
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Recovery notes and FAQ on the Dental Crowns and Dental Bridges pages. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: every stage, what may be normal, eating, cleaning and when to call.",
+      "Confirm the usual time between preparation and fitting. The last stage starts at three weeks."
+    ]
+  },
+  "intro": "This guide starts on the day your teeth are prepared. You may wear a temporary crown or bridge for a while before the final one is fitted.",
+  "stages": [
+    {
+      "label": "Preparation day",
+      "startDay": 0,
+      "endDay": 0,
+      "headline": "Be gentle with your temporary.",
+      "expect": [
+        "Your mouth will be numb for a few hours.",
+        "You may leave with a temporary crown or bridge."
+      ],
+      "normal": [
+        "Numbness",
+        "Soreness in the gum around the tooth"
+      ],
+      "eat": [
+        "Choose soft foods once the numbness wears off.",
+        "Wait until the numbness wears off before eating, so you don't bite your cheek, lip or tongue."
+      ],
+      "care": [
+        "Take pain relief as we advised at your visit."
+      ],
+      "avoid": [
+        "Sticky foods and chewing gum",
+        "Hard foods on that side"
+      ],
+      "hygiene": [
+        "Brush gently around the temporary."
+      ],
+      "contact": [],
+      "checklist": [
+        "I waited for the numbness to wear off before eating"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Days 1–3",
+      "startDay": 1,
+      "endDay": 3,
+      "headline": "The gum is settling.",
+      "expect": [
+        "Some sensitivity and tender gum are common."
+      ],
+      "normal": [
+        "Sensitivity to hot and cold",
+        "Tender gum"
+      ],
+      "eat": [
+        "Softer foods, chewing mostly on the other side."
+      ],
+      "care": [
+        "Rinse with warm salt water if the gum is sore."
+      ],
+      "avoid": [
+        "Caramel, toffee and chewing gum",
+        "Ice and hard candy"
+      ],
+      "hygiene": [
+        "Brush as usual. When flossing, slide the floss out sideways rather than pulling it up."
+      ],
+      "contact": [
+        "The temporary comes off or breaks"
+      ],
+      "checklist": [
+        "I kept the temporary clean",
+        "I avoided sticky food"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Days 4–21",
+      "startDay": 4,
+      "endDay": 21,
+      "headline": "Protect the temporary until your fitting.",
+      "expect": [
+        "The final crown or bridge is often fitted during this time."
+      ],
+      "normal": [
+        "Mild sensitivity that is easing"
+      ],
+      "eat": [
+        "Eat normally but keep sticky and very hard foods off the temporary."
+      ],
+      "care": [
+        "Keep your fitting appointment."
+      ],
+      "avoid": [
+        "Sticky or very hard foods"
+      ],
+      "hygiene": [
+        "Keep brushing, and slide floss out sideways."
+      ],
+      "contact": [
+        "The temporary feels loose"
+      ],
+      "checklist": [
+        "My fitting is booked"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "After three weeks",
+      "startDay": 22,
+      "endDay": null,
+      "headline": "Caring for your final crown or bridge.",
+      "expect": [
+        "A new crown or bridge may feel slightly different for a few days. If yours is still temporary, keep following the advice for Days 4–21."
+      ],
+      "normal": [
+        "Getting used to the new shape"
+      ],
+      "eat": [
+        "Eat as normal once the final one is cemented."
+      ],
+      "care": [
+        "Keep regular checkups.",
+        "Ask about a night guard if you grind your teeth."
+      ],
+      "avoid": [
+        "Chewing ice or opening things with your teeth"
+      ],
+      "hygiene": [
+        "Brush and floss a crown like a natural tooth.",
+        "Clean under a bridge daily with a floss threader, super floss or a water flosser."
+      ],
+      "contact": [],
+      "checklist": [
+        "I clean around it every day"
+      ],
+      "faqs": []
+    }
+  ],
+  "contactClinic": [
+    "A temporary or final crown or bridge comes off, breaks or feels loose",
+    "Your bite feels high or uneven",
+    "Pain or sensitivity gets worse or keeps going",
+    "The gum stays swollen, red or bleeding",
+    "You have a fever or a bad taste from the area"
+  ],
+  "emergencySigns": [],
+  "faqs": [
+    {
+      "question": "What if my temporary comes off?",
+      "answer": "Keep it safe and call us, so we can put it back. It protects the tooth and stops nearby teeth shifting."
+    },
+    {
+      "question": "How do I clean under a bridge?",
+      "answer": "The teeth are joined, so floss cannot go down from the top. Use a floss threader, super floss or a water flosser."
+    }
+  ]
+}

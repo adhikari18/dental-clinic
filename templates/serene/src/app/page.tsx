@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { createPageMetadata } from "@/lib/seo";
 import { clinicConfig, dentists, testimonials, generalFaqs } from "@/content/clinicConfig";
+import { toolCards } from "@/content/patientTools";
 import { featuredHomeServices } from "@/content/services";
 import { Hero } from "@/components/Hero";
 import { ServiceCard } from "@/components/ServiceCard";
@@ -9,6 +10,7 @@ import { DentistProfile } from "@/components/DentistProfile";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { VisitInfo } from "@/components/ContactInformation";
 import { FinalCTASection } from "@/components/FinalCTASection";
+import { ToolShowcase } from "@/components/ToolShowcase";
 import { Container, Section, SectionTitle, Ornament, Eyebrow } from "@/components/ui";
 
 export const metadata = createPageMetadata({
@@ -53,6 +55,18 @@ export default function HomePage() {
           </div>
         </Container>
       </Section>
+
+      {/* Patient tools */}
+      {toolCards.length > 0 && (
+        <Section tone="sand" labelledBy="tools-heading">
+          <Container>
+            <SectionTitle id="tools-heading" eyebrow="Patient tools" title="How can we help you today?" center />
+            <div className="mt-16">
+              <ToolShowcase tools={toolCards} />
+            </div>
+          </Container>
+        </Section>
+      )}
 
       {/* Signature treatments */}
       <Section tone="white" labelledBy="services-heading">
@@ -100,7 +114,7 @@ export default function HomePage() {
           <div className="mt-16 grid gap-12 md:grid-cols-3 md:gap-0 md:divide-x md:divide-surface-sand">
             {principles.map((p, i) => (
               <div key={p.title} className="text-center md:px-10">
-                <p className="font-heading text-4xl italic text-secondary">{numerals[i]}</p>
+                <p className="font-heading text-4xl italic text-secondary-dark">{numerals[i]}</p>
                 <h3 className="mt-4 font-heading text-2xl">{p.title}</h3>
                 <p className="mt-3 text-base leading-relaxed text-charcoal-muted">{p.text}</p>
               </div>

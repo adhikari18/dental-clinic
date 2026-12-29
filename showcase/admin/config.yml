@@ -304,3 +304,427 @@ collections:
         search_fields: [title]
         display_fields: [title]
         value_field: "{{slug}}"
+
+  # Patient tools: /patient-tools and /aftercare. Nothing here reaches the live site until a
+  # dentist has reviewed it and its status is Published; the site build checks this too.
+  - name: patient-tools
+    label: Patient tools
+    description: >-
+      Settings and shared content for the patient tools. Medical content appears on the live
+      site only when its review status is Published.
+    editor: { preview: false }
+    files:
+      - name: settings
+        label: Tools & contact settings
+        file: clinics/demo/patient-tools/settings.json
+        preview_path: editorial/patient-tools/
+        fields:
+          - label: Tools shown on the site
+            name: tools
+            widget: object
+            hint: "A tool also needs published content before it appears."
+            fields:
+              - { label: Dental Concern Navigator, name: dentalConcerns, widget: boolean, required: false, default: true }
+              - { label: Interactive Tooth Explorer, name: toothExplorer, widget: boolean, required: false, default: true }
+              - { label: Treatment Comparison, name: treatmentComparison, widget: boolean, required: false, default: true }
+              - { label: Aftercare guides, name: aftercare, widget: boolean, required: false, default: true }
+          - label: After-hours contact
+            name: afterHours
+            widget: object
+            hint: "Leave empty to use the clinic's emergency number and note."
+            fields:
+              - { label: Phone, name: phone, widget: string, required: false, hint: "For example: (212) 867-5310" }
+              - { label: Note, name: note, widget: text, required: false }
+          - label: Printed aftercare cards
+            name: aftercareCards
+            widget: object
+            hint: "Cards for published guides are at /admin/aftercare-cards/."
+            fields:
+              - { label: Logo, name: logo, widget: image, required: false, choose_url: false, hint: "Leave empty to print the clinic's name." }
+              - { label: Text on the card, name: callToAction, widget: string, default: Scan for your day-by-day recovery guide }
+              - { label: Show the after-hours number, name: showAfterHours, widget: boolean, required: false, default: true }
+
+      - name: urgent-guidance
+        label: Urgent help
+        file: clinics/demo/patient-tools/urgent-guidance.json
+        preview_path: editorial/patient-tools/dental-concerns/
+        fields:
+          - &review
+            label: Clinical review
+            name: review
+            widget: object
+            fields:
+              - label: Status
+                name: status
+                widget: select
+                options:
+                  - { label: "Draft: not checked by a dentist", value: draft }
+                  - { label: "Reviewed: approved by a dentist, not live yet", value: reviewed }
+                  - { label: "Published: approved by a dentist and live", value: published }
+                default: draft
+                hint: "Reviewed and Published need the dentist's name, the review date and no open items. The site won't build otherwise."
+              - { label: Reviewed by, name: reviewerName, widget: string, required: false, hint: "The dentist who read and approved this exact text. Never enter a name without their approval." }
+              - { label: Credentials, name: reviewerCredentials, widget: string, required: false, hint: "For example: DDS" }
+              - { label: Last reviewed, name: lastReviewed, widget: datetime, required: false, default: "", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+              - { label: Where the draft came from, name: sourceNotes, widget: text, required: false, hint: "For the dentist. Not shown to patients." }
+              - { label: Open items for the dentist, name: openItems, widget: list, required: false, hint: "Delete each one once it's settled.", field: { label: Item, name: item, widget: text } }
+          - { label: Short emergency warning (printed concern summary), name: banner, widget: text }
+          - &signs
+            label: Go to the emergency room
+            name: emergency
+            widget: object
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: Signs, name: signs, widget: list, field: { label: Sign, name: sign, widget: text } }
+          - { <<: *signs, label: Call the clinic right away, name: callNow }
+          - label: First aid
+            name: firstAid
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Steps, name: steps, widget: list, field: { label: Step, name: step, widget: text } }
+
+      - name: navigator-questions
+        label: Navigator questions
+        file: clinics/demo/patient-tools/navigator-questions.json
+        preview_path: editorial/patient-tools/dental-concerns/
+        fields:
+          - *review
+          - label: Questions
+            name: questions
+            widget: list
+            summary: "{{fields.prompt}}"
+            hint: "Each concern chooses which of these to ask."
+            fields:
+              - *id
+              - { label: Question, name: prompt, widget: string }
+              - { label: Help text, name: help, widget: string, required: false }
+              - { label: More than one answer allowed, name: multiple, widget: boolean, required: false, default: false }
+              - label: Answers
+                name: options
+                widget: list
+                summary: "{{fields.label}}"
+                fields:
+                  - *id
+                  - { label: Answer, name: label, widget: string }
+                  - label: Opens urgent help
+                    name: urgent
+                    widget: select
+                    required: false
+                    options:
+                      - { label: "Yes: go to the emergency room", value: emergency }
+                      - { label: "Yes: call the clinic right away", value: call }
+
+      - name: tooth-explorer
+        label: Tooth explorer
+        file: clinics/demo/patient-tools/tooth-explorer.json
+        preview_path: editorial/patient-tools/tooth-explorer/
+        fields:
+          - *review
+          - label: Kinds of teeth
+            name: toothTypes
+            widget: object
+            collapsed: true
+            fields:
+              - &topic
+                label: Incisors
+                name: incisor
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: What it does, name: role, widget: text }
+                  - { label: Good to know, name: notice, widget: text }
+                  - { label: Common concerns, name: commonConcerns, widget: list, field: { label: Concern, name: concern, widget: string } }
+                  - { label: Related treatments, name: relatedServiceSlugs, widget: select, multiple: true, required: false, options: *services }
+                  - &articles
+                    label: Related articles
+                    name: relatedArticleSlugs
+                    widget: relation
+                    collection: blog
+                    multiple: true
+                    required: false
+                    search_fields: [title]
+                    display_fields: [title]
+                    value_field: "{{slug}}"
+              - { <<: *topic, label: Canines, name: canine }
+              - { <<: *topic, label: Premolars, name: premolar }
+              - { <<: *topic, label: Molars, name: molar }
+              - { <<: *topic, label: Wisdom teeth, name: wisdom }
+          - label: Gums and jaw
+            name: regions
+            widget: object
+            collapsed: true
+            fields:
+              - { <<: *topic, label: Gums, name: gums }
+              - { <<: *topic, label: Jaw, name: jaw }
+          - label: Inside a tooth
+            name: layers
+            widget: list
+            allow_add: false
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Part of the drawing, name: id, widget: select, options: [enamel, dentin, pulp, gum, bone] }
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+          - label: "What are you experiencing here?"
+            name: experiences
+            widget: list
+            summary: "{{fields.label}}"
+            hint: "Each choice opens the navigator at a concern."
+            fields:
+              - { label: Choice, name: label, widget: string }
+              - &concern { label: Concern, name: concern, widget: relation, collection: patient-concerns, search_fields: [title], display_fields: [title], value_field: "{{slug}}" }
+              - { label: Shown for, name: areas, widget: select, multiple: true, options: [teeth, gums, jaw] }
+
+  - name: patient-concerns
+    label: Patient tools – Concerns
+    label_singular: concern
+    description: What visitors can choose in the Dental Concern Navigator.
+    folder: clinics/demo/patient-tools/concerns
+    extension: json
+    format: json
+    create: true
+    identifier_field: title
+    slug: "{{title}}"
+    summary: "{{title}} ({{review.status}})"
+    sortable_fields: [order, title]
+    preview_path: editorial/patient-tools/dental-concerns/
+    editor: { preview: false }
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Card text, name: cardText, widget: string }
+      - label: Picture
+        name: illustration
+        widget: select
+        options: [toothache, tooth-sensitivity, bleeding-gums, chipped-tooth, missing-tooth, loose-tooth, bad-breath, stained-teeth, jaw-pain, crooked-teeth, wisdom-teeth, mouth-sores, dental-anxiety, something-else, tooth]
+        default: tooth
+      - &order { label: Position in the list, name: order, widget: number, value_type: int, min: 0, default: 50 }
+      - *review
+      - label: Questions to ask
+        name: steps
+        widget: list
+        summary: "{{fields.question}}"
+        fields:
+          - &question
+            label: Question
+            name: question
+            widget: relation
+            collection: patient-tools
+            file: navigator-questions
+            search_fields: ["questions.*.prompt"]
+            display_fields: ["questions.*.prompt"]
+            value_field: "questions.*.id"
+          - label: Ask only when
+            name: showWhen
+            widget: object
+            required: false
+            collapsed: true
+            hint: "Leave empty to always ask."
+            fields:
+              - { <<: *question, label: This earlier question, required: false }
+              - { label: Was answered with one of these answer IDs, name: anyOf, widget: list, required: false, hint: "The IDs are listed under Navigator questions.", field: { label: Answer ID, name: answer, widget: string } }
+      - { label: Summary, name: summary, widget: text, hint: "Explain without diagnosing. Never say that waiting is safe." }
+      - label: Possible explanations
+        name: explanations
+        widget: list
+        required: false
+        summary: "{{fields.title}}"
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Text, name: text, widget: text }
+      - { label: What the dentist may look at, name: examine, widget: list, required: false, field: { label: Item, name: item, widget: text } }
+      - { label: Next steps, name: nextSteps, widget: list, required: false, field: { label: Step, name: step, widget: text } }
+      - { label: Questions for the dentist, name: questionsToAsk, widget: list, required: false, field: { label: Question, name: question, widget: text } }
+      - { label: Related treatments, name: relatedServiceSlugs, widget: select, multiple: true, required: false, options: *services }
+      - *articles
+
+  - name: patient-treatments
+    label: Patient tools – Treatments to compare
+    label_singular: treatment
+    description: One entry per treatment in the comparison tool. Every row needs text before it can be published.
+    folder: clinics/demo/patient-tools/treatments
+    extension: json
+    format: json
+    create: true
+    identifier_field: name
+    slug: "{{name}}"
+    summary: "{{name}} ({{review.status}})"
+    sortable_fields: [order, name]
+    preview_path: editorial/patient-tools/compare-treatments/
+    editor: { preview: false }
+    fields:
+      - { label: Name, name: name, widget: string }
+      - *order
+      - { label: What it's for, name: situation, widget: string, hint: "Visitors see a note when they compare treatments with different purposes, so use the same words for true alternatives. For example: Replacing missing teeth" }
+      - { label: Treatment page, name: serviceSlug, widget: select, required: false, options: *services }
+      - &guide { label: Aftercare guide, name: aftercareSlug, widget: relation, collection: patient-aftercare, required: false, search_fields: [treatmentName], display_fields: [treatmentName], value_field: "{{slug}}" }
+      - &treatments { label: Often compared with, name: compareWith, widget: relation, collection: patient-treatments, multiple: true, required: false, search_fields: [name], display_fields: [name], value_field: "{{slug}}" }
+      - *review
+      - label: How it works, step by step
+        label_singular: step
+        name: steps
+        widget: list
+        required: false
+        summary: "{{fields.caption}}"
+        hint: "Drawings above the comparison. Keep one treatment's drawings in numbered order; you can leave some out. No drawings for a treatment if this is empty. Describe the step, never the result."
+        fields:
+          - label: Drawing
+            name: scene
+            widget: select
+            options:
+              - { label: "Implant 1: scan and plan", value: implant-plan }
+              - { label: "Implant 2: post in the bone", value: implant-post }
+              - { label: "Implant 3: bone healing", value: implant-heal }
+              - { label: "Implant 4: crown on top", value: implant-crown }
+              - { label: "Bridge 1: missing tooth", value: bridge-gap }
+              - { label: "Bridge 2: neighbors reshaped", value: bridge-shape }
+              - { label: "Bridge 3: temporary bridge", value: bridge-temporary }
+              - { label: "Bridge 4: final bridge", value: bridge-final }
+              - { label: "Partial denture 1: missing teeth", value: partial-gap }
+              - { label: "Partial denture 2: impressions", value: partial-impression }
+              - { label: "Partial denture 3: fitted", value: partial-fit }
+              - { label: "Partial denture 4: taken out", value: partial-remove }
+              - { label: "Full denture 1: impressions", value: denture-impression }
+              - { label: "Full denture 2: teeth set in wax", value: denture-preview }
+              - { label: "Full denture 3: fitted", value: denture-fit }
+              - { label: "Full denture 4: taken out", value: denture-remove }
+              - { label: "Root canal 1: affected tissue", value: root-canal-start }
+              - { label: "Root canal 2: tissue removed", value: root-canal-clean }
+              - { label: "Root canal 3: filled and sealed", value: root-canal-seal }
+              - { label: "Root canal 4: crown", value: root-canal-crown }
+              - { label: "Extraction 1: X-ray", value: extraction-scan }
+              - { label: "Extraction 2: tooth removed", value: extraction-remove }
+              - { label: "Extraction 3: healed gap", value: extraction-gap }
+              - { label: "Extraction 4: replacement planned", value: extraction-replace }
+              - { label: "Crown 1: damaged tooth", value: crown-damage }
+              - { label: "Crown 2: tooth reshaped", value: crown-shape }
+              - { label: "Crown 3: temporary crown", value: crown-temporary }
+              - { label: "Crown 4: final crown", value: crown-final }
+              - { label: "Filling 1: decay", value: filling-decay }
+              - { label: "Filling 2: decay removed", value: filling-clean }
+              - { label: "Filling 3: resin layers", value: filling-layers }
+              - { label: "Filling 4: finished", value: filling-done }
+              - { label: "Veneer 1: design", value: veneer-plan }
+              - { label: "Veneer 2: enamel shaped", value: veneer-shape }
+              - { label: "Veneer 3: veneer bonded", value: veneer-bond }
+              - { label: "Bonding 1: before", value: bonding-match }
+              - { label: "Bonding 2: resin layers", value: bonding-layers }
+              - { label: "Bonding 3: polished", value: bonding-polish }
+              - { label: "Clear aligners (still)", value: aligners }
+              - { label: "Traditional braces (still)", value: braces }
+          - { label: Caption, name: caption, widget: text }
+      - label: Comparison rows
+        name: details
+        widget: object
+        hint: "No prices, insurance estimates, success rates or guarantees."
+        fields:
+          - &row
+            label: What it is
+            name: what
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - { label: Short answer, name: headline, widget: string, required: false }
+              - { label: Points, name: points, widget: list, required: false, field: { label: Point, name: point, widget: text } }
+              - { label: More detail, name: detail, widget: text, required: false, hint: "Visitors open this if they want it." }
+          - { <<: *row, label: What it helps with, name: concerns }
+          - { <<: *row, label: Who it may suit, name: candidates }
+          - { <<: *row, label: How it works, name: procedure }
+          - { <<: *row, label: Number of visits, name: visits }
+          - { <<: *row, label: Timeline, name: timeline }
+          - { <<: *row, label: Recovery, name: recovery }
+          - { <<: *row, label: How long it can last, name: durability }
+          - { <<: *row, label: Looking after it, name: maintenance }
+          - { <<: *row, label: Appearance, name: appearance }
+          - { <<: *row, label: Effect on your teeth and bone, name: toothStructure }
+          - { <<: *row, label: Advantages, name: advantages }
+          - { <<: *row, label: Limitations, name: limitations }
+          - { <<: *row, label: Questions to ask your dentist, name: questions }
+
+  - name: patient-comparisons
+    label: Patient tools – Popular comparisons
+    label_singular: comparison
+    description: Comparisons with a page of their own that search engines can find.
+    folder: clinics/demo/patient-tools/comparisons
+    extension: json
+    format: json
+    create: true
+    identifier_field: title
+    slug: "{{title}}"
+    summary: "{{title}} ({{review.status}})"
+    sortable_fields: [order, title]
+    preview_path: "editorial/patient-tools/compare-treatments/{{slug}}/"
+    editor: { preview: false }
+    fields:
+      - { label: Title, name: title, widget: string, hint: "For example: Dental implants vs. dental bridges" }
+      - { label: Card text, name: cardText, widget: string }
+      - { label: Title in search results, name: metaTitle, widget: string }
+      - { label: Description in search results, name: metaDescription, widget: text }
+      - *order
+      - { <<: *treatments, label: Treatments (two or three), name: treatments, required: true, min: 2, max: 3 }
+      - *review
+      - { label: Introduction, name: intro, widget: list, field: { label: Paragraph, name: paragraph, widget: text } }
+      - { label: What it often depends on, name: whenItDepends, widget: text }
+      - &faqs
+        label: FAQs
+        name: faqs
+        widget: list
+        required: false
+        summary: "{{fields.question}}"
+        fields:
+          - { label: Question, name: question, widget: string }
+          - { label: Answer, name: answer, widget: text }
+      - *articles
+
+  - name: patient-aftercare
+    label: Patient tools – Aftercare guides
+    label_singular: aftercare guide
+    description: >-
+      One entry per guide. The file name becomes the address printed on patients' cards, so
+      never rename a guide once cards exist. No medication doses.
+    folder: clinics/demo/patient-tools/aftercare
+    extension: json
+    format: json
+    create: true
+    delete: false
+    identifier_field: treatmentName
+    slug: "{{treatmentName}}"
+    summary: "{{treatmentName}} ({{review.status}})"
+    sortable_fields: [order, treatmentName]
+    preview_path: "editorial/aftercare/{{slug}}/"
+    editor: { preview: false }
+    fields:
+      - { label: Treatment name, name: treatmentName, widget: string, hint: "Shown on the card. For example: Root canal" }
+      - { label: Title, name: title, widget: string, hint: "For example: Root canal recovery guide" }
+      - { label: Description in search results, name: metaDescription, widget: text }
+      - { label: Card text, name: cardText, widget: string }
+      - *order
+      - { label: Treatment page, name: serviceSlug, widget: select, required: false, options: *services }
+      - *review
+      - { label: Introduction, name: intro, widget: text }
+      - label: Recovery stages
+        name: stages
+        widget: list
+        summary: "{{fields.label}}"
+        hint: "Day 0 is the day of the procedure. Stages follow each other without gaps."
+        fields:
+          - { label: Label, name: label, widget: string, hint: "For example: Days 4–7" }
+          - { label: First day, name: startDay, widget: number, value_type: int, min: 0 }
+          - { label: Last day, name: endDay, widget: number, value_type: int, min: 0, required: false, hint: "Leave empty only for a last stage that has no end." }
+          - { label: Headline, name: headline, widget: string }
+          - { label: What to expect, name: expect, widget: list, required: false, field: { label: Item, name: item, widget: text } }
+          - { label: What may be normal, name: normal, widget: list, required: false, field: { label: Item, name: item, widget: text } }
+          - { label: Eating and drinking, name: eat, widget: list, required: false, field: { label: Item, name: item, widget: text } }
+          - { label: Caring for the area, name: care, widget: list, required: false, field: { label: Item, name: item, widget: text } }
+          - { label: Things to avoid, name: avoid, widget: list, required: false, field: { label: Item, name: item, widget: text } }
+          - { label: Brushing and cleaning, name: hygiene, widget: list, required: false, field: { label: Item, name: item, widget: text } }
+          - { label: When to call the clinic during this stage, name: contact, widget: list, required: false, field: { label: Item, name: item, widget: text } }
+          - { label: Daily checklist, name: checklist, widget: list, required: false, field: { label: Item, name: item, widget: text } }
+          - *faqs
+      - { label: When to call the clinic, name: contactClinic, widget: list, required: false, field: { label: Sign, name: sign, widget: text } }
+      - { label: Emergency signs for this treatment, name: emergencySigns, widget: list, required: false, hint: "Shown with the signs from Urgent help.", field: { label: Sign, name: sign, widget: text } }
+      - *faqs

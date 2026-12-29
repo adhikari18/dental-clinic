@@ -1,0 +1,171 @@
+{
+  "treatmentName": "Gum treatment",
+  "title": "Gum treatment aftercare guide",
+  "metaDescription": "Aftercare for deep cleaning (scaling and root planing): soothing tender gums, cleaning and follow-up visits.",
+  "cardText": "Tender gums, gentle cleaning and follow-up",
+  "order": 8,
+  "serviceSlug": "gum-disease-treatment",
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Recovery notes and FAQ on the Gum Disease Treatment page. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: every stage, what may be normal, eating, cleaning and when to call.",
+      "Confirm the maintenance interval, and add advice about any medicated rinse you give."
+    ]
+  },
+  "intro": "A deep cleaning removes buildup from under the gumline. Your gums then need a couple of weeks to settle and tighten around your teeth.",
+  "stages": [
+    {
+      "label": "Treatment day",
+      "startDay": 0,
+      "endDay": 0,
+      "headline": "Give your gums a quiet day.",
+      "expect": [
+        "Your mouth may be numb for a few hours."
+      ],
+      "normal": [
+        "Numbness",
+        "Some oozing or pink saliva",
+        "Tender gums"
+      ],
+      "eat": [
+        "Soft foods once the numbness wears off.",
+        "Wait until the numbness wears off before eating, so you don't bite your cheek, lip or tongue."
+      ],
+      "care": [
+        "Take pain relief as we advised at your visit."
+      ],
+      "avoid": [
+        "Smoking",
+        "Spicy, crunchy or very hot food"
+      ],
+      "hygiene": [
+        "Brush gently tonight with a soft brush."
+      ],
+      "contact": [],
+      "checklist": [
+        "I ate soft foods",
+        "I haven’t smoked"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Days 1–2",
+      "startDay": 1,
+      "endDay": 2,
+      "headline": "Soothe and keep clean.",
+      "expect": [
+        "Gums can feel sore and teeth more sensitive."
+      ],
+      "normal": [
+        "Tenderness",
+        "A little bleeding when brushing",
+        "Sensitivity to cold"
+      ],
+      "eat": [
+        "Keep to a soft diet for 24 to 48 hours."
+      ],
+      "care": [
+        "Rinse with warm salt water several times a day."
+      ],
+      "avoid": [
+        "Smoking, which slows healing",
+        "Sharp or crunchy foods"
+      ],
+      "hygiene": [
+        "Brush twice a day, gently along the gumline."
+      ],
+      "contact": [],
+      "checklist": [
+        "I rinsed with salt water",
+        "I brushed gently"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Days 3–14",
+      "startDay": 3,
+      "endDay": 14,
+      "headline": "Swelling goes down.",
+      "expect": [
+        "As gums tighten, teeth may look a little longer and there may be small gaps."
+      ],
+      "normal": [
+        "Less bleeding than before",
+        "Some sensitivity"
+      ],
+      "eat": [
+        "Return to your usual foods."
+      ],
+      "care": [
+        "Use the interdental brushes or water flosser we suggest.",
+        "Use a toothpaste for sensitive teeth if needed."
+      ],
+      "avoid": [
+        "Skipping the areas that bleed a little"
+      ],
+      "hygiene": [
+        "Brush twice a day and clean between your teeth once a day."
+      ],
+      "contact": [
+        "Bleeding or soreness is not improving"
+      ],
+      "checklist": [
+        "I cleaned between my teeth today",
+        "My gums bleed less than last week"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Ongoing care",
+      "startDay": 15,
+      "endDay": null,
+      "headline": "Keep the disease under control.",
+      "expect": [
+        "Gum disease can be managed but can come back, so follow-up visits matter."
+      ],
+      "normal": [
+        "Firmer gums that rarely bleed"
+      ],
+      "eat": [
+        "Eat a balanced diet."
+      ],
+      "care": [
+        "Come for gum maintenance visits, often every 3 to 4 months."
+      ],
+      "avoid": [
+        "Smoking",
+        "Missing maintenance visits"
+      ],
+      "hygiene": [
+        "Keep cleaning between your teeth every day."
+      ],
+      "contact": [],
+      "checklist": [
+        "My maintenance visit is booked"
+      ],
+      "faqs": []
+    }
+  ],
+  "contactClinic": [
+    "Bleeding that does not stop with gentle pressure",
+    "Swelling, pus or a bad taste",
+    "Pain that gets worse after the first few days",
+    "A fever",
+    "A tooth that feels looser than before"
+  ],
+  "emergencySigns": [],
+  "faqs": [
+    {
+      "question": "Why do my teeth look longer?",
+      "answer": "Swollen gums shrink back to a healthier shape, which shows more of the tooth."
+    },
+    {
+      "question": "Why so many follow-up visits?",
+      "answer": "Bacteria build up again under the gumline within months. Regular visits stop them taking hold."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Missing tooth",
+  "cardText": "A gap from one or more lost teeth",
+  "illustration": "missing-tooth",
+  "order": 5,
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Dental Implants, Dental Bridges and Dentures pages; article “Dental implants vs. bridges”.",
+    "openItems": []
+  },
+  "steps": [
+    {
+      "question": "missing-teeth"
+    },
+    {
+      "question": "missing-when"
+    }
+  ],
+  "summary": "A gap can affect more than your smile. Over time, the teeth beside it can tilt, the tooth opposite can drift, and the bone underneath can shrink.",
+  "explanations": [
+    {
+      "title": "Why teeth are lost",
+      "text": "Common reasons include deep decay, gum disease, a broken root and injury."
+    },
+    {
+      "title": "Why the gap matters",
+      "text": "Nearby teeth can move into the space, which can change your bite and trap food."
+    }
+  ],
+  "examine": [
+    "The health of the teeth beside the gap",
+    "Your gums, and the amount of bone",
+    "Your bite",
+    "A 3D scan, if an implant is being considered"
+  ],
+  "nextSteps": [
+    "If a permanent tooth has just been knocked out, call us immediately. Aim to see a dentist within 30 to 60 minutes.",
+    "Book a consultation to go through the ways to replace a missing tooth."
+  ],
+  "questionsToAsk": [
+    "Which options suit my mouth?",
+    "What would each option mean for the teeth beside the gap?",
+    "Do I have enough bone for an implant?",
+    "How long would each option take?"
+  ],
+  "relatedServiceSlugs": [
+    "dental-implants",
+    "dental-bridges",
+    "dentures"
+  ],
+  "relatedArticleSlugs": [
+    "dental-implants-vs-bridges"
+  ]
+}

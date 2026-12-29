@@ -1,0 +1,61 @@
+{
+  "title": "Bleeding or swollen gums",
+  "cardText": "Pink in the sink, or puffy, tender gums",
+  "illustration": "bleeding-gums",
+  "order": 3,
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Gum Disease Treatment and Exams & Cleanings pages; article “How often should you visit the dentist?”.",
+    "openItems": []
+  },
+  "steps": [
+    {
+      "question": "gum-signs"
+    },
+    {
+      "question": "swelling"
+    }
+  ],
+  "summary": "Gums that bleed or look puffy are often inflamed because plaque has built up along the gumline. Healthy gums don't usually bleed.",
+  "explanations": [
+    {
+      "title": "Gingivitis",
+      "text": "Early gum inflammation. It can be reversed with a professional cleaning and steady care at home."
+    },
+    {
+      "title": "Periodontitis",
+      "text": "A longer-lasting gum infection that affects the bone around the teeth. It can be treated and kept stable, but lost bone doesn't grow back on its own."
+    },
+    {
+      "title": "Hardened plaque (tartar)",
+      "text": "Plaque can harden within 1 to 3 days. Brushing won't remove it once it has."
+    }
+  ],
+  "examine": [
+    "The depth of the gum around each tooth",
+    "Tartar above and below the gumline",
+    "Any teeth that feel loose",
+    "Bone levels on X-rays"
+  ],
+  "nextSteps": [
+    "Book an exam so we can measure your gum health.",
+    "Keep brushing gently with a soft brush and cleaning between your teeth.",
+    "Tell us if you have diabetes or take regular medication. Both can affect your gums."
+  ],
+  "questionsToAsk": [
+    "Do I have gingivitis or periodontitis?",
+    "Do I need a regular cleaning or a deep cleaning?",
+    "How often should I come in?",
+    "What should I use between my teeth?"
+  ],
+  "relatedServiceSlugs": [
+    "gum-disease-treatment",
+    "dental-exams-and-cleanings"
+  ],
+  "relatedArticleSlugs": [
+    "how-often-should-you-visit-the-dentist"
+  ]
+}

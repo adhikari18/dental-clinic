@@ -66,3 +66,20 @@ details > summary::-webkit-details-marker {
   display: none;
 }
 
+/* Illustration colors for the patient tools, and the height of the sticky header. */
+:root {
+  --pt-ink: #173B45;
+  --pt-accent: #3D7270;
+  --pt-accent-soft: #BFD8D6;
+  --pt-wash: #EBF3F2;
+  --pt-pop: #D9B48F;
+  --pt-gum: #E9B7AC;
+  --pt-added: #BFD8D6;
+  --pt-line: 1.6;
+  --pt-sticky-top: 72px;
+}
+@media (min-width: 768px) {
+  :root {
+    --pt-sticky-top: 72px;
+  }
+}

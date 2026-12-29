@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { clinicConfig } from "@/content/clinicConfig";
+import { patientNavLinks } from "@/content/patientTools";
 import { allOfferedServices } from "@/content/services";
 
 const a = "text-white/75 hover:text-white";
@@ -73,6 +74,9 @@ export function Footer() {
           <Link href="/new-patients" className={a}>New Patients</Link>
           <Link href="/insurance-financing" className={a}>Insurance</Link>
           <Link href="/reviews" className={a}>Reviews</Link>
+          {patientNavLinks.map((l) => (
+            <Link key={l.href} href={l.href} className={a}>{l.label}</Link>
+          ))}
           <Link href="/faq" className={a}>FAQ</Link>
           <Link href="/contact" className={a}>Contact</Link>
         </nav>

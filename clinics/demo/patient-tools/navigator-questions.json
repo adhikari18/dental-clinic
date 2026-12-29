@@ -1,0 +1,478 @@
+{
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Question wording drafted for this tool. The answers that open urgent guidance follow the Emergency Dentistry page and the emergency article.",
+    "openItems": [
+      "Confirm which answers should open the urgent guidance.",
+      "Questions were shortened: at most four per concern. Please check nothing you need before a visit is missing."
+    ]
+  },
+  "questions": [
+    {
+      "id": "where",
+      "prompt": "Where is it?",
+      "help": "Left and right mean your own left and right.",
+      "multiple": false,
+      "options": [
+        {
+          "id": "upper-right",
+          "label": "Upper right"
+        },
+        {
+          "id": "upper-front",
+          "label": "Upper front"
+        },
+        {
+          "id": "upper-left",
+          "label": "Upper left"
+        },
+        {
+          "id": "lower-right",
+          "label": "Lower right"
+        },
+        {
+          "id": "lower-front",
+          "label": "Lower front"
+        },
+        {
+          "id": "lower-left",
+          "label": "Lower left"
+        },
+        {
+          "id": "gums",
+          "label": "Gums"
+        },
+        {
+          "id": "jaw",
+          "label": "Jaw or near my ear"
+        },
+        {
+          "id": "all-over",
+          "label": "All over"
+        }
+      ]
+    },
+    {
+      "id": "when",
+      "prompt": "How long have you had it?",
+      "help": "",
+      "multiple": false,
+      "options": [
+        {
+          "id": "today",
+          "label": "Since today"
+        },
+        {
+          "id": "days",
+          "label": "A few days"
+        },
+        {
+          "id": "weeks",
+          "label": "A few weeks"
+        },
+        {
+          "id": "months",
+          "label": "Months or more"
+        }
+      ]
+    },
+    {
+      "id": "trigger",
+      "prompt": "What sets it off?",
+      "help": "Choose any that apply.",
+      "multiple": true,
+      "options": [
+        {
+          "id": "cold",
+          "label": "Cold"
+        },
+        {
+          "id": "hot",
+          "label": "Hot"
+        },
+        {
+          "id": "sweet",
+          "label": "Sweets"
+        },
+        {
+          "id": "biting",
+          "label": "Biting"
+        },
+        {
+          "id": "brushing",
+          "label": "Brushing"
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing in particular"
+        }
+      ]
+    },
+    {
+      "id": "swelling",
+      "prompt": "Any swelling?",
+      "help": "",
+      "multiple": false,
+      "options": [
+        {
+          "id": "none",
+          "label": "No"
+        },
+        {
+          "id": "gum",
+          "label": "A small spot on my gum"
+        },
+        {
+          "id": "face",
+          "label": "My cheek, face or jaw",
+          "urgent": "call"
+        },
+        {
+          "id": "spreading",
+          "label": "Spreading fast, or a high fever",
+          "urgent": "emergency"
+        },
+        {
+          "id": "breathing",
+          "label": "Hard to breathe or swallow",
+          "urgent": "emergency"
+        }
+      ]
+    },
+    {
+      "id": "injury-effect",
+      "prompt": "Have you had a knock or fall?",
+      "help": "",
+      "multiple": false,
+      "options": [
+        {
+          "id": "no",
+          "label": "No"
+        },
+        {
+          "id": "sore",
+          "label": "Yes, but it's only sore"
+        },
+        {
+          "id": "moved",
+          "label": "An adult tooth moved or came out",
+          "urgent": "call"
+        },
+        {
+          "id": "bleeding",
+          "label": "Bleeding won't stop",
+          "urgent": "emergency"
+        },
+        {
+          "id": "jaw",
+          "label": "My jaw may be broken",
+          "urgent": "emergency"
+        }
+      ]
+    },
+    {
+      "id": "impact",
+      "prompt": "How bad is it?",
+      "help": "",
+      "multiple": false,
+      "options": [
+        {
+          "id": "little",
+          "label": "Mild"
+        },
+        {
+          "id": "some",
+          "label": "It makes eating harder"
+        },
+        {
+          "id": "lot",
+          "label": "Severe, or it keeps me awake",
+          "urgent": "call"
+        }
+      ]
+    },
+    {
+      "id": "damage",
+      "prompt": "What happened to the tooth?",
+      "help": "",
+      "multiple": false,
+      "options": [
+        {
+          "id": "chip",
+          "label": "Small chip"
+        },
+        {
+          "id": "large",
+          "label": "A large piece broke off",
+          "urgent": "call"
+        },
+        {
+          "id": "bite",
+          "label": "Looks fine, but hurts to bite"
+        },
+        {
+          "id": "crown",
+          "label": "A crown or filling came out",
+          "urgent": "call"
+        }
+      ]
+    },
+    {
+      "id": "gum-signs",
+      "prompt": "What do you notice about your gums?",
+      "help": "Choose any that apply.",
+      "multiple": true,
+      "options": [
+        {
+          "id": "bleeding",
+          "label": "They bleed"
+        },
+        {
+          "id": "puffy",
+          "label": "Red or puffy"
+        },
+        {
+          "id": "receding",
+          "label": "Teeth look longer"
+        },
+        {
+          "id": "taste",
+          "label": "A bad taste"
+        },
+        {
+          "id": "bump",
+          "label": "A pimple-like bump",
+          "urgent": "call"
+        }
+      ]
+    },
+    {
+      "id": "missing-teeth",
+      "prompt": "How many teeth are missing?",
+      "help": "",
+      "multiple": false,
+      "options": [
+        {
+          "id": "one",
+          "label": "One"
+        },
+        {
+          "id": "together",
+          "label": "Two or more together"
+        },
+        {
+          "id": "spread",
+          "label": "A few in different places"
+        },
+        {
+          "id": "arch",
+          "label": "All upper or lower teeth"
+        }
+      ]
+    },
+    {
+      "id": "missing-when",
+      "prompt": "When did this happen?",
+      "help": "",
+      "multiple": false,
+      "options": [
+        {
+          "id": "today",
+          "label": "Today, in an accident",
+          "urgent": "call"
+        },
+        {
+          "id": "year",
+          "label": "Within a year"
+        },
+        {
+          "id": "longer",
+          "label": "Over a year ago"
+        },
+        {
+          "id": "never",
+          "label": "Never grew in"
+        }
+      ]
+    },
+    {
+      "id": "loose-tooth",
+      "prompt": "What is loose?",
+      "help": "",
+      "multiple": false,
+      "options": [
+        {
+          "id": "adult",
+          "label": "An adult tooth"
+        },
+        {
+          "id": "baby",
+          "label": "A child's baby tooth"
+        },
+        {
+          "id": "restoration",
+          "label": "A crown, bridge or denture"
+        }
+      ]
+    },
+    {
+      "id": "breath",
+      "prompt": "When is it worst?",
+      "help": "",
+      "multiple": false,
+      "options": [
+        {
+          "id": "morning",
+          "label": "Morning"
+        },
+        {
+          "id": "day",
+          "label": "All day"
+        },
+        {
+          "id": "told",
+          "label": "Someone else mentioned it"
+        }
+      ]
+    },
+    {
+      "id": "color",
+      "prompt": "What looks different?",
+      "help": "",
+      "multiple": false,
+      "options": [
+        {
+          "id": "overall",
+          "label": "Teeth look yellow or dull"
+        },
+        {
+          "id": "single",
+          "label": "One tooth is darker"
+        },
+        {
+          "id": "spots",
+          "label": "White or brown spots"
+        },
+        {
+          "id": "restoration",
+          "label": "A crown or filling doesn't match"
+        }
+      ]
+    },
+    {
+      "id": "jaw-signs",
+      "prompt": "What have you noticed?",
+      "help": "Choose any that apply.",
+      "multiple": true,
+      "options": [
+        {
+          "id": "morning",
+          "label": "Tight in the morning"
+        },
+        {
+          "id": "clicking",
+          "label": "Clicks or pops"
+        },
+        {
+          "id": "headache",
+          "label": "Headaches"
+        },
+        {
+          "id": "grinding",
+          "label": "I grind my teeth"
+        },
+        {
+          "id": "opening",
+          "label": "Hard to open wide"
+        }
+      ]
+    },
+    {
+      "id": "alignment",
+      "prompt": "What would you like to change?",
+      "help": "",
+      "multiple": false,
+      "options": [
+        {
+          "id": "crowding",
+          "label": "Crowded teeth"
+        },
+        {
+          "id": "gaps",
+          "label": "Gaps"
+        },
+        {
+          "id": "bite",
+          "label": "My bite"
+        },
+        {
+          "id": "relapse",
+          "label": "Teeth moved after braces"
+        }
+      ]
+    },
+    {
+      "id": "wisdom-signs",
+      "prompt": "What do you notice at the back?",
+      "help": "Choose any that apply.",
+      "multiple": true,
+      "options": [
+        {
+          "id": "sore",
+          "label": "Soreness"
+        },
+        {
+          "id": "food",
+          "label": "Food gets stuck"
+        },
+        {
+          "id": "coming-in",
+          "label": "A tooth coming through"
+        },
+        {
+          "id": "opening",
+          "label": "Hard to open wide"
+        }
+      ]
+    },
+    {
+      "id": "worry",
+      "prompt": "What worries you about a visit?",
+      "help": "Choose any that apply.",
+      "multiple": true,
+      "options": [
+        {
+          "id": "needles",
+          "label": "Needles"
+        },
+        {
+          "id": "pain",
+          "label": "Pain"
+        },
+        {
+          "id": "sounds",
+          "label": "Sounds"
+        },
+        {
+          "id": "gagging",
+          "label": "Gagging"
+        },
+        {
+          "id": "past",
+          "label": "A bad past experience"
+        },
+        {
+          "id": "time",
+          "label": "It's been a long time"
+        },
+        {
+          "id": "control",
+          "label": "Not being in control"
+        }
+      ]
+    }
+  ]
+}

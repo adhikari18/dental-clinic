@@ -1,0 +1,229 @@
+{
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "The layers of a tooth come from the sensitivity article, root canal page and gum disease page. The job each tooth type does is general dental anatomy.",
+    "openItems": [
+      "Confirm the description and common concerns for each type of tooth."
+    ]
+  },
+  "toothTypes": {
+    "incisor": {
+      "title": "Incisors",
+      "role": "Cutting. These thin, sharp-edged front teeth bite food into pieces.",
+      "notice": "They're the teeth people see most when you smile and talk.",
+      "commonConcerns": [
+        "Chips and worn edges",
+        "Staining",
+        "Crowding or gaps",
+        "Sensitivity near the gumline"
+      ],
+      "relatedServiceSlugs": [
+        "cosmetic-bonding",
+        "porcelain-veneers",
+        "teeth-whitening"
+      ],
+      "relatedArticleSlugs": [
+        "teeth-whitening-professional-vs-at-home-options"
+      ]
+    },
+    "canine": {
+      "title": "Canines",
+      "role": "Gripping and tearing. The single pointed cusp holds on to food.",
+      "notice": "They sit at the corners of your smile, where the front teeth meet the back teeth.",
+      "commonConcerns": [
+        "Worn tips from grinding",
+        "Sensitivity near the gumline",
+        "Crowding"
+      ],
+      "relatedServiceSlugs": [
+        "night-guards",
+        "cosmetic-bonding",
+        "invisalign-clear-aligners"
+      ],
+      "relatedArticleSlugs": [
+        "common-causes-of-tooth-sensitivity"
+      ]
+    },
+    "premolar": {
+      "title": "Premolars",
+      "role": "Crushing and tearing. They pass food from the front teeth to the molars.",
+      "notice": "Most have two cusps: one on the cheek side and one on the tongue side.",
+      "commonConcerns": [
+        "Cavities between teeth",
+        "Aging or leaking fillings",
+        "Cracks",
+        "Sensitivity near the gumline"
+      ],
+      "relatedServiceSlugs": [
+        "dental-fillings",
+        "dental-crowns",
+        "night-guards"
+      ],
+      "relatedArticleSlugs": [
+        "dental-crown-vs-dental-filling"
+      ]
+    },
+    "molar": {
+      "title": "Molars",
+      "role": "Grinding. Their broad surfaces do most of the work of chewing.",
+      "notice": "The deep grooves on top can be narrower than a toothbrush bristle, so food and plaque hide there.",
+      "commonConcerns": [
+        "Cavities in the grooves",
+        "Cracks and broken cusps",
+        "Pain when biting",
+        "Large, aging fillings"
+      ],
+      "relatedServiceSlugs": [
+        "dental-fillings",
+        "dental-crowns",
+        "root-canal-treatment"
+      ],
+      "relatedArticleSlugs": [
+        "dental-crown-vs-dental-filling",
+        "common-causes-of-tooth-sensitivity"
+      ]
+    },
+    "wisdom": {
+      "title": "Wisdom teeth",
+      "role": "Grinding, when they have room to come in fully.",
+      "notice": "Not everyone has all four. Some never develop, and others stay under the gum.",
+      "commonConcerns": [
+        "Not enough room to come through",
+        "Decay that is hard to reach",
+        "Sore gum around the tooth"
+      ],
+      "relatedServiceSlugs": [
+        "tooth-extractions",
+        "digital-x-rays"
+      ],
+      "relatedArticleSlugs": []
+    }
+  },
+  "regions": {
+    "gums": {
+      "title": "Gums",
+      "role": "Healthy gums form a tight seal around the roots of your teeth.",
+      "notice": "Early gum inflammation (gingivitis) can be reversed. That's one reason regular cleanings matter.",
+      "commonConcerns": [
+        "Bleeding when you brush or floss",
+        "Red, puffy or tender gums",
+        "Gums that have pulled back",
+        "Bad breath that doesn't go away"
+      ],
+      "relatedServiceSlugs": [
+        "gum-disease-treatment",
+        "dental-exams-and-cleanings"
+      ],
+      "relatedArticleSlugs": [
+        "how-often-should-you-visit-the-dentist"
+      ]
+    },
+    "jaw": {
+      "title": "Jaw and jaw joint",
+      "role": "The jaw joints, just in front of your ears, let you open, close and chew.",
+      "notice": "Your teeth should only touch briefly while you chew. Clenching or grinding in your sleep puts far more force on them.",
+      "commonConcerns": [
+        "Tight or tired jaw in the morning",
+        "Headaches at the temples",
+        "Sore spots in front of the ears",
+        "Worn or flattened teeth"
+      ],
+      "relatedServiceSlugs": [
+        "night-guards"
+      ],
+      "relatedArticleSlugs": []
+    }
+  },
+  "layers": [
+    {
+      "id": "enamel",
+      "title": "Enamel",
+      "text": "The hard outer layer. It has no living nerve endings."
+    },
+    {
+      "id": "dentin",
+      "title": "Dentin",
+      "text": "The layer under the enamel. Thousands of tiny fluid-filled tubes lead from it toward the nerve, so exposed dentin can feel sensitive."
+    },
+    {
+      "id": "pulp",
+      "title": "Pulp",
+      "text": "The soft center, which holds the nerve and blood vessels. If bacteria reach it, a root canal may be needed to save the tooth."
+    },
+    {
+      "id": "gum",
+      "title": "Gum",
+      "text": "Soft tissue that seals around the tooth and protects the root."
+    },
+    {
+      "id": "bone",
+      "title": "Jawbone",
+      "text": "Holds the roots in place. Bone shrinks where a tooth is missing."
+    }
+  ],
+  "experiences": [
+    {
+      "label": "Sensitivity",
+      "concern": "tooth-sensitivity",
+      "areas": [
+        "teeth",
+        "gums"
+      ]
+    },
+    {
+      "label": "Discomfort or pain",
+      "concern": "toothache",
+      "areas": [
+        "teeth",
+        "gums",
+        "jaw"
+      ]
+    },
+    {
+      "label": "A chip, crack or break",
+      "concern": "chipped-tooth",
+      "areas": [
+        "teeth"
+      ]
+    },
+    {
+      "label": "A change in color",
+      "concern": "stained-teeth",
+      "areas": [
+        "teeth"
+      ]
+    },
+    {
+      "label": "A missing tooth",
+      "concern": "missing-tooth",
+      "areas": [
+        "teeth"
+      ]
+    },
+    {
+      "label": "It feels loose",
+      "concern": "loose-tooth",
+      "areas": [
+        "teeth"
+      ]
+    },
+    {
+      "label": "Bleeding or swollen gums",
+      "concern": "bleeding-gums",
+      "areas": [
+        "teeth",
+        "gums"
+      ]
+    },
+    {
+      "label": "Pain or clicking in my jaw",
+      "concern": "jaw-pain",
+      "areas": [
+        "jaw"
+      ]
+    }
+  ]
+}

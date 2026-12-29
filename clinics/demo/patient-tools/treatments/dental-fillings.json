@@ -1,0 +1,137 @@
+{
+  "name": "Dental filling",
+  "order": 8,
+  "situation": "Repairing a damaged tooth",
+  "serviceSlug": "dental-fillings",
+  "aftercareSlug": "dental-fillings",
+  "compareWith": [
+    "dental-crowns"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Tooth-Colored Fillings page; article “Dental crown vs. dental filling”.",
+    "openItems": [
+      "Confirm how long fillings usually last.",
+      "Check each drawing and caption under How it works, step by step."
+    ]
+  },
+  "steps": [
+    {
+      "scene": "filling-decay",
+      "caption": "Decay has damaged part of the tooth."
+    },
+    {
+      "scene": "filling-clean",
+      "caption": "The tooth is numbed, and only the damaged part is removed."
+    },
+    {
+      "scene": "filling-layers",
+      "caption": "Resin is added in layers and set with a light."
+    },
+    {
+      "scene": "filling-done",
+      "caption": "The filling is shaped and polished. The rest of the tooth stays as it was."
+    }
+  ],
+  "details": {
+    "what": {
+      "headline": "Material that fills a hole in the tooth",
+      "points": [
+        "Tooth-colored resin is bonded inside the tooth."
+      ],
+      "detail": ""
+    },
+    "concerns": {
+      "headline": "Small to medium cavities and small breaks",
+      "points": [],
+      "detail": ""
+    },
+    "candidates": {
+      "headline": "People whose tooth still has strong walls",
+      "points": [],
+      "detail": ""
+    },
+    "procedure": {
+      "headline": "The decay is removed and the space is filled",
+      "points": [
+        "The tooth is numbed",
+        "Decay is removed",
+        "Resin is added in layers, set with a light and polished"
+      ],
+      "detail": ""
+    },
+    "visits": {
+      "headline": "Usually 1 visit",
+      "points": [
+        "Often 30 to 60 minutes."
+      ],
+      "detail": ""
+    },
+    "timeline": {
+      "headline": "Done the same day",
+      "points": [],
+      "detail": ""
+    },
+    "recovery": {
+      "headline": "Eat once the numbness wears off",
+      "points": [
+        "Mild sensitivity to cold can last from a few days to two weeks."
+      ],
+      "detail": ""
+    },
+    "durability": {
+      "headline": "Often 7 to 12 years with good care",
+      "points": [
+        "Depends on its size, and whether you grind your teeth."
+      ],
+      "detail": ""
+    },
+    "maintenance": {
+      "headline": "Brush and floss as usual",
+      "points": [],
+      "detail": ""
+    },
+    "appearance": {
+      "headline": "Matched to your tooth",
+      "points": [],
+      "detail": ""
+    },
+    "toothStructure": {
+      "headline": "Only the damaged part is removed",
+      "points": [
+        "Relies on the tooth's own walls for strength."
+      ],
+      "detail": ""
+    },
+    "advantages": {
+      "headline": "",
+      "points": [
+        "Keeps more of your natural tooth",
+        "One visit",
+        "Suits small and medium cavities"
+      ],
+      "detail": ""
+    },
+    "limitations": {
+      "headline": "",
+      "points": [
+        "Doesn't protect a tooth with weak walls",
+        "Large fillings are more likely to fail",
+        "May need replacing over time"
+      ],
+      "detail": ""
+    },
+    "questions": {
+      "headline": "",
+      "points": [
+        "How much healthy tooth is left?",
+        "Is there a crack?",
+        "What would make you choose a crown instead?"
+      ],
+      "detail": ""
+    }
+  }
+}

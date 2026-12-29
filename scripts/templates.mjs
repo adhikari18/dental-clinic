@@ -21,7 +21,7 @@ import { basename, extname, join, normalize, resolve, dirname } from "node:path"
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const TEMPLATES = [
+export const TEMPLATES = [
   { name: "editorial", port: 3001 },
   { name: "bright", port: 3002 },
   { name: "clinical", port: 3003 },
@@ -33,11 +33,17 @@ const SHOWCASE_PORT = Number(process.env.SHOWCASE_PORT) || 3000;
 /**
  * Design-agnostic files that are identical in every template. Everything
  * else (components, pages, styles, Tailwind config) is template-specific.
+ * The patient tools take their look from each template's own
+ * src/components/patientToolsTheme.ts, ToolShowcase.tsx and globals.css.
  */
-const SHARED_PATHS = [
+export const SHARED_PATHS = [
   "src/content",
   "src/lib",
   "src/app/api",
+  "src/app/patient-tools",
+  "src/app/aftercare",
+  "src/components/patient-tools",
+  "src/components/AnalyticsScripts.tsx",
   "src/app/robots.ts",
   "src/app/sitemap.ts",
   "public/images",
@@ -172,9 +178,11 @@ function sync(from) {
   console.log(`\nCopied: ${SHARED_PATHS.join(", ")}, ${API_SHARED_FILE} → api/`);
 }
 
-const [cmd, ...rest] = process.argv.slice(2);
+const [cmd, ...rest] = process.argv[1] === fileURLToPath(import.meta.url) ? process.argv.slice(2) : ["none"];
 try {
   switch (cmd) {
+    case "none": // Imported, for example by a test.
+      break;
     case "dev":
       await Promise.all(TEMPLATES.map(ensureInstalled));
       await startAll("dev");

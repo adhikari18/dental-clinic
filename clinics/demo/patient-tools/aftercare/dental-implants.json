@@ -1,0 +1,221 @@
+{
+  "treatmentName": "Dental implant",
+  "title": "Dental implant recovery guide",
+  "metaDescription": "Aftercare following dental implant placement: the first days, the healing months, and looking after your implant for the long term.",
+  "cardText": "The first days, the healing months and long-term care",
+  "order": 2,
+  "serviceSlug": "dental-implants",
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Aftercare notes and treatment steps on the Dental Implants page; Emergency Dentistry page for warning signs. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: the procedure day, what may be normal, food, cleaning, smoking and activity, pain relief and when to call.",
+      "Confirm the stage days (day 14 and month 4)."
+    ]
+  },
+  "intro": "Healing happens in two parts. Your gum recovers over the first days. Then the bone slowly joins to the implant over a few months.",
+  "stages": [
+    {
+      "label": "Procedure day",
+      "startDay": 0,
+      "endDay": 0,
+      "headline": "Take it easy today.",
+      "expect": [
+        "Many patients find recovery milder than having a tooth removed."
+      ],
+      "normal": [
+        "Light oozing or pink saliva",
+        "Numbness for a few hours",
+        "Mild soreness"
+      ],
+      "eat": [
+        "Choose cool, soft foods once the numbness has gone."
+      ],
+      "care": [
+        "Bite gently on gauze if the area is bleeding.",
+        "Hold a cold pack on your cheek, 15 minutes on and 15 off.",
+        "Take pain relief as we advised at your visit."
+      ],
+      "avoid": [
+        "Smoking",
+        "Drinking through a straw",
+        "Hot food and drinks, alcohol and exercise",
+        "Touching the area"
+      ],
+      "hygiene": [
+        "Don't brush or rinse the area today. Brush your other teeth gently."
+      ],
+      "contact": [],
+      "checklist": [
+        "I'm eating soft foods",
+        "I haven't smoked",
+        "I haven't touched the area"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Days 1–2",
+      "startDay": 1,
+      "endDay": 2,
+      "headline": "The first 48 hours.",
+      "expect": [
+        "Swelling and soreness are often at their most noticeable now."
+      ],
+      "normal": [
+        "Some swelling or bruising",
+        "A little pink saliva",
+        "Soreness when you chew"
+      ],
+      "eat": [
+        "Stick to soft foods, and chew on the other side."
+      ],
+      "care": [
+        "Keep using a cold pack today if it helps.",
+        "Take pain relief as we advised at your visit."
+      ],
+      "avoid": [
+        "Smoking",
+        "Drinking through a straw",
+        "Hard, crunchy or chewy food",
+        "Heavy exercise"
+      ],
+      "hygiene": [
+        "Brush your other teeth as usual.",
+        "Rinse very gently with warm salt water after meals."
+      ],
+      "contact": [],
+      "checklist": [
+        "I rinsed gently after meals",
+        "I'm eating soft foods",
+        "I haven't smoked"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Days 3–14",
+      "startDay": 3,
+      "endDay": 14,
+      "headline": "Letting the gum settle.",
+      "expect": [
+        "Soreness and swelling ease day by day as the gum heals."
+      ],
+      "normal": [
+        "Fading bruising",
+        "Mild tenderness",
+        "An itchy or tight feeling around stitches"
+      ],
+      "eat": [
+        "Add firmer foods as it feels comfortable. Keep hard food away from the implant."
+      ],
+      "care": [
+        "Come to your follow-up visit, especially if you have stitches."
+      ],
+      "avoid": [
+        "Smoking",
+        "Chewing hard food on the implant",
+        "Pushing on the area with your tongue or fingers"
+      ],
+      "hygiene": [
+        "Brush gently around the area with a soft brush.",
+        "Keep rinsing after meals."
+      ],
+      "contact": [],
+      "checklist": [
+        "I brushed gently around the area",
+        "It feels better than a few days ago"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Weeks 3–16",
+      "startDay": 15,
+      "endDay": 120,
+      "headline": "The bone is joining to the implant.",
+      "expect": [
+        "Over 3 to 4 months, your jawbone joins tightly to the implant.",
+        "If the implant is near the front, you may be wearing a temporary tooth."
+      ],
+      "normal": [
+        "No pain. The area should feel comfortable."
+      ],
+      "eat": [
+        "Eat normally, but don't bite hard foods with a temporary tooth."
+      ],
+      "care": [
+        "Come to your planned visits, so we can check how it's healing."
+      ],
+      "avoid": [
+        "Smoking, which can stop the bone from joining to the implant",
+        "Biting hard or sticky food on the implant side"
+      ],
+      "hygiene": [
+        "Brush twice a day and clean between your teeth, gently around the implant."
+      ],
+      "contact": [
+        "The implant or temporary tooth feels loose"
+      ],
+      "checklist": [
+        "I brushed twice today",
+        "I cleaned gently around the implant"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Long-term care",
+      "startDay": 121,
+      "endDay": null,
+      "headline": "Looking after your implant.",
+      "expect": [
+        "Once the bone has healed, your final crown is fitted."
+      ],
+      "normal": [
+        "The implant crown should feel like a steady, comfortable tooth."
+      ],
+      "eat": [
+        "Eat as you usually would. Avoid chewing ice or very hard objects."
+      ],
+      "care": [
+        "Come to regular check-ups. Ask about a night guard if you grind your teeth."
+      ],
+      "avoid": [
+        "Smoking",
+        "Using your teeth to open things"
+      ],
+      "hygiene": [
+        "Brush twice a day, and floss around the implant crown daily.",
+        "Have a professional cleaning every six months."
+      ],
+      "contact": [
+        "The crown feels loose, or your bite feels different",
+        "The gum around it bleeds or is swollen"
+      ],
+      "checklist": [
+        "I brushed twice today",
+        "I flossed around the implant crown"
+      ],
+      "faqs": []
+    }
+  ],
+  "contactClinic": [
+    "You have severe pain, or pain that lingers",
+    "You notice swelling in your gums, cheek or jawline",
+    "You're not sure about anything in this guide",
+    "The implant, temporary tooth or crown feels loose",
+    "Bleeding doesn't stop after 30 minutes of firm pressure",
+    "You have a fever, pus or a bad taste from the area"
+  ],
+  "emergencySigns": [],
+  "faqs": [
+    {
+      "question": "Why does it take months?",
+      "answer": "The bone needs time to grow onto the surface of the implant. That bond is what holds your new tooth."
+    },
+    {
+      "question": "Can an implant get a cavity?",
+      "answer": "No, but the gum around it can become inflamed. That's why flossing and regular cleanings matter."
+    }
+  ]
+}

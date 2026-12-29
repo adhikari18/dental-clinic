@@ -29,8 +29,12 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: templates/*/package-lock.json
-      - name: Test the appointment handler and CMS sign-in
+          cache-dependency-path: |
+            templates/*/package-lock.json
+            tools/aftercare-cards/package-lock.json
+      - name: Install the aftercare card generator
+        run: npm ci --prefix tools/aftercare-cards
+      - name: Test the appointment handler, CMS sign-in, patient tools and aftercare cards
         run: npm test
       - name: Install template dependencies
         run: |
@@ -40,6 +44,8 @@ jobs:
       - name: Build the combined site
         env:
           AZURE_SITE_URL: ${{ vars.AZURE_SITE_URL || 'https://kind-island-0dd62cb10.6.azurestaticapps.net' }}
+          # Previews show patient tools content that a dentist hasn't approved. The live site never does.
+          PATIENT_TOOLS_PREVIEW: ${{ github.event_name == 'pull_request' }}
         run: npm run build:azure
       - name: Get GitHub deployment identity
         id: azure-identity

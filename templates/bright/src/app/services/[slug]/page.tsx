@@ -4,12 +4,14 @@ import type { Metadata } from "next";
 import { Phone, Clock, ArrowRight } from "lucide-react";
 import { allOfferedServices, getServiceBySlug, getRelatedServices } from "@/content/services";
 import { clinicConfig } from "@/content/clinicConfig";
+import { toolLinksForService } from "@/content/patientTools";
 import { createPageMetadata } from "@/lib/seo";
 import { getServicePageSchema } from "@/lib/structuredData";
 import { CTAButton } from "@/components/CTAButton";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { FinalCTASection } from "@/components/FinalCTASection";
 import { JsonLd } from "@/components/JsonLd";
+import { ToolLinks } from "@/components/patient-tools/ToolLinks";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { Container, Section, PageHeader, PlainList } from "@/components/ui";
 
@@ -55,6 +57,7 @@ export default async function ServicePage({ params }: Props) {
   const s = getServiceBySlug(slug);
   if (!s) notFound();
   const related = getRelatedServices(s.relatedServiceSlugs);
+  const tools = toolLinksForService(s.slug);
 
   return (
     <>
@@ -127,6 +130,12 @@ export default async function ServicePage({ params }: Props) {
               <Block id="aftercare" title="Aftercare">
                 <PlainList items={s.recoveryAndAftercare} />
               </Block>
+
+              {tools.length > 0 && (
+                <Block id="tools" title="Before and after your visit">
+                  <ToolLinks links={tools} />
+                </Block>
+              )}
 
               <Block id="cost" title="Cost & insurance">
                 <p className="text-base leading-relaxed text-charcoal">{s.costAndInsuranceNote}</p>

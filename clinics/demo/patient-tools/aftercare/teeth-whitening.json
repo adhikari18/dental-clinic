@@ -1,0 +1,198 @@
+{
+  "treatmentName": "Teeth whitening",
+  "title": "Teeth whitening aftercare guide",
+  "metaDescription": "Aftercare following teeth whitening: what to eat and drink in the first 48 hours, easing sensitivity, and keeping your shade.",
+  "cardText": "The first 48 hours, sensitivity and keeping your shade",
+  "order": 3,
+  "serviceSlug": "teeth-whitening",
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Aftercare notes, considerations and FAQ on the Teeth Whitening page. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: what sensitivity is normal, how to care for your teeth, what to avoid and when to call.",
+      "Should take-home trays have different advice?"
+    ]
+  },
+  "intro": "Your teeth pick up color more easily for the first 48 hours. After that, it's about keeping your new shade.",
+  "stages": [
+    {
+      "label": "Whitening day",
+      "startDay": 0,
+      "endDay": 0,
+      "headline": "Think white and pale foods.",
+      "expect": [
+        "Your teeth pick up stains more easily for the next 48 hours."
+      ],
+      "normal": [
+        "Sensitivity to cold",
+        "Short twinges",
+        "Slightly tender gums"
+      ],
+      "eat": [
+        "Choose pale foods and drinks. If it would stain a white shirt, save it for later."
+      ],
+      "care": [
+        "Be gentle when you brush tonight."
+      ],
+      "avoid": [
+        "Coffee",
+        "Red wine",
+        "Dark berries",
+        "Soy sauce",
+        "Curry"
+      ],
+      "hygiene": [
+        "If your teeth are often sensitive to cold, use a gentle desensitizing toothpaste."
+      ],
+      "contact": [],
+      "checklist": [
+        "I avoided coffee, red wine and dark foods",
+        "I used a desensitizing toothpaste, if I need one"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Day 1",
+      "startDay": 1,
+      "endDay": 1,
+      "headline": "Keep avoiding dark food and drink.",
+      "expect": [
+        "Sensitivity often eases within a day or two."
+      ],
+      "normal": [
+        "Some sensitivity to hot or cold",
+        "Slightly tender gums"
+      ],
+      "eat": [
+        "Stay with pale foods and drinks today."
+      ],
+      "care": [
+        "If your teeth are sensitive, skip very hot or icy drinks."
+      ],
+      "avoid": [
+        "Coffee",
+        "Red wine",
+        "Dark berries",
+        "Soy sauce",
+        "Curry"
+      ],
+      "hygiene": [
+        "If your teeth are often sensitive to cold, keep using a gentle desensitizing toothpaste."
+      ],
+      "contact": [],
+      "checklist": [
+        "I avoided coffee, red wine and dark foods"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Day 2",
+      "startDay": 2,
+      "endDay": 2,
+      "headline": "The first 48 hours end today.",
+      "expect": [
+        "The 48 hours count from the end of your treatment."
+      ],
+      "normal": [
+        "Mild sensitivity that is fading"
+      ],
+      "eat": [
+        "Stay with pale foods and drinks until a full 48 hours have passed."
+      ],
+      "care": [
+        "Brush gently with a soft brush."
+      ],
+      "avoid": [
+        "Coffee, red wine and dark foods, until 48 hours have passed"
+      ],
+      "hygiene": [
+        "Brush and floss gently as usual."
+      ],
+      "contact": [],
+      "checklist": [
+        "It has been a full 48 hours since my treatment"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Days 3–7",
+      "startDay": 3,
+      "endDay": 7,
+      "headline": "Back to normal, with a gentle toothpaste.",
+      "expect": [
+        "Your teeth should be back to feeling as they usually do."
+      ],
+      "normal": [
+        "Little or no sensitivity by now"
+      ],
+      "eat": [
+        "Go back to your usual foods. Rinse with water after coffee, tea or red wine."
+      ],
+      "care": [
+        "Brush twice a day with a soft brush."
+      ],
+      "avoid": [
+        "Smoking, which stains teeth again"
+      ],
+      "hygiene": [
+        "If your teeth are often sensitive, use a desensitizing toothpaste for the first week."
+      ],
+      "contact": [],
+      "checklist": [
+        "I brushed twice today"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Keeping your shade",
+      "startDay": 8,
+      "endDay": null,
+      "headline": "Make it last.",
+      "expect": [
+        "Results often last 1 to 3 years. Coffee, tea and red wine can shorten that."
+      ],
+      "normal": [
+        "Color slowly picking up over time"
+      ],
+      "eat": [
+        "Rinse with water after dark foods and drinks."
+      ],
+      "care": [
+        "If you have custom trays, ask us about touch-ups after your regular cleaning."
+      ],
+      "avoid": [
+        "Smoking",
+        "Using whitening products more often than we advise"
+      ],
+      "hygiene": [
+        "Keep up with your regular cleanings."
+      ],
+      "contact": [],
+      "checklist": [
+        "I've had my regular cleaning"
+      ],
+      "faqs": []
+    }
+  ],
+  "contactClinic": [
+    "You have severe or lingering pain",
+    "You're worried about your gums or how your teeth feel",
+    "You're not sure about anything in this guide",
+    "Sensitivity or sore gums last more than a few days",
+    "You see a sore or white patch on your gums that isn't fading"
+  ],
+  "emergencySigns": [],
+  "faqs": [
+    {
+      "question": "Why didn't my crown or filling get lighter?",
+      "answer": "Whitening gel only works on natural enamel. Ask us about your options if the difference bothers you."
+    },
+    {
+      "question": "Does whitening damage enamel?",
+      "answer": "Dentist-supervised whitening gels don't thin or etch your enamel."
+    }
+  ]
+}

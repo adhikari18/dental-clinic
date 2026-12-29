@@ -7,9 +7,11 @@
     "preview": "node scripts/templates.mjs preview",
     "build": "node scripts/templates.mjs build",
     "build:azure": "node scripts/build-azure.mjs",
-    "setup": "node scripts/templates.mjs setup",
+    "setup": "node scripts/templates.mjs setup && npm ci --prefix tools/aftercare-cards",
     "sync-content": "node scripts/templates.mjs sync",
-    "test": "node --test scripts/*.test.mjs",
+    "review-pack": "node scripts/review-pack.mjs",
+    "aftercare-cards": "node tools/aftercare-cards/generate.mjs",
+    "test": "node --test scripts/*.test.mjs tools/aftercare-cards/*.test.mjs",
     "cms": "npx --yes decap-server@3.12.0"
   }
 }

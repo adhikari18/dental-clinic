@@ -8,15 +8,28 @@ import { clinicConfig } from "@/content/clinicConfig";
 import { serviceCategories, getServicesByCategory } from "@/content/services";
 import { trackConversionEvent } from "@/lib/analytics";
 
-const links = [
+interface NavLink {
+  href: string;
+  label: string;
+}
+
+const linksBefore: NavLink[] = [
   { href: "/about", label: "About" },
   { href: "/new-patients", label: "New Patients" },
+];
+const linksAfter: NavLink[] = [
   { href: "/insurance-financing", label: "Insurance" },
   { href: "/blog", label: "Learn" },
   { href: "/contact", label: "Contact" },
 ];
 
-export function Header() {
+/** `patientLinks` is empty until a patient tool or aftercare guide is published. */
+export function Header({ patientLinks }: { patientLinks: NavLink[] }) {
+  const links = [...linksBefore, ...patientLinks, ...linksAfter];
+  // The extra links need more room, so the full menu starts at a wider screen.
+  const roomy = patientLinks.length === 0;
+  const menuFrom = roomy ? "gap-7 lg:flex" : "gap-5 xl:flex";
+  const hiddenFrom = roomy ? "lg:hidden" : "xl:hidden";
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -55,7 +68,7 @@ export function Header() {
 
   const active = (href: string) => pathname === href || pathname.startsWith(href + "/");
   const navLink = (href: string) =>
-    `relative py-6 text-[15px] font-medium transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded ${
+    `relative whitespace-nowrap py-6 text-[15px] font-medium transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded ${
       active(href) ? "text-primary after:bg-secondary" : "text-charcoal hover:text-primary after:bg-transparent"
     }`;
 
@@ -103,11 +116,11 @@ export function Header() {
               <span className="block font-heading text-lg font-extrabold tracking-tight text-primary">
                 {clinicConfig.name}
               </span>
-              <span className="block text-xs text-charcoal-subtle">{clinicConfig.tagline}</span>
+              <span className={`block text-xs text-charcoal-subtle ${roomy ? "" : "xl:hidden 2xl:block"}`}>{clinicConfig.tagline}</span>
             </span>
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+          <nav aria-label="Primary" className={`hidden items-center ${menuFrom}`}>
             <div
               ref={dropdownRef}
               className="relative"
@@ -174,7 +187,7 @@ export function Header() {
             <a
               href={clinicConfig.contact.phoneHref}
               onClick={() => trackConversionEvent("call_click", { ui_location: "header" })}
-              className="hidden min-h-[44px] items-center gap-2 rounded-lg border border-surface-sand px-4 font-heading text-[15px] font-bold text-primary hover:border-primary xl:inline-flex"
+              className={`hidden min-h-[44px] items-center gap-2 rounded-lg border border-surface-sand px-4 font-heading text-[15px] font-bold text-primary hover:border-primary ${roomy ? "xl:inline-flex" : "2xl:inline-flex"}`}
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
               Call
@@ -193,7 +206,7 @@ export function Header() {
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-surface-sand text-primary lg:hidden"
+              className={`inline-flex h-11 w-11 items-center justify-center rounded-lg border border-surface-sand text-primary ${hiddenFrom}`}
             >
               {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
@@ -204,7 +217,7 @@ export function Header() {
       {open && (
         <div
           id="mobile-nav"
-          className="fixed inset-x-0 bottom-0 top-[72px] md:top-[112px] overflow-y-auto bg-white px-5 pb-32 pt-4 lg:hidden"
+          className={`fixed inset-x-0 bottom-0 top-[72px] md:top-[112px] overflow-y-auto bg-white px-5 pb-32 pt-4 ${hiddenFrom}`}
         >
           <nav aria-label="Mobile" className="flex flex-col divide-y divide-surface-sand">
             {[{ href: "/services", label: "Services" }, ...links].map((l) => (

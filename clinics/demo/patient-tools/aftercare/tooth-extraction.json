@@ -1,0 +1,229 @@
+{
+  "treatmentName": "Tooth extraction",
+  "title": "Tooth extraction recovery guide",
+  "metaDescription": "Day-by-day aftercare following a tooth extraction: what to eat, what to avoid, and when to call the clinic.",
+  "cardText": "Protecting the clot, soft foods and what to avoid",
+  "order": 1,
+  "serviceSlug": "tooth-extractions",
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Aftercare notes, treatment steps and FAQ on the Tooth Extractions page; Emergency Dentistry page for warning signs. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: what may be normal, pain relief, rinsing and brushing, activity, the days 4–7 advice and when to call.",
+      "Confirm the stage days, and add anything about stitches or bone grafts."
+    ]
+  },
+  "intro": "A blood clot forms where your tooth was, and it protects the area while it heals. Most of this guide is about keeping that clot in place.",
+  "stages": [
+    {
+      "label": "Procedure day",
+      "startDay": 0,
+      "endDay": 0,
+      "headline": "Rest, and let the clot form.",
+      "expect": [
+        "Your mouth will be numb at first.",
+        "You'll go home with extra gauze and written aftercare instructions."
+      ],
+      "normal": [
+        "Light oozing or pink saliva",
+        "Numbness for a few hours",
+        "Soreness as the numbness wears off"
+      ],
+      "eat": [
+        "Choose cool, soft foods, such as yogurt, mashed potatoes, scrambled eggs, or a smoothie eaten with a spoon."
+      ],
+      "care": [
+        "Bite gently on gauze for 30 to 45 minutes. This helps a protective blood clot form.",
+        "Take pain relief as we advised at your visit.",
+        "Hold a cold pack on your cheek, 15 minutes on and 15 off.",
+        "Rest, with your head slightly raised."
+      ],
+      "avoid": [
+        "Drinking through a straw",
+        "Smoking",
+        "Forceful spitting",
+        "Vigorous rinsing",
+        "Hot drinks, alcohol and exercise"
+      ],
+      "hygiene": [
+        "Don't brush or rinse the area today. Brush your other teeth gently."
+      ],
+      "contact": [],
+      "checklist": [
+        "I kept gentle pressure on the gauze for 30 to 45 minutes",
+        "I'm eating soft foods",
+        "I haven't used a straw",
+        "I haven't smoked",
+        "I haven't spat or rinsed hard"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Day 1",
+      "startDay": 1,
+      "endDay": 1,
+      "headline": "Keep protecting the clot.",
+      "expect": [
+        "Our team will call to check in with you."
+      ],
+      "normal": [
+        "Some swelling or bruising",
+        "A little pink saliva",
+        "A stiff jaw"
+      ],
+      "eat": [
+        "Choose cool, soft foods, such as yogurt, mashed potatoes, scrambled eggs, or a smoothie eaten with a spoon."
+      ],
+      "care": [
+        "Keep protecting the area. The first 72 hours matter most for the clot.",
+        "Take pain relief as we advised at your visit."
+      ],
+      "avoid": [
+        "Drinking through a straw",
+        "Smoking",
+        "Forceful spitting",
+        "Vigorous rinsing"
+      ],
+      "hygiene": [
+        "Brush your other teeth as usual, staying clear of the area.",
+        "Rinse very gently with warm salt water. Let it fall from your mouth instead of spitting."
+      ],
+      "contact": [],
+      "checklist": [
+        "I'm eating soft foods",
+        "I haven't used a straw",
+        "I haven't smoked",
+        "I haven't spat or rinsed hard"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Day 2",
+      "startDay": 2,
+      "endDay": 2,
+      "headline": "Keep going with soft foods.",
+      "expect": [
+        "Swelling often peaks around now, then starts to ease."
+      ],
+      "normal": [
+        "Swelling or bruising",
+        "Soreness that is slowly easing"
+      ],
+      "eat": [
+        "Choose cool, soft foods, such as yogurt, mashed potatoes, scrambled eggs, or a smoothie eaten with a spoon."
+      ],
+      "care": [
+        "Keep protecting the area. You're still within the first 72 hours."
+      ],
+      "avoid": [
+        "Drinking through a straw",
+        "Smoking",
+        "Forceful spitting",
+        "Vigorous rinsing"
+      ],
+      "hygiene": [
+        "Keep brushing your other teeth, and rinse gently with warm salt water after meals."
+      ],
+      "contact": [],
+      "checklist": [
+        "I'm eating soft foods",
+        "I haven't used a straw",
+        "I haven't smoked",
+        "I haven't spat or rinsed hard"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Day 3",
+      "startDay": 3,
+      "endDay": 3,
+      "headline": "The first 72 hours end today.",
+      "expect": [
+        "The 72 hours count from the time of your procedure, so check the clock before you relax the rules."
+      ],
+      "normal": [
+        "Less pain and swelling than before",
+        "A white or yellowish layer over the socket as it heals"
+      ],
+      "eat": [
+        "Soft foods are recommended for the first 2 to 3 days."
+      ],
+      "care": [
+        "Keep protecting the area until a full 72 hours have passed."
+      ],
+      "avoid": [
+        "Straws, smoking, forceful spitting and hard rinsing, until at least 72 hours have passed"
+      ],
+      "hygiene": [
+        "Keep up gentle salt water rinses after meals."
+      ],
+      "contact": [
+        "Pain is getting worse instead of better"
+      ],
+      "checklist": [
+        "It has been a full 72 hours since my procedure"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Days 4–7",
+      "startDay": 4,
+      "endDay": 7,
+      "headline": "Easing back into your routine.",
+      "expect": [
+        "The gum keeps closing over. The bone underneath takes a few months to heal."
+      ],
+      "normal": [
+        "A dip in the gum that slowly fills in",
+        "Mild tenderness when food touches it"
+      ],
+      "eat": [
+        "Return to your usual foods as it feels comfortable. Chew on the other side if it's tender."
+      ],
+      "care": [
+        "If you're planning to replace the tooth, ask us about the next step."
+      ],
+      "avoid": [
+        "Poking the area with your tongue or fingers",
+        "Smoking, which slows healing"
+      ],
+      "hygiene": [
+        "Brush gently near the area, and keep food out with salt water rinses."
+      ],
+      "contact": [],
+      "checklist": [
+        "I brushed gently near the area",
+        "The area feels better than last week"
+      ],
+      "faqs": []
+    }
+  ],
+  "contactClinic": [
+    "You have severe pain, or pain that lingers",
+    "You notice swelling in your gums, cheek or jawline",
+    "You think the clot has come loose (this is called dry socket)",
+    "You're not sure about anything in this guide",
+    "Bleeding doesn't stop after 30 minutes of firm pressure",
+    "Pain or swelling gets worse after day 3",
+    "You have a fever, or a bad taste or smell from the area",
+    "Numbness hasn't worn off by the next day"
+  ],
+  "emergencySigns": [],
+  "faqs": [
+    {
+      "question": "Why can't I use a straw?",
+      "answer": "Sucking on a straw can pull the clot out of place. Without the clot, the area can become sore. This is called dry socket."
+    },
+    {
+      "question": "Do I need to replace the tooth?",
+      "answer": "A gap can let nearby teeth tilt and the tooth opposite drift. Ask us about an implant or bridge."
+    },
+    {
+      "question": "Why was a bone graft suggested?",
+      "answer": "The jawbone can shrink after a tooth is removed. A small graft helps keep its shape, so an implant is easier to place later."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "title": "Yellow or stained teeth",
+  "cardText": "Dull, stained or uneven color",
+  "illustration": "stained-teeth",
+  "order": 8,
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Teeth Whitening, Porcelain Veneers and Root Canal pages; whitening article.",
+    "openItems": []
+  },
+  "steps": [
+    {
+      "question": "color"
+    }
+  ],
+  "summary": "Teeth change color for different reasons. Some stains sit on the surface, and others are inside the tooth. That's why it helps to know the cause before you try to whiten.",
+  "explanations": [
+    {
+      "title": "Everyday staining",
+      "text": "Coffee, tea, red wine and dark berries leave color in the enamel over time. Teeth also change naturally with age."
+    },
+    {
+      "title": "Deeper discoloration",
+      "text": "Some gray or uneven staining comes from inside the tooth and doesn't respond as well to whitening."
+    },
+    {
+      "title": "One darker tooth",
+      "text": "A single tooth that darkens can be a sign that its nerve was damaged. Have it checked."
+    },
+    {
+      "title": "Crowns, veneers and fillings",
+      "text": "These don't change color with whitening gel, so they can stop matching the teeth around them."
+    }
+  ],
+  "examine": [
+    "What kind of staining it is",
+    "Cavities, or exposed roots",
+    "Existing crowns, veneers and fillings"
+  ],
+  "nextSteps": [
+    "Book an exam before you whiten, so we can check that your teeth and gums are healthy.",
+    "If a single tooth has turned dark, tell us when you book."
+  ],
+  "questionsToAsk": [
+    "What is causing the color change?",
+    "Would whitening work for me?",
+    "Will my crowns or fillings still match?",
+    "What are the alternatives if whitening isn't suitable?"
+  ],
+  "relatedServiceSlugs": [
+    "teeth-whitening",
+    "porcelain-veneers",
+    "cosmetic-bonding"
+  ],
+  "relatedArticleSlugs": [
+    "teeth-whitening-professional-vs-at-home-options"
+  ]
+}

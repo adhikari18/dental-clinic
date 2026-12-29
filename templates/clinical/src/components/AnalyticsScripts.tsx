@@ -1,17 +1,43 @@
+"use client";
+
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
+import { isPrivatePath } from "@/lib/patient-tools/privacy.mjs";
+
+const ga4Id = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID;
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 
 /**
- * Lightweight, Deferred Analytics & Conversion Scripts
- * Only loads when environment variables are configured in production.
- * Configured with `anonymize_ip` and zero PHI/PII URL collection.
+ * Lightweight, deferred analytics and conversion scripts. They load only when a
+ * measurement ID is configured, and never on the patient tools or aftercare guides.
+ *
+ * A script that has loaded keeps running as visitors move between pages without a reload,
+ * so links between the two kinds of page load the next page in full. That way a tracked
+ * page and a private page never share a document.
+ *
+ * `basePath` is the subfolder the site is served from, if any.
  */
-export function AnalyticsScripts() {
-  const ga4Id = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID;
-  const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
+export function AnalyticsScripts({ basePath }: { basePath: string }) {
+  const pathname = usePathname();
+  const isPrivate = isPrivatePath(pathname);
 
-  if (!ga4Id && !gtmId) {
-    return null;
-  }
+  useEffect(() => {
+    if (!ga4Id && !gtmId) return;
+    const onClick = (event: MouseEvent) => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest("a") : null;
+      if (!link || link.target || link.origin !== window.location.origin) return;
+      if (isPrivatePath(link.pathname.slice(basePath.length)) === isPrivate) return;
+      event.preventDefault();
+      event.stopPropagation();
+      window.location.assign(link.href);
+    };
+    window.addEventListener("click", onClick, true);
+    return () => window.removeEventListener("click", onClick, true);
+  }, [basePath, isPrivate]);
+
+  if (isPrivate) return null;
 
   return (
     <>
@@ -50,4 +76,3 @@ export function AnalyticsScripts() {
     </>
   );
 }
-

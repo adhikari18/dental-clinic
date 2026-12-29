@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { basename, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,10 +22,16 @@ for (const name of templates) {
   }
 }
 
+if (!existsSync(join(root, "tools/aftercare-cards/node_modules"))) {
+  throw new Error("Run `npm ci --prefix tools/aftercare-cards` first. The build creates the aftercare cards for staff.");
+}
+
 // Templates read the clinic's content from ../../clinics/demo (the `@clinic` path in each
 // tsconfig.json), so each build copy below sits two folders under the repo root too.
 const work = mkdtempSync(join(root, ".azure-build-"));
 const output = join(work, "dist");
+// Pull request previews show content that a dentist hasn't approved. The live site never does.
+const preview = process.env.PATIENT_TOOLS_PREVIEW === "true";
 const aliases = {
   "/services/invisalign": "/services/invisalign-clear-aligners",
   "/services/cleanings": "/services/dental-exams-and-cleanings",
@@ -94,8 +100,16 @@ export default function imageLoader({ src, width }) {
     });
     if (result.error) throw result.error;
     if (result.status !== 0) throw new Error(`Static export failed for ${name}.`);
+    const exported = readdirSync(join(project, "out"), { recursive: true }).filter((file) => file.endsWith(".html"));
+    const drafts = exported.filter((file) => readFileSync(join(project, "out", file), "utf8").includes("data-draft-content"));
+    if (!preview && drafts.length) throw new Error(`Unapproved content in the live site: ${name}/${drafts.join(", ")}`);
     cpSync(join(project, "out"), join(output, name), { recursive: true });
   }
+
+  // Printable cards for the published guides, next to the CMS where staff work.
+  const { generateCards } = await import("../tools/aftercare-cards/generate.mjs");
+  const cards = await generateCards({ out: join(output, "admin/aftercare-cards"), preview });
+  console.log(`Aftercare cards: ${cards.guides.filter((g) => g.files).length} of ${cards.guides.length} guides${preview ? " (samples)" : ""}`);
 
   writeFileSync(join(output, "ports.json"), JSON.stringify(
     Object.fromEntries(templates.map((name) => [name, `/${name}/`])),

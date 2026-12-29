@@ -1,0 +1,56 @@
+{
+  "title": "Something else",
+  "cardText": "Not sure, or not on this list",
+  "illustration": "something-else",
+  "order": 14,
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Exams & Cleanings and Emergency Dentistry pages.",
+    "openItems": []
+  },
+  "steps": [
+    {
+      "question": "where"
+    },
+    {
+      "question": "injury-effect"
+    },
+    {
+      "question": "swelling"
+    },
+    {
+      "question": "impact"
+    }
+  ],
+  "summary": "You don't need to know what's wrong before you contact us. Tell us what you've noticed, and we'll take it from there.",
+  "explanations": [
+    {
+      "title": "Problems don't always hurt",
+      "text": "Early decay and early gum disease often cause no pain, so a checkup is useful even when a change seems small."
+    }
+  ],
+  "examine": [
+    "Your teeth, gums and bite",
+    "Your tongue, cheeks and palate",
+    "Digital X-rays, if they're needed"
+  ],
+  "nextSteps": [
+    "Call us, or book an exam and describe what you've noticed.",
+    "Call us if you have severe pain, swelling, or pain that keeps you awake. We keep time open each day for urgent visits."
+  ],
+  "questionsToAsk": [
+    "What do you think is causing this?",
+    "Do I need treatment now?",
+    "What should I look out for?"
+  ],
+  "relatedServiceSlugs": [
+    "dental-exams-and-cleanings",
+    "emergency-dentistry"
+  ],
+  "relatedArticleSlugs": [
+    "what-to-expect-during-your-first-dental-visit"
+  ]
+}

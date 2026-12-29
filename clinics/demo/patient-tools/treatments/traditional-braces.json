@@ -1,0 +1,126 @@
+{
+  "name": "Traditional braces",
+  "order": 10,
+  "situation": "Straightening teeth",
+  "serviceSlug": "",
+  "aftercareSlug": "",
+  "compareWith": [
+    "clear-aligners"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "No page on this site describes braces. Only what the Clear Aligners page says by contrast is filled in. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: what braces help with, who they suit, the steps, visits, timeline, recovery, advantages, limitations and questions.",
+      "Does the practice offer braces? If not, mark this Do not publish.",
+      "Check the drawing and its caption."
+    ]
+  },
+  "steps": [
+    {
+      "scene": "braces",
+      "caption": "Brackets and a wire are fixed to the teeth. They stay on while you eat, brush and floss."
+    }
+  ],
+  "details": {
+    "what": {
+      "headline": "Brackets and wires fixed to the teeth",
+      "points": [],
+      "detail": ""
+    },
+    "maintenance": {
+      "headline": "Stay on while you eat, brush and floss",
+      "points": [],
+      "detail": ""
+    },
+    "appearance": {
+      "headline": "Visible when you smile and talk",
+      "points": [],
+      "detail": ""
+    },
+    "toothStructure": {
+      "headline": "Teeth are moved, not reshaped",
+      "points": [],
+      "detail": ""
+    },
+    "concerns": {
+      "headline": "Crooked or crowded teeth and bite problems",
+      "points": [
+        "Can also close gaps."
+      ],
+      "detail": ""
+    },
+    "candidates": {
+      "headline": "Children, teens and adults",
+      "points": [
+        "Teeth and gums need to be healthy first."
+      ],
+      "detail": ""
+    },
+    "procedure": {
+      "headline": "Brackets are bonded and joined by a wire",
+      "points": [
+        "Exam, X-rays and photos",
+        "Brackets and wire are fitted",
+        "The wire is adjusted at regular visits",
+        "A retainer holds the result afterward"
+      ],
+      "detail": ""
+    },
+    "visits": {
+      "headline": "A check every 4 to 8 weeks",
+      "points": [],
+      "detail": ""
+    },
+    "timeline": {
+      "headline": "Often 1 to 3 years",
+      "points": [
+        "Depends on how far the teeth need to move."
+      ],
+      "detail": ""
+    },
+    "recovery": {
+      "headline": "Some soreness after fitting and adjustments",
+      "points": [
+        "It usually settles in a few days."
+      ],
+      "detail": ""
+    },
+    "durability": {
+      "headline": "A retainer is needed to hold the result",
+      "points": [
+        "Teeth can shift without one."
+      ],
+      "detail": ""
+    },
+    "advantages": {
+      "headline": "",
+      "points": [
+        "Works for a wide range of problems",
+        "Stays on, so there is nothing to remember to wear"
+      ],
+      "detail": ""
+    },
+    "limitations": {
+      "headline": "",
+      "points": [
+        "Visible",
+        "Cleaning takes more care",
+        "Some hard and sticky foods are off the menu"
+      ],
+      "detail": ""
+    },
+    "questions": {
+      "headline": "",
+      "points": [
+        "Am I suited to braces or aligners?",
+        "How long might mine take?",
+        "How do I clean around the brackets?"
+      ],
+      "detail": ""
+    }
+  }
+}

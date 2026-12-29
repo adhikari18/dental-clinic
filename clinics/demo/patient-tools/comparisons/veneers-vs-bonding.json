@@ -1,0 +1,34 @@
+{
+  "title": "Veneers vs. dental bonding",
+  "cardText": "Two ways to change how front teeth look",
+  "metaTitle": "Veneers vs. Dental Bonding: Compare Your Options",
+  "metaDescription": "Compare porcelain veneers and dental bonding: visits, stain resistance, care, and how much of your natural tooth each one changes.",
+  "order": 3,
+  "treatments": [
+    "porcelain-veneers",
+    "cosmetic-bonding"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Porcelain Veneers and Cosmetic Bonding pages.",
+    "openItems": []
+  },
+  "intro": [
+    "Bonding adds a little tooth-colored resin where it's needed. Veneers cover the whole front of the tooth with thin porcelain."
+  ],
+  "whenItDepends": "Bonding often suits one to three small chips or gaps. Veneers suit bigger changes to color, shape and length across several teeth.",
+  "faqs": [
+    {
+      "question": "Can I start with bonding and get veneers later?",
+      "answer": "Often, yes. Bonding usually leaves the natural tooth in place, so it doesn't rule out veneers in the future."
+    },
+    {
+      "question": "Do veneers or bonding stain?",
+      "answer": "Glazed porcelain resists stains. Bonding resin is slightly more porous, so coffee and red wine can stain it over time."
+    }
+  ],
+  "relatedArticleSlugs": []
+}

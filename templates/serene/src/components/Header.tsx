@@ -8,15 +8,25 @@ import { clinicConfig } from "@/content/clinicConfig";
 import { serviceCategories, getServicesByCategory } from "@/content/services";
 import { trackConversionEvent } from "@/lib/analytics";
 
-const links = [
+interface NavLink {
+  href: string;
+  label: string;
+}
+
+const linksBefore: NavLink[] = [
   { href: "/about", label: "About" },
   { href: "/new-patients", label: "New Patients" },
+];
+const linksAfter: NavLink[] = [
   { href: "/insurance-financing", label: "Insurance" },
   { href: "/blog", label: "Journal" },
   { href: "/contact", label: "Contact" },
 ];
 
-export function Header() {
+/** `patientLinks` is empty until a patient tool or aftercare guide is published. */
+export function Header({ patientLinks }: { patientLinks: NavLink[] }) {
+  const links = [...linksBefore, ...patientLinks, ...linksAfter];
+  const roomy = patientLinks.length === 0;
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -55,7 +65,7 @@ export function Header() {
 
   const active = (href: string) => pathname === href || pathname.startsWith(href + "/");
   const navLink = (href: string) =>
-    `py-3.5 text-[13px] uppercase tracking-[0.2em] transition-colors ${
+    `py-3.5 text-[13px] uppercase transition-colors ${roomy ? "tracking-[0.2em]" : "tracking-[0.12em] xl:tracking-[0.16em]"} ${
       active(href) ? "text-secondary-dark" : "text-charcoal hover:text-secondary-dark"
     }`;
 
@@ -97,7 +107,7 @@ export function Header() {
       </div>
 
       <nav aria-label="Primary" className="hidden border-t border-surface-sand lg:block">
-        <div className="relative mx-auto flex max-w-6xl items-center justify-center gap-10 px-10">
+        <div className={`relative mx-auto flex max-w-6xl items-center justify-center px-10 ${roomy ? "gap-10" : "gap-4 xl:gap-6"}`}>
           <div
             ref={dropdownRef}
             className="flex items-center"
@@ -115,7 +125,7 @@ export function Header() {
               }}
               aria-expanded={servicesOpen}
               aria-label="Toggle treatments menu"
-              className="ml-1 inline-flex items-center py-3.5 text-charcoal hover:text-secondary-dark"
+              className="-mr-1.5 inline-flex w-7 items-center justify-center py-3.5 text-charcoal hover:text-secondary-dark"
             >
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`}

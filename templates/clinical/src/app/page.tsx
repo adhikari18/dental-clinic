@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Stethoscope, ScanLine, FileCheck2, Armchair, ArrowRight, ShieldCheck, Eye, Receipt, Phone } from "lucide-react";
 import { createPageMetadata } from "@/lib/seo";
 import { clinicConfig, dentists, testimonials, generalFaqs } from "@/content/clinicConfig";
+import { toolCards } from "@/content/patientTools";
 import { featuredHomeServices, serviceCategories, getServicesByCategory } from "@/content/services";
 import { Hero } from "@/components/Hero";
 import { ServiceCard } from "@/components/ServiceCard";
@@ -10,6 +11,7 @@ import { DentistProfile } from "@/components/DentistProfile";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { VisitInfo } from "@/components/ContactInformation";
 import { FinalCTASection } from "@/components/FinalCTASection";
+import { ToolShowcase } from "@/components/ToolShowcase";
 import { CTAButton } from "@/components/CTAButton";
 import { Container, Section, SectionTitle } from "@/components/ui";
 
@@ -62,6 +64,18 @@ export default function HomePage() {
           </ul>
         </Container>
       </section>
+
+      {/* Patient tools */}
+      {toolCards.length > 0 && (
+        <Section tone="soft" labelledBy="tools-heading" className="!pb-0">
+          <Container>
+            <SectionTitle id="tools-heading" eyebrow="Patient tools" title="How can we help you today?" />
+            <div className="mt-10">
+              <ToolShowcase tools={toolCards} />
+            </div>
+          </Container>
+        </Section>
+      )}
 
       {/* Introduction */}
       <Section tone="soft" labelledBy="intro-heading">
@@ -123,7 +137,7 @@ export default function HomePage() {
                   <Link href={`/services#${cat.slug}`} className="font-heading text-lg font-bold text-primary hover:underline">
                     {cat.title}
                   </Link>
-                  <p className="mt-1 text-sm text-charcoal-subtle">{list.length} treatments</p>
+                  <p className="mt-1 text-sm text-charcoal-muted">{list.length} treatments</p>
                   <ul className="mt-4 space-y-1.5 text-[15px]">
                     {list.slice(0, 4).map((s) => (
                       <li key={s.slug}>

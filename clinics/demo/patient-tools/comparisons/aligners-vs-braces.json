@@ -1,0 +1,33 @@
+{
+  "title": "Clear aligners vs. traditional braces",
+  "cardText": "Removable trays, or fixed brackets and wires",
+  "metaTitle": "Clear Aligners vs. Braces: Compare Your Options",
+  "metaDescription": "Compare clear aligners such as Invisalign with traditional braces: how each works, daily care, and what to ask at a consultation.",
+  "order": 5,
+  "treatments": [
+    "clear-aligners",
+    "traditional-braces"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Invisalign / Clear Aligners page.",
+    "openItems": [
+      "Finish the traditional braces details first.",
+      "Explain when braces are the better choice."
+    ]
+  },
+  "intro": [
+    "Clear aligners are trays you take out to eat and brush. Traditional braces are brackets and wires that stay on your teeth until treatment ends."
+  ],
+  "whenItDepends": "How far your teeth and jaw need to move matters. Severe jaw differences may need an orthodontic specialist.",
+  "faqs": [
+    {
+      "question": "Do I need a retainer afterward?",
+      "answer": "Yes. Teeth can move back after any orthodontic treatment, so retainers matter."
+    }
+  ],
+  "relatedArticleSlugs": []
+}

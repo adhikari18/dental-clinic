@@ -1,0 +1,67 @@
+{
+  "title": "Jaw pain or clicking",
+  "cardText": "A tight, sore or clicking jaw",
+  "illustration": "jaw-pain",
+  "order": 9,
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Custom Night Guards page. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: clicking and locking."
+    ]
+  },
+  "steps": [
+    {
+      "question": "jaw-signs"
+    },
+    {
+      "question": "injury-effect"
+    },
+    {
+      "question": "swelling"
+    },
+    {
+      "question": "impact"
+    }
+  ],
+  "summary": "A sore or tight jaw is often linked to clenching or grinding, which many people do in their sleep without knowing.",
+  "explanations": [
+    {
+      "title": "Clenching or grinding (bruxism)",
+      "text": "During sleep, your jaw muscles can press much harder than they do when you chew. This can leave your jaw, temples or teeth sore in the morning."
+    },
+    {
+      "title": "An uneven bite",
+      "text": "When teeth don't meet evenly, some teeth and the jaw joints can take extra strain."
+    },
+    {
+      "title": "Clicking or a jaw that locks",
+      "text": "A click without pain is common. A jaw that hurts, catches or won't open or close fully should be checked."
+    }
+  ],
+  "examine": [
+    "Your jaw muscles, and how far you can open",
+    "The joints in front of your ears",
+    "Worn, flattened or chipped teeth",
+    "How your teeth meet"
+  ],
+  "nextSteps": [
+    "Book a visit so we can check your jaw and teeth.",
+    "Note when it's worst, such as first thing in the morning.",
+    "If you already have a night guard, bring it with you."
+  ],
+  "questionsToAsk": [
+    "Am I grinding my teeth?",
+    "Would a night guard help?",
+    "Is my bite part of the cause?",
+    "Do I need to see a specialist?"
+  ],
+  "relatedServiceSlugs": [
+    "night-guards",
+    "dental-exams-and-cleanings"
+  ],
+  "relatedArticleSlugs": []
+}

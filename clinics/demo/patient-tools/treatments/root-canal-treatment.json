@@ -1,0 +1,134 @@
+{
+  "name": "Root canal treatment",
+  "order": 14,
+  "situation": "Treating an infected or badly damaged tooth",
+  "serviceSlug": "root-canal-treatment",
+  "aftercareSlug": "root-canal-treatment",
+  "compareWith": [
+    "tooth-extraction"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Root Canal Treatment page. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: number of visits and how long a treated tooth can last.",
+      "Check each drawing and caption under How it works, step by step."
+    ]
+  },
+  "steps": [
+    {
+      "scene": "root-canal-start",
+      "caption": "The soft tissue inside the tooth is inflamed or infected."
+    },
+    {
+      "scene": "root-canal-clean",
+      "caption": "The tooth is numbed. The inner tissue is removed through an opening in the top."
+    },
+    {
+      "scene": "root-canal-seal",
+      "caption": "The space is disinfected, then filled and sealed. The natural root stays in place."
+    },
+    {
+      "scene": "root-canal-crown",
+      "caption": "Back teeth usually need a crown afterward."
+    }
+  ],
+  "details": {
+    "what": {
+      "headline": "Cleans the inside of a tooth to save it",
+      "points": [],
+      "detail": "The inflamed or infected pulp is removed. The space is disinfected, then sealed with a material called gutta-percha."
+    },
+    "concerns": {
+      "headline": "An infected or inflamed nerve",
+      "points": [],
+      "detail": ""
+    },
+    "candidates": {
+      "headline": "People whose tooth can still be restored",
+      "points": [],
+      "detail": ""
+    },
+    "procedure": {
+      "headline": "The tooth is cleaned out and sealed",
+      "points": [
+        "The tooth is numbed",
+        "The inner tissue is removed",
+        "The space is disinfected and sealed",
+        "Back teeth usually need a crown"
+      ],
+      "detail": ""
+    },
+    "visits": {
+      "headline": "Usually 1 or 2 visits",
+      "points": [
+        "A crown may need extra visits."
+      ],
+      "detail": ""
+    },
+    "timeline": {
+      "headline": "Includes time for a crown on most back teeth",
+      "points": [],
+      "detail": ""
+    },
+    "recovery": {
+      "headline": "Tender when biting for 2 to 4 days",
+      "points": [
+        "Avoid hard foods on that side until the crown is fitted."
+      ],
+      "detail": ""
+    },
+    "durability": {
+      "headline": "Can last many years",
+      "points": [
+        "A crown and regular check-ups help protect the tooth."
+      ],
+      "detail": ""
+    },
+    "maintenance": {
+      "headline": "Brush and floss as usual",
+      "points": [],
+      "detail": ""
+    },
+    "appearance": {
+      "headline": "Keeps your own tooth",
+      "points": [],
+      "detail": ""
+    },
+    "toothStructure": {
+      "headline": "Your natural root stays in place",
+      "points": [],
+      "detail": ""
+    },
+    "advantages": {
+      "headline": "",
+      "points": [
+        "Keeps your natural tooth",
+        "No gap to fill",
+        "Clears the infection"
+      ],
+      "detail": ""
+    },
+    "limitations": {
+      "headline": "",
+      "points": [
+        "Back teeth usually need a crown",
+        "Complex cases may need a specialist",
+        "Not every tooth can be saved"
+      ],
+      "detail": ""
+    },
+    "questions": {
+      "headline": "",
+      "points": [
+        "How likely is it that this tooth can be saved?",
+        "Will I need a crown?",
+        "Would I need to see a specialist?"
+      ],
+      "detail": ""
+    }
+  }
+}

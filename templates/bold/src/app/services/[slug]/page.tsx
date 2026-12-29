@@ -4,12 +4,14 @@ import type { Metadata } from "next";
 import { ArrowUpRight, Phone } from "lucide-react";
 import { allOfferedServices, getServiceBySlug, getRelatedServices } from "@/content/services";
 import { clinicConfig } from "@/content/clinicConfig";
+import { toolLinksForService } from "@/content/patientTools";
 import { createPageMetadata } from "@/lib/seo";
 import { getServicePageSchema } from "@/lib/structuredData";
 import { CTAButton } from "@/components/CTAButton";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { FinalCTASection } from "@/components/FinalCTASection";
 import { JsonLd } from "@/components/JsonLd";
+import { ToolLinks } from "@/components/patient-tools/ToolLinks";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { Container, Section, PageHeader, PlainList } from "@/components/ui";
 
@@ -56,6 +58,7 @@ export default async function ServicePage({ params }: Props) {
   const s = getServiceBySlug(slug);
   if (!s) notFound();
   const related = getRelatedServices(s.relatedServiceSlugs);
+  const tools = toolLinksForService(s.slug);
 
   return (
     <>
@@ -152,7 +155,13 @@ export default async function ServicePage({ params }: Props) {
               <PlainList items={s.recoveryAndAftercare} />
             </Block>
 
-            <Block n={6} title="Cost & insurance">
+            {tools.length > 0 && (
+              <Block n={6} title="Before and after your visit">
+                <ToolLinks links={tools} />
+              </Block>
+            )}
+
+            <Block n={tools.length ? 7 : 6} title="Cost & insurance">
               <p className="text-base leading-relaxed">{s.costAndInsuranceNote}</p>
               <Link
                 href="/insurance-financing"
@@ -162,7 +171,7 @@ export default async function ServicePage({ params }: Props) {
               </Link>
             </Block>
 
-            <Block n={7} title="Questions">
+            <Block n={tools.length ? 8 : 7} title="Questions">
               <FAQAccordion faqs={s.faqs} />
             </Block>
 

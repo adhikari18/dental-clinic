@@ -4,12 +4,14 @@ import type { Metadata } from "next";
 import { Phone, ArrowRight } from "lucide-react";
 import { allOfferedServices, getServiceBySlug, getRelatedServices } from "@/content/services";
 import { clinicConfig } from "@/content/clinicConfig";
+import { toolLinksForService } from "@/content/patientTools";
 import { createPageMetadata } from "@/lib/seo";
 import { getServicePageSchema } from "@/lib/structuredData";
 import { CTAButton } from "@/components/CTAButton";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { FinalCTASection } from "@/components/FinalCTASection";
 import { JsonLd } from "@/components/JsonLd";
+import { ToolLinks } from "@/components/patient-tools/ToolLinks";
 import { Container, Section, PageHeader, PlainList } from "@/components/ui";
 
 interface Props {
@@ -44,6 +46,7 @@ const toc = [
   { id: "expect", label: "What to expect" },
   { id: "benefits", label: "Benefits & considerations" },
   { id: "aftercare", label: "Aftercare" },
+  { id: "tools", label: "Before and after your visit" },
   { id: "cost", label: "Cost & insurance" },
   { id: "questions", label: "Questions" },
 ];
@@ -64,6 +67,7 @@ export default async function ServicePage({ params }: Props) {
   const s = getServiceBySlug(slug);
   if (!s) notFound();
   const related = getRelatedServices(s.relatedServiceSlugs);
+  const tools = toolLinksForService(s.slug);
 
   return (
     <>
@@ -102,7 +106,7 @@ export default async function ServicePage({ params }: Props) {
                 <nav aria-label="On this page" className="hidden rounded-xl border border-surface-sand p-5 lg:block">
                   <p className="text-xs font-semibold uppercase tracking-wider text-charcoal-subtle">On this page</p>
                   <ul className="mt-3 space-y-1 text-[15px]">
-                    {toc.map((t) => (
+                    {toc.filter((t) => t.id !== "tools" || tools.length > 0).map((t) => (
                       <li key={t.id}>
                         <a href={`#${t.id}`} className="block rounded-md px-2 py-1.5 text-charcoal hover:bg-secondary-subtle hover:text-primary">
                           {t.label}
@@ -162,7 +166,7 @@ export default async function ServicePage({ params }: Props) {
               <Block id="benefits" title="Benefits & considerations">
                 <div className="grid gap-6 md:grid-cols-2">
                   <div>
-                    <h3 className="mb-4 font-heading text-lg font-bold text-success">Benefits</h3>
+                    <h3 className="mb-4 font-heading text-lg font-bold !text-[#0B7A54]">Benefits</h3>
                     <PlainList items={s.benefits} />
                   </div>
                   <div>
@@ -175,6 +179,12 @@ export default async function ServicePage({ params }: Props) {
               <Block id="aftercare" title="Aftercare">
                 <PlainList items={s.recoveryAndAftercare} />
               </Block>
+
+              {tools.length > 0 && (
+                <Block id="tools" title="Before and after your visit">
+                  <ToolLinks links={tools} />
+                </Block>
+              )}
 
               <Block id="cost" title="Cost & insurance">
                 <div className="rounded-xl border-l-4 border-secondary bg-secondary-subtle p-6">

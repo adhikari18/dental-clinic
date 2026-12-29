@@ -1,0 +1,118 @@
+{
+  "name": "In-office whitening",
+  "order": 11,
+  "situation": "Whitening teeth",
+  "serviceSlug": "teeth-whitening",
+  "aftercareSlug": "teeth-whitening",
+  "compareWith": [
+    "whitening-take-home-trays",
+    "whitening-store-strips",
+    "porcelain-veneers"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Teeth Whitening page; whitening article.",
+    "openItems": []
+  },
+  "details": {
+    "what": {
+      "headline": "Strong whitening gel applied by a dentist",
+      "points": [],
+      "detail": ""
+    },
+    "concerns": {
+      "headline": "Yellowing and everyday stains",
+      "points": [],
+      "detail": ""
+    },
+    "candidates": {
+      "headline": "People with healthy teeth and gums",
+      "points": [
+        "Cavities and exposed roots need attention first."
+      ],
+      "detail": ""
+    },
+    "procedure": {
+      "headline": "Gel is applied in cycles",
+      "points": [
+        "Your gums are covered with a protective barrier",
+        "Gel is applied in timed rounds",
+        "A mineral treatment finishes the visit"
+      ],
+      "detail": ""
+    },
+    "visits": {
+      "headline": "1 visit",
+      "points": [
+        "About 60 to 75 minutes."
+      ],
+      "detail": ""
+    },
+    "timeline": {
+      "headline": "Done the same day",
+      "points": [],
+      "detail": ""
+    },
+    "recovery": {
+      "headline": "Avoid staining food and drink for 48 hours",
+      "points": [
+        "Teeth can feel sensitive for a short time."
+      ],
+      "detail": ""
+    },
+    "durability": {
+      "headline": "Often 1 to 3 years",
+      "points": [
+        "Coffee, tea and red wine can shorten this."
+      ],
+      "detail": ""
+    },
+    "maintenance": {
+      "headline": "Occasional touch-ups",
+      "points": [],
+      "detail": ""
+    },
+    "appearance": {
+      "headline": "Lightens natural teeth evenly",
+      "points": [
+        "Doesn't change crowns, veneers or fillings."
+      ],
+      "detail": ""
+    },
+    "toothStructure": {
+      "headline": "No enamel is removed",
+      "points": [],
+      "detail": ""
+    },
+    "advantages": {
+      "headline": "",
+      "points": [
+        "Quick",
+        "Gums are protected",
+        "A dentist checks your teeth first"
+      ],
+      "detail": ""
+    },
+    "limitations": {
+      "headline": "",
+      "points": [
+        "Doesn't lighten crowns, veneers or fillings",
+        "Less effective on deep gray stains",
+        "Can cause short-term sensitivity"
+      ],
+      "detail": ""
+    },
+    "questions": {
+      "headline": "",
+      "points": [
+        "Are my teeth and gums healthy enough?",
+        "Will my fillings still match?",
+        "What can I do about sensitivity?"
+      ],
+      "detail": ""
+    }
+  }
+}

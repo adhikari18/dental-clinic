@@ -1,0 +1,134 @@
+{
+  "name": "Dental bonding",
+  "order": 6,
+  "situation": "Changing how front teeth look",
+  "serviceSlug": "cosmetic-bonding",
+  "aftercareSlug": "veneers-and-bonding",
+  "compareWith": [
+    "porcelain-veneers",
+    "whitening-in-office"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Cosmetic Bonding page.",
+    "openItems": [
+      "Confirm how long bonding usually lasts before it needs a touch-up.",
+      "Check each drawing and caption under How it works, step by step."
+    ]
+  },
+  "steps": [
+    {
+      "scene": "bonding-match",
+      "caption": "The resin is matched to your tooth, and the surface is prepared. Little or no enamel is removed."
+    },
+    {
+      "scene": "bonding-layers",
+      "caption": "Resin is added in layers and set with a light."
+    },
+    {
+      "scene": "bonding-polish",
+      "caption": "The resin is shaped and polished."
+    }
+  ],
+  "details": {
+    "what": {
+      "headline": "Tooth-colored resin shaped by hand",
+      "points": [
+        "The dentist adds and sculpts it directly on the tooth."
+      ],
+      "detail": ""
+    },
+    "concerns": {
+      "headline": "Small chips, small gaps and spots",
+      "points": [],
+      "detail": ""
+    },
+    "candidates": {
+      "headline": "People with one to three small flaws on healthy teeth",
+      "points": [],
+      "detail": ""
+    },
+    "procedure": {
+      "headline": "Shaped and set in one sitting",
+      "points": [
+        "The shade is matched",
+        "The tooth surface is prepared",
+        "Resin is layered, set with a light and polished"
+      ],
+      "detail": ""
+    },
+    "visits": {
+      "headline": "Usually 1 visit",
+      "points": [
+        "Often 45 to 90 minutes."
+      ],
+      "detail": ""
+    },
+    "timeline": {
+      "headline": "Done the same day",
+      "points": [],
+      "detail": ""
+    },
+    "recovery": {
+      "headline": "Usually no downtime",
+      "points": [],
+      "detail": ""
+    },
+    "durability": {
+      "headline": "May need touch-ups over the years",
+      "points": [
+        "Can stain or chip sooner than porcelain."
+      ],
+      "detail": ""
+    },
+    "maintenance": {
+      "headline": "Brush and floss as usual",
+      "points": [
+        "Avoid biting very hard foods with bonded edges."
+      ],
+      "detail": ""
+    },
+    "appearance": {
+      "headline": "Blends in with the tooth around it",
+      "points": [
+        "Best for small changes."
+      ],
+      "detail": ""
+    },
+    "toothStructure": {
+      "headline": "Little or no enamel is removed",
+      "points": [],
+      "detail": ""
+    },
+    "advantages": {
+      "headline": "",
+      "points": [
+        "Quick",
+        "Often needs no numbing or drilling",
+        "Keeps your natural tooth"
+      ],
+      "detail": ""
+    },
+    "limitations": {
+      "headline": "",
+      "points": [
+        "Less stain-resistant than porcelain",
+        "Not ideal for large changes across many teeth",
+        "May need polishing or repair"
+      ],
+      "detail": ""
+    },
+    "questions": {
+      "headline": "",
+      "points": [
+        "Is bonding strong enough for where my chip is?",
+        "Should I whiten first?",
+        "How often would it need a touch-up?"
+      ],
+      "detail": ""
+    }
+  }
+}

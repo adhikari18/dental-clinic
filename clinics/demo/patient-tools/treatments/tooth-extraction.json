@@ -1,0 +1,139 @@
+{
+  "name": "Tooth extraction",
+  "order": 15,
+  "situation": "Treating an infected or badly damaged tooth",
+  "serviceSlug": "tooth-extractions",
+  "aftercareSlug": "tooth-extraction",
+  "compareWith": [
+    "root-canal-treatment"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Tooth Extractions and Root Canal pages. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: number of visits.",
+      "Check each drawing and caption under How it works, step by step."
+    ]
+  },
+  "steps": [
+    {
+      "scene": "extraction-scan",
+      "caption": "An X-ray shows the shape of the roots."
+    },
+    {
+      "scene": "extraction-remove",
+      "caption": "The area is numbed, and the whole tooth is removed, roots included."
+    },
+    {
+      "scene": "extraction-gap",
+      "caption": "The gum heals over and a gap is left. The jawbone there can shrink over time."
+    },
+    {
+      "scene": "extraction-replace",
+      "caption": "If you want to replace the tooth, an implant or bridge is planned separately."
+    }
+  ],
+  "details": {
+    "what": {
+      "headline": "Removes a tooth that can't be saved",
+      "points": [],
+      "detail": ""
+    },
+    "concerns": {
+      "headline": "Severe damage, deep decay or infection",
+      "points": [
+        "Also used for some wisdom teeth."
+      ],
+      "detail": ""
+    },
+    "candidates": {
+      "headline": "People whose tooth can't hold a crown or root canal",
+      "points": [],
+      "detail": ""
+    },
+    "procedure": {
+      "headline": "The tooth is numbed and gently removed",
+      "points": [
+        "An X-ray shows the roots",
+        "The area is numbed",
+        "The tooth is removed",
+        "A bone graft may be placed for a future implant"
+      ],
+      "detail": ""
+    },
+    "visits": {
+      "headline": "Usually 1 visit",
+      "points": [
+        "A follow-up may be needed."
+      ],
+      "detail": ""
+    },
+    "timeline": {
+      "headline": "Longer if you replace the tooth",
+      "points": [
+        "An implant or bridge is planned separately."
+      ],
+      "detail": ""
+    },
+    "recovery": {
+      "headline": "Soft foods for 2 to 3 days",
+      "points": [
+        "Avoid straws, smoking and hard rinsing for 72 hours."
+      ],
+      "detail": ""
+    },
+    "durability": {
+      "headline": "Permanent",
+      "points": [],
+      "detail": ""
+    },
+    "maintenance": {
+      "headline": "Ask about filling the gap",
+      "points": [
+        "Nearby teeth can move into the space."
+      ],
+      "detail": ""
+    },
+    "appearance": {
+      "headline": "Leaves a gap unless the tooth is replaced",
+      "points": [],
+      "detail": ""
+    },
+    "toothStructure": {
+      "headline": "The whole tooth and root are removed",
+      "points": [
+        "The jawbone can shrink where the tooth was."
+      ],
+      "detail": ""
+    },
+    "advantages": {
+      "headline": "",
+      "points": [
+        "Removes the source of the infection",
+        "Suits teeth that can't be repaired"
+      ],
+      "detail": ""
+    },
+    "limitations": {
+      "headline": "",
+      "points": [
+        "Can't be undone",
+        "Leaves a gap",
+        "Replacing the tooth takes more treatment"
+      ],
+      "detail": ""
+    },
+    "questions": {
+      "headline": "",
+      "points": [
+        "Is there any way to save it?",
+        "What are my options for the gap?",
+        "Should I have a bone graft at the same time?"
+      ],
+      "detail": ""
+    }
+  }
+}

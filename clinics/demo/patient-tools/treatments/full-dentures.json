@@ -1,0 +1,143 @@
+{
+  "name": "Full denture",
+  "order": 3,
+  "situation": "Replacing missing teeth",
+  "serviceSlug": "dentures",
+  "aftercareSlug": "dentures",
+  "compareWith": [
+    "partial-dentures",
+    "dental-implants"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Dentures page. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: number of visits and timeline.",
+      "Check each drawing and caption under How it works, step by step."
+    ]
+  },
+  "steps": [
+    {
+      "scene": "denture-impression",
+      "caption": "Impressions are taken of your gums."
+    },
+    {
+      "scene": "denture-preview",
+      "caption": "You preview the teeth set in wax before the denture is finished."
+    },
+    {
+      "scene": "denture-fit",
+      "caption": "The denture is fitted. It rests on your gums."
+    },
+    {
+      "scene": "denture-remove",
+      "caption": "You take it out every day to clean it, and at night. It's adjusted as you settle in."
+    }
+  ],
+  "details": {
+    "what": {
+      "headline": "A removable set of teeth for a whole arch",
+      "points": [
+        "Replaces all of the upper or lower teeth."
+      ],
+      "detail": ""
+    },
+    "concerns": {
+      "headline": "Missing all teeth in one or both arches",
+      "points": [],
+      "detail": ""
+    },
+    "candidates": {
+      "headline": "People who have lost, or will lose, all teeth in an arch",
+      "points": [],
+      "detail": ""
+    },
+    "procedure": {
+      "headline": "Made from impressions of your mouth",
+      "points": [
+        "Impressions are taken",
+        "You preview the teeth set in wax",
+        "The denture is fitted, then adjusted as you settle in"
+      ],
+      "detail": ""
+    },
+    "recovery": {
+      "headline": "Takes time to get used to",
+      "points": [
+        "Speech and chewing can feel different at first."
+      ],
+      "detail": ""
+    },
+    "durability": {
+      "headline": "Needs refitting as your mouth changes",
+      "points": [
+        "Relining every few years helps it stay snug."
+      ],
+      "detail": "The jaw ridge slowly changes shape after teeth are lost, so a denture that fits today can loosen over time."
+    },
+    "maintenance": {
+      "headline": "Take out, brush and soak every day",
+      "points": [
+        "Use a soft denture brush and a non-abrasive cleanser.",
+        "Leave it out at night to rest your gums."
+      ],
+      "detail": ""
+    },
+    "appearance": {
+      "headline": "Restores a full smile",
+      "points": [
+        "Also supports your lips and cheeks."
+      ],
+      "detail": ""
+    },
+    "toothStructure": {
+      "headline": "Rests on the gums",
+      "points": [
+        "The jawbone underneath continues to change."
+      ],
+      "detail": ""
+    },
+    "advantages": {
+      "headline": "",
+      "points": [
+        "Replaces a full arch of teeth",
+        "No surgery for a traditional denture",
+        "Can be steadied with implants if you're suitable"
+      ],
+      "detail": ""
+    },
+    "limitations": {
+      "headline": "",
+      "points": [
+        "Can move when you eat or talk",
+        "Needs a period of adjustment",
+        "Needs relining over time"
+      ],
+      "detail": ""
+    },
+    "questions": {
+      "headline": "",
+      "points": [
+        "Would implants help hold it in place?",
+        "How many adjustments should I expect?",
+        "How will it affect eating and speaking?"
+      ],
+      "detail": ""
+    },
+    "visits": {
+      "headline": "Usually several visits",
+      "points": [],
+      "detail": ""
+    },
+    "timeline": {
+      "headline": "Often a few weeks",
+      "points": [
+        "Longer if teeth need to be removed first."
+      ],
+      "detail": ""
+    }
+  }
+}

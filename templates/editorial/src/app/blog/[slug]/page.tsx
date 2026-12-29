@@ -4,12 +4,15 @@ import type { Metadata } from "next";
 import { blogArticles, getBlogArticleBySlug, getRelatedBlogArticles } from "@/content/blogPosts";
 import { getRelatedServices } from "@/content/services";
 import { clinicConfig } from "@/content/clinicConfig";
+import { toolLinksForArticle } from "@/content/patientTools";
 import { createPageMetadata } from "@/lib/seo";
 import { getBlogArticleSchema } from "@/lib/structuredData";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { BlogCard } from "@/components/BlogCard";
 import { FinalCTASection } from "@/components/FinalCTASection";
 import { JsonLd } from "@/components/JsonLd";
+import { ToolLinks } from "@/components/patient-tools/ToolLinks";
+import { pt } from "@/components/patientToolsTheme";
 import { Container, Section, PageHeader, PlainList } from "@/components/ui";
 
 interface Props {
@@ -47,6 +50,7 @@ export default async function BlogPostPage({ params }: Props) {
   if (!a) notFound();
   const services = getRelatedServices(a.relatedServiceSlugs);
   const more = getRelatedBlogArticles(a.relatedArticleSlugs);
+  const tools = toolLinksForArticle(a.slug);
 
   return (
     <>
@@ -85,7 +89,7 @@ export default async function BlogPostPage({ params }: Props) {
                 ))}
                 {s.bulletPoints && <PlainList items={s.bulletPoints} />}
                 {s.comparisonTable && (
-                  <div className="overflow-x-auto">
+                  <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={s.comparisonTable.caption || s.heading}>
                     <table className="w-full min-w-[520px] border-collapse text-left text-[15px]">
                       <caption className="pb-3 text-left text-sm font-medium text-charcoal-muted">
                         {s.comparisonTable.caption}
@@ -121,6 +125,13 @@ export default async function BlogPostPage({ params }: Props) {
             <div className="mt-16 space-y-6">
               <h2 className="font-heading text-3xl font-semibold">Questions</h2>
               <FAQAccordion faqs={a.faqs} />
+            </div>
+          )}
+
+          {tools.length > 0 && (
+            <div className="mt-16">
+              <h2 className={`mb-5 ${pt.h3}`}>Explore it yourself</h2>
+              <ToolLinks links={tools} />
             </div>
           )}
 

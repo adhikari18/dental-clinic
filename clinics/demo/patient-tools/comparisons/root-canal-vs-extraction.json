@@ -1,0 +1,34 @@
+{
+  "title": "Root canal vs. extraction",
+  "cardText": "Save the tooth, or remove it",
+  "metaTitle": "Root Canal vs. Extraction: Compare Your Options",
+  "metaDescription": "Compare root canal treatment and tooth extraction: what each involves, recovery, and what happens to the space if a tooth is removed.",
+  "order": 8,
+  "treatments": [
+    "root-canal-treatment",
+    "tooth-extraction"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Root Canal Treatment and Tooth Extractions pages.",
+    "openItems": []
+  },
+  "intro": [
+    "A root canal treats the inside of a tooth so you can keep it. An extraction removes the tooth, and you then decide whether to fill the gap."
+  ],
+  "whenItDepends": "The first question is whether the tooth can be saved. A deep crack in the root or very severe decay may leave extraction as the only option.",
+  "faqs": [
+    {
+      "question": "Is a root canal painful?",
+      "answer": "The tooth is fully numbed first. Many patients say it feels similar to having a filling."
+    },
+    {
+      "question": "What happens if I don't replace a tooth?",
+      "answer": "Nearby teeth can tilt into the gap, and the bone underneath can shrink. Ask about your options before the tooth is removed."
+    }
+  ],
+  "relatedArticleSlugs": []
+}

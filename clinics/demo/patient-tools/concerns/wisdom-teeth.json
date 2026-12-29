@@ -1,0 +1,63 @@
+{
+  "title": "Wisdom tooth discomfort",
+  "cardText": "Soreness at the very back",
+  "illustration": "wisdom-teeth",
+  "order": 11,
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Tooth Extractions and Digital X-Rays pages. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: sore gum around a wisdom tooth."
+    ]
+  },
+  "steps": [
+    {
+      "question": "wisdom-signs"
+    },
+    {
+      "question": "swelling"
+    },
+    {
+      "question": "impact"
+    }
+  ],
+  "summary": "Wisdom teeth are the last to come in, and there isn't always room for them. Some cause no trouble. Others become sore, decay or push against the tooth in front.",
+  "explanations": [
+    {
+      "title": "Not enough room",
+      "text": "A wisdom tooth can come in at an angle, or stay partly or fully under the gum."
+    },
+    {
+      "title": "Decay",
+      "text": "Wisdom teeth are hard to reach with a brush, so they can decay more easily."
+    },
+    {
+      "title": "Sore gum over a new tooth",
+      "text": "Food and bacteria can collect under the gum around a partly emerged wisdom tooth, making it sore and swollen."
+    }
+  ],
+  "examine": [
+    "The gum around the tooth",
+    "The tooth in front of it",
+    "The position of the roots and nearby nerves, on an X-ray or 3D scan"
+  ],
+  "nextSteps": [
+    "Book a visit so we can see where the tooth is and whether it needs treatment.",
+    "Call us if you have swelling or severe pain."
+  ],
+  "questionsToAsk": [
+    "Does the tooth need to come out?",
+    "What happens if I leave it?",
+    "Would I need to see an oral surgeon?",
+    "What is recovery like?"
+  ],
+  "relatedServiceSlugs": [
+    "tooth-extractions",
+    "digital-x-rays",
+    "sedation-dentistry"
+  ],
+  "relatedArticleSlugs": []
+}

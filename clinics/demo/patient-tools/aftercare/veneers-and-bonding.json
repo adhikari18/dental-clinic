@@ -1,0 +1,136 @@
+{
+  "treatmentName": "Veneers or bonding",
+  "title": "Veneer and bonding care guide",
+  "metaDescription": "Looking after new veneers or dental bonding: eating, staining, cleaning and when to call.",
+  "cardText": "Protecting the new surface and avoiding stains",
+  "order": 9,
+  "serviceSlug": "porcelain-veneers",
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Care notes and FAQ on the Porcelain Veneers and Cosmetic Bonding pages. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: every stage, what may be normal, eating, cleaning and when to call.",
+      "Confirm the advice on staining drinks, and whether veneers and bonding should have separate guides."
+    ]
+  },
+  "intro": "There is little recovery after veneers or bonding. This guide is mostly about protecting the new surface. It counts from the day your veneers or bonding were fitted.",
+  "stages": [
+    {
+      "label": "Fitting day",
+      "startDay": 0,
+      "endDay": 0,
+      "headline": "Get used to the new shape.",
+      "expect": [
+        "Your teeth may feel a little different to your tongue and lips."
+      ],
+      "normal": [
+        "Mild sensitivity",
+        "Tender gums",
+        "Numbness if your mouth was numbed"
+      ],
+      "eat": [
+        "You can eat once any numbness has worn off."
+      ],
+      "care": [
+        "Wait until the numbness wears off before eating, so you don't bite your cheek, lip or tongue."
+      ],
+      "avoid": [
+        "Coffee, tea, red wine and smoking, which can stain",
+        "Biting hard foods with your front teeth"
+      ],
+      "hygiene": [
+        "Brush and floss gently."
+      ],
+      "contact": [],
+      "checklist": [
+        "I avoided hard and staining foods"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Days 1–7",
+      "startDay": 1,
+      "endDay": 7,
+      "headline": "Settling in.",
+      "expect": [
+        "Your bite and speech should feel natural within a few days."
+      ],
+      "normal": [
+        "Sensitivity that is easing",
+        "Gums settling"
+      ],
+      "eat": [
+        "Eat normally, cutting hard foods into pieces."
+      ],
+      "care": [
+        "Notice how your teeth meet."
+      ],
+      "avoid": [
+        "Biting ice, hard candy or crusts with the treated teeth",
+        "Very dark drinks for the first couple of days"
+      ],
+      "hygiene": [
+        "Brush with a non-abrasive toothpaste and floss daily."
+      ],
+      "contact": [
+        "Your bite feels high or uneven"
+      ],
+      "checklist": [
+        "My bite feels even",
+        "I kept the area clean"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Long-term care",
+      "startDay": 8,
+      "endDay": null,
+      "headline": "Help them last.",
+      "expect": [
+        "Bonding can stain or chip over time. Porcelain resists stains better."
+      ],
+      "normal": [
+        "Comfortable, natural-feeling teeth"
+      ],
+      "eat": [
+        "Enjoy your usual foods, taking care with very hard ones."
+      ],
+      "care": [
+        "Keep regular checkups.",
+        "Ask about a night guard if you grind your teeth."
+      ],
+      "avoid": [
+        "Biting nails or pens",
+        "Using your teeth to open things"
+      ],
+      "hygiene": [
+        "Brush twice a day and floss daily."
+      ],
+      "contact": [],
+      "checklist": [
+        "I have my next checkup booked"
+      ],
+      "faqs": []
+    }
+  ],
+  "contactClinic": [
+    "A veneer or bonding chips, cracks, comes loose or falls off",
+    "Your bite feels high or uneven",
+    "Sensitivity lasts more than a couple of weeks",
+    "The gum around the tooth stays red or swollen"
+  ],
+  "emergencySigns": [],
+  "faqs": [
+    {
+      "question": "Will they stain?",
+      "answer": "Bonding can pick up stains from coffee, tea, red wine and smoking. Porcelain resists them much better."
+    },
+    {
+      "question": "What if a piece comes off?",
+      "answer": "Keep it safe and call us. Do not try to glue it back."
+    }
+  ]
+}

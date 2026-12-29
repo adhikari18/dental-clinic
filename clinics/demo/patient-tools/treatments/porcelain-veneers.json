@@ -1,0 +1,140 @@
+{
+  "name": "Porcelain veneers",
+  "order": 5,
+  "situation": "Changing how front teeth look",
+  "serviceSlug": "porcelain-veneers",
+  "aftercareSlug": "veneers-and-bonding",
+  "compareWith": [
+    "cosmetic-bonding",
+    "whitening-in-office"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Porcelain Veneers and Cosmetic Bonding pages. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: number of visits.",
+      "Confirm how long veneers usually last.",
+      "Check each drawing and caption under How it works, step by step."
+    ]
+  },
+  "steps": [
+    {
+      "scene": "veneer-plan",
+      "caption": "The new shape is designed, and you try it before anything is final."
+    },
+    {
+      "scene": "veneer-shape",
+      "caption": "A thin layer of enamel is shaped from the front of the tooth. This can't be reversed."
+    },
+    {
+      "scene": "veneer-bond",
+      "caption": "The ceramic shell is bonded to the front of the tooth."
+    }
+  ],
+  "details": {
+    "what": {
+      "headline": "Thin ceramic shells for front teeth",
+      "points": [
+        "Custom made, then bonded to the front of each tooth."
+      ],
+      "detail": ""
+    },
+    "concerns": {
+      "headline": "Chips, wear, deep stains, gaps and uneven shape",
+      "points": [],
+      "detail": ""
+    },
+    "candidates": {
+      "headline": "People who want to change several front teeth",
+      "points": [
+        "Your teeth and gums need to be healthy first."
+      ],
+      "detail": ""
+    },
+    "procedure": {
+      "headline": "Designed, tried on, then bonded",
+      "points": [
+        "A design and a trial smile",
+        "A thin layer of enamel is shaped",
+        "The final veneers are bonded in place"
+      ],
+      "detail": ""
+    },
+    "visits": {
+      "headline": "Usually 2 to 3 visits",
+      "points": [],
+      "detail": ""
+    },
+    "timeline": {
+      "headline": "Takes more than one visit",
+      "points": [
+        "The veneers are made in a dental lab."
+      ],
+      "detail": ""
+    },
+    "recovery": {
+      "headline": "Usually no downtime",
+      "points": [],
+      "detail": ""
+    },
+    "durability": {
+      "headline": "Can last many years with good care",
+      "points": [
+        "If you grind your teeth, a night guard helps protect them."
+      ],
+      "detail": ""
+    },
+    "maintenance": {
+      "headline": "Brush and floss as usual",
+      "points": [
+        "Use a non-abrasive toothpaste.",
+        "Don't use your front teeth to open packages."
+      ],
+      "detail": ""
+    },
+    "appearance": {
+      "headline": "Changes color, shape and length together",
+      "points": [
+        "Glazed porcelain resists stains."
+      ],
+      "detail": ""
+    },
+    "toothStructure": {
+      "headline": "Some enamel is removed",
+      "points": [
+        "This can't be reversed."
+      ],
+      "detail": ""
+    },
+    "advantages": {
+      "headline": "",
+      "points": [
+        "Can change several things at once",
+        "Resists stains",
+        "You can preview the shape first"
+      ],
+      "detail": ""
+    },
+    "limitations": {
+      "headline": "",
+      "points": [
+        "Not reversible",
+        "Takes more than one visit",
+        "Can chip if you bite hard objects"
+      ],
+      "detail": ""
+    },
+    "questions": {
+      "headline": "",
+      "points": [
+        "How much enamel would you remove?",
+        "How many teeth would need veneers?",
+        "Would bonding give me what I want?"
+      ],
+      "detail": ""
+    }
+  }
+}

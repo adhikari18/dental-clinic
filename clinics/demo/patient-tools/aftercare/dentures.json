@@ -1,0 +1,202 @@
+{
+  "treatmentName": "Denture",
+  "title": "New denture guide",
+  "metaDescription": "Getting used to new dentures: eating, speaking, cleaning and when to call for an adjustment.",
+  "cardText": "Eating, speaking, sore spots and cleaning",
+  "order": 7,
+  "serviceSlug": "dentures",
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Care notes and FAQ on the Dentures page. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: every stage, what may be normal, eating, cleaning and when to call.",
+      "Confirm the first-night advice for dentures fitted on the day of extractions, and when the adjustment visit happens."
+    ]
+  },
+  "intro": "New dentures take some getting used to. If teeth were removed on the same day, ask us before taking the denture out on the first night.",
+  "stages": [
+    {
+      "label": "Fitting day",
+      "startDay": 0,
+      "endDay": 0,
+      "headline": "Start slowly.",
+      "expect": [
+        "The denture may feel bulky or loose at first."
+      ],
+      "normal": [
+        "Extra saliva",
+        "A full feeling in your mouth",
+        "Speech sounding a little different"
+      ],
+      "eat": [
+        "Start with soft foods cut into small pieces."
+      ],
+      "care": [
+        "Practice speaking by reading aloud."
+      ],
+      "avoid": [
+        "Hard, sticky or chewy foods"
+      ],
+      "hygiene": [
+        "Rinse the denture after eating. Handle it over a towel or a basin of water."
+      ],
+      "contact": [],
+      "checklist": [
+        "I know how to put it in and take it out"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Days 1–3",
+      "startDay": 1,
+      "endDay": 3,
+      "headline": "Sore spots can appear.",
+      "expect": [
+        "Your gums are adjusting to the pressure."
+      ],
+      "normal": [
+        "Mild soreness",
+        "Extra saliva",
+        "Some difficulty with certain words"
+      ],
+      "eat": [
+        "Soft foods, chewing on both sides at once to keep it steady."
+      ],
+      "care": [
+        "Take it out at night to rest your gums.",
+        "Come in to have sore spots adjusted."
+      ],
+      "avoid": [
+        "Adjusting or filing the denture yourself",
+        "Household glue for repairs"
+      ],
+      "hygiene": [
+        "Brush it daily with a soft denture brush and a non-abrasive cleanser.",
+        "Soak it overnight.",
+        "Brush your gums, tongue and any natural teeth."
+      ],
+      "contact": [
+        "A sore spot is getting worse"
+      ],
+      "checklist": [
+        "I took it out overnight",
+        "I cleaned it today"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Days 4–14",
+      "startDay": 4,
+      "endDay": 14,
+      "headline": "Eating and speaking get easier.",
+      "expect": [
+        "Most people find their muscles start to learn the new shape."
+      ],
+      "normal": [
+        "Less saliva",
+        "Occasional sore spots"
+      ],
+      "eat": [
+        "Add firmer foods a little at a time."
+      ],
+      "care": [
+        "Keep your adjustment visit."
+      ],
+      "avoid": [
+        "Very sticky foods"
+      ],
+      "hygiene": [
+        "Clean and soak it every day."
+      ],
+      "contact": [
+        "It rubs or slips when you eat"
+      ],
+      "checklist": [
+        "Eating is easier than last week",
+        "My adjustment visit is booked"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Days 15–30",
+      "startDay": 15,
+      "endDay": 30,
+      "headline": "Fine-tuning the fit.",
+      "expect": [
+        "Small adjustments are a normal part of new dentures."
+      ],
+      "normal": [
+        "Feeling mostly comfortable"
+      ],
+      "eat": [
+        "Try your usual foods, taking care with very hard ones."
+      ],
+      "care": [
+        "Tell us about any looseness or rubbing."
+      ],
+      "avoid": [
+        "Using lots of adhesive to hide a poor fit"
+      ],
+      "hygiene": [
+        "Clean and soak it every day."
+      ],
+      "contact": [],
+      "checklist": [
+        "It feels comfortable most of the day"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Long-term care",
+      "startDay": 31,
+      "endDay": null,
+      "headline": "Keep it clean and keep it checked.",
+      "expect": [
+        "Gums and bone change shape over time, so the fit can change."
+      ],
+      "normal": [
+        "A comfortable, steady fit"
+      ],
+      "eat": [
+        "Eat a varied diet."
+      ],
+      "care": [
+        "Have your mouth and denture checked regularly, even with no natural teeth."
+      ],
+      "avoid": [
+        "Hot water, which can warp it",
+        "Gritty toothpaste"
+      ],
+      "hygiene": [
+        "Brush and soak it daily."
+      ],
+      "contact": [
+        "It has become loose, cracked or uncomfortable"
+      ],
+      "checklist": [
+        "I have my next checkup booked"
+      ],
+      "faqs": []
+    }
+  ],
+  "contactClinic": [
+    "A sore spot lasts more than a few days or turns into an ulcer",
+    "The denture is loose, cracked or has a broken tooth or clasp",
+    "You cannot eat or speak comfortably after the first weeks",
+    "Your gums are red, swollen or have white patches"
+  ],
+  "emergencySigns": [],
+  "faqs": [
+    {
+      "question": "Should I sleep with my denture in?",
+      "answer": "Usually not. Taking it out at night lets your gums rest."
+    },
+    {
+      "question": "Can I fix it myself if it breaks?",
+      "answer": "No. Keep all the pieces and call us. Home glues can damage the denture and your mouth."
+    }
+  ]
+}

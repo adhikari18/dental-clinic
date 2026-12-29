@@ -1,0 +1,36 @@
+{
+  "title": "Dental crowns vs. fillings",
+  "cardText": "Repair from the inside, or cover the whole tooth",
+  "metaTitle": "Dental Crowns vs. Fillings: Compare Your Options",
+  "metaDescription": "Compare dental crowns and fillings: when each one is used, visits, recovery, and how much of your natural tooth is kept.",
+  "order": 4,
+  "treatments": [
+    "dental-crowns",
+    "dental-fillings"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Dental Crowns and Tooth-Colored Fillings pages; article “Dental crown vs. dental filling”.",
+    "openItems": []
+  },
+  "intro": [
+    "A filling repairs a hole inside a tooth that still has strong walls. A crown covers the whole tooth and holds it together."
+  ],
+  "whenItDepends": "The size of the damage usually decides it. When more than about half of the biting surface is affected, the walls that are left may be too thin for a filling.",
+  "faqs": [
+    {
+      "question": "Can I have a large filling now and a crown later?",
+      "answer": "Sometimes, but there's a risk. A weak tooth can break in a way that can't be repaired. Ask your dentist how strong the remaining walls are."
+    },
+    {
+      "question": "Does a crown mean I need a root canal?",
+      "answer": "No. Most teeth that get crowns don't need one. A root canal is only needed if the nerve is badly inflamed or infected."
+    }
+  ],
+  "relatedArticleSlugs": [
+    "dental-crown-vs-dental-filling"
+  ]
+}

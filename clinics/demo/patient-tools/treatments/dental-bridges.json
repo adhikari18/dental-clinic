@@ -1,0 +1,138 @@
+{
+  "name": "Dental bridge",
+  "order": 2,
+  "situation": "Replacing missing teeth",
+  "serviceSlug": "dental-bridges",
+  "aftercareSlug": "crowns-and-bridges",
+  "compareWith": [
+    "dental-implants",
+    "partial-dentures"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Dental Bridges page; article “Dental implants vs. bridges”. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: how long a bridge can last.",
+      "Check each drawing and caption under How it works, step by step."
+    ]
+  },
+  "steps": [
+    {
+      "scene": "bridge-gap",
+      "caption": "A tooth is missing, with a tooth on each side of the gap."
+    },
+    {
+      "scene": "bridge-shape",
+      "caption": "The teeth beside the gap are reshaped to make room for crowns."
+    },
+    {
+      "scene": "bridge-temporary",
+      "caption": "A scan is taken. A temporary bridge is fitted while the final one is made."
+    },
+    {
+      "scene": "bridge-final",
+      "caption": "The final bridge is bonded in place. The replacement tooth sits above the gum and has no root."
+    }
+  ],
+  "details": {
+    "what": {
+      "headline": "A fixed tooth held by its neighbors",
+      "points": [
+        "Crowns on the teeth beside the gap hold a replacement tooth between them."
+      ],
+      "detail": "The replacement tooth is called a pontic. The teeth that hold it are called abutments."
+    },
+    "concerns": {
+      "headline": "Missing one or two teeth in a row",
+      "points": [],
+      "detail": ""
+    },
+    "candidates": {
+      "headline": "People whose neighboring teeth are strong",
+      "points": [
+        "Often suits people whose neighboring teeth already need crowns."
+      ],
+      "detail": ""
+    },
+    "procedure": {
+      "headline": "Neighboring teeth are shaped, then crowned",
+      "points": [
+        "The teeth beside the gap are prepared",
+        "A scan is taken and a temporary bridge is fitted",
+        "The final bridge is bonded in place"
+      ],
+      "detail": ""
+    },
+    "visits": {
+      "headline": "Usually 2 visits",
+      "points": [],
+      "detail": ""
+    },
+    "timeline": {
+      "headline": "About 2 to 3 weeks",
+      "points": [],
+      "detail": ""
+    },
+    "recovery": {
+      "headline": "No surgery to heal from",
+      "points": [],
+      "detail": ""
+    },
+    "durability": {
+      "headline": "Often 5 to 15 years",
+      "points": [
+        "Depends on cleaning, check-ups and biting forces."
+      ],
+      "detail": ""
+    },
+    "maintenance": {
+      "headline": "Needs special cleaning underneath",
+      "points": [
+        "Use a floss threader or water flosser, because regular floss can't pass between joined teeth."
+      ],
+      "detail": ""
+    },
+    "appearance": {
+      "headline": "Looks like natural teeth",
+      "points": [],
+      "detail": ""
+    },
+    "toothStructure": {
+      "headline": "The teeth beside the gap are reshaped",
+      "points": [
+        "The bone under the replacement tooth can still shrink over time."
+      ],
+      "detail": ""
+    },
+    "advantages": {
+      "headline": "",
+      "points": [
+        "Faster than an implant",
+        "No surgery",
+        "Stays fixed in place"
+      ],
+      "detail": ""
+    },
+    "limitations": {
+      "headline": "",
+      "points": [
+        "Changes the teeth beside the gap",
+        "Harder to clean underneath",
+        "Doesn't replace the root"
+      ],
+      "detail": ""
+    },
+    "questions": {
+      "headline": "",
+      "points": [
+        "Are the teeth beside the gap strong enough?",
+        "Do those teeth need crowns anyway?",
+        "How will I clean under it?"
+      ],
+      "detail": ""
+    }
+  }
+}

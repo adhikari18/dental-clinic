@@ -1,0 +1,73 @@
+{
+  "title": "Tooth sensitivity",
+  "cardText": "A quick zing from cold, hot or sweet",
+  "illustration": "tooth-sensitivity",
+  "order": 2,
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Article “Common causes of tooth sensitivity”; Tooth-Colored Fillings page.",
+    "openItems": []
+  },
+  "steps": [
+    {
+      "question": "where"
+    },
+    {
+      "question": "trigger"
+    },
+    {
+      "question": "impact"
+    }
+  ],
+  "summary": "Sensitivity usually happens when the layer under your enamel, called dentin, is exposed. How long the feeling lasts and what sets it off are useful clues for your dentist.",
+  "explanations": [
+    {
+      "title": "Exposed roots",
+      "text": "Gums can pull back over time, or from brushing too hard. The root surface underneath has no enamel to protect it."
+    },
+    {
+      "title": "Clenching or grinding",
+      "text": "Grinding can wear enamel and leave small notches near the gumline."
+    },
+    {
+      "title": "A cavity or leaking filling",
+      "text": "Sensitivity in one tooth, especially to sweet foods, can point to decay or an old filling."
+    },
+    {
+      "title": "A cracked tooth",
+      "text": "A crack can cause a sharp pain when you bite or let go."
+    },
+    {
+      "title": "An irritated nerve",
+      "text": "Pain from heat that lasts for minutes can mean the nerve is inflamed. Have this checked promptly."
+    }
+  ],
+  "examine": [
+    "Your gumline, for recession or notches",
+    "Existing fillings and crowns",
+    "Signs of grinding, such as flattened teeth",
+    "Digital X-rays, if they're needed"
+  ],
+  "nextSteps": [
+    "Book a visit so we can find the cause. If the feeling lasts for minutes, call us.",
+    "A desensitizing toothpaste can help with some kinds of sensitivity. It usually takes 2 to 4 weeks of twice-daily use.",
+    "Tell us which tooth it is, what sets it off and how long it lasts."
+  ],
+  "questionsToAsk": [
+    "Is this one tooth or several?",
+    "Is my brushing part of the cause?",
+    "Am I grinding my teeth?",
+    "Which toothpaste would suit me?"
+  ],
+  "relatedServiceSlugs": [
+    "dental-fillings",
+    "night-guards",
+    "dental-exams-and-cleanings"
+  ],
+  "relatedArticleSlugs": [
+    "common-causes-of-tooth-sensitivity"
+  ]
+}

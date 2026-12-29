@@ -8,15 +8,28 @@ import { clinicConfig } from "@/content/clinicConfig";
 import { serviceCategories, getServicesByCategory } from "@/content/services";
 import { trackConversionEvent } from "@/lib/analytics";
 
-const links = [
+interface NavLink {
+  href: string;
+  label: string;
+}
+
+const linksBefore: NavLink[] = [
   { href: "/about", label: "About" },
   { href: "/new-patients", label: "New Patients" },
+];
+const linksAfter: NavLink[] = [
   { href: "/insurance-financing", label: "Insurance" },
   { href: "/blog", label: "Learn" },
   { href: "/contact", label: "Contact" },
 ];
 
-export function Header() {
+/** `patientLinks` is empty until a patient tool or aftercare guide is published. */
+export function Header({ patientLinks }: { patientLinks: NavLink[] }) {
+  const links = [...linksBefore, ...patientLinks, ...linksAfter];
+  // The extra links need more room, so the full menu starts at a wider screen.
+  const roomy = patientLinks.length === 0;
+  const menuFrom = roomy ? "gap-0.5 lg:flex" : "gap-0.5 xl:flex";
+  const hiddenFrom = roomy ? "lg:hidden" : "xl:hidden";
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -74,7 +87,7 @@ export function Header() {
           <span className="font-heading text-lg font-bold tracking-tight text-primary">{clinicConfig.name}</span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
+        <nav aria-label="Primary" className={`hidden items-center ${menuFrom}`}>
           <div
             ref={dropdownRef}
             className="relative"
@@ -154,7 +167,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-white lg:hidden"
+            className={`inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-white ${hiddenFrom}`}
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -164,7 +177,7 @@ export function Header() {
       {open && (
         <div
           id="mobile-nav"
-          className="fixed inset-x-2 bottom-2 top-[80px] overflow-y-auto rounded-2xl bg-primary px-5 pb-32 pt-6 sm:inset-x-3 sm:top-[84px] lg:hidden"
+          className={`fixed inset-x-2 bottom-2 top-[80px] overflow-y-auto rounded-2xl bg-primary px-5 pb-32 pt-6 sm:inset-x-3 sm:top-[84px] ${hiddenFrom}`}
         >
           <nav aria-label="Mobile" className="flex flex-col">
             {[{ href: "/services", label: "Services" }, ...links].map((l) => (

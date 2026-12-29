@@ -1,0 +1,63 @@
+{
+  "title": "Mouth sores",
+  "cardText": "A sore spot on your lip, cheek or tongue",
+  "illustration": "mouth-sores",
+  "order": 12,
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Only the oral cancer screening described on the Exams & Cleanings page. No page on this site explains mouth sores. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: the possible explanations and how long is too long.",
+      "Confirm the next steps."
+    ]
+  },
+  "steps": [
+    {
+      "question": "when"
+    },
+    {
+      "question": "swelling"
+    },
+    {
+      "question": "impact"
+    }
+  ],
+  "summary": "Sores in the mouth have many possible causes. If you have one that concerns you, let us take a look.",
+  "explanations": [
+    {
+      "title": "Canker sores",
+      "text": "Small, painful sores inside the mouth. They often heal on their own within one to two weeks."
+    },
+    {
+      "title": "Cold sores",
+      "text": "Blisters, usually on or near the lips, caused by a virus. They can spread to others."
+    },
+    {
+      "title": "Rubbing or injury",
+      "text": "A bite, a sharp tooth, braces or a denture can leave a sore spot."
+    },
+    {
+      "title": "Something that needs a closer look",
+      "text": "A sore, lump or red or white patch that lasts more than two weeks should be examined."
+    }
+  ],
+  "examine": [
+    "The sore itself, and the tissue around it",
+    "Your tongue, cheeks, palate and the glands in your neck"
+  ],
+  "nextSteps": [
+    "Book an exam and tell us when the sore first appeared."
+  ],
+  "questionsToAsk": [
+    "What could be causing this?",
+    "Do I need any tests?",
+    "When should I come back if it hasn't healed?"
+  ],
+  "relatedServiceSlugs": [
+    "dental-exams-and-cleanings"
+  ],
+  "relatedArticleSlugs": []
+}

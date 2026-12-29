@@ -1,0 +1,17 @@
+{
+  "tools": {
+    "dentalConcerns": true,
+    "toothExplorer": true,
+    "treatmentComparison": true,
+    "aftercare": true
+  },
+  "afterHours": {
+    "phone": "",
+    "note": ""
+  },
+  "aftercareCards": {
+    "logo": "",
+    "callToAction": "Scan for your day-by-day recovery guide",
+    "showAfterHours": true
+  }
+}

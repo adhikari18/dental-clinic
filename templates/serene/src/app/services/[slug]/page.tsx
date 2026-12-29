@@ -3,12 +3,14 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { allOfferedServices, getServiceBySlug, getRelatedServices } from "@/content/services";
 import { clinicConfig } from "@/content/clinicConfig";
+import { toolLinksForService } from "@/content/patientTools";
 import { createPageMetadata } from "@/lib/seo";
 import { getServicePageSchema } from "@/lib/structuredData";
 import { CTAButton } from "@/components/CTAButton";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { FinalCTASection } from "@/components/FinalCTASection";
 import { JsonLd } from "@/components/JsonLd";
+import { ToolLinks } from "@/components/patient-tools/ToolLinks";
 import { Container, Section, PageHeader, PlainList } from "@/components/ui";
 
 interface Props {
@@ -54,6 +56,7 @@ export default async function ServicePage({ params }: Props) {
   const s = getServiceBySlug(slug);
   if (!s) notFound();
   const related = getRelatedServices(s.relatedServiceSlugs);
+  const tools = toolLinksForService(s.slug);
 
   return (
     <>
@@ -125,7 +128,13 @@ export default async function ServicePage({ params }: Props) {
             <PlainList items={s.recoveryAndAftercare} />
           </Chapter>
 
-          <Chapter n={5} title="Cost & insurance">
+          {tools.length > 0 && (
+            <Chapter n={5} title="Before and after your visit">
+              <ToolLinks links={tools} />
+            </Chapter>
+          )}
+
+          <Chapter n={tools.length ? 6 : 5} title="Cost & insurance">
             <p className="text-lg leading-relaxed text-charcoal">{s.costAndInsuranceNote}</p>
             <Link
               href="/insurance-financing"
@@ -135,7 +144,7 @@ export default async function ServicePage({ params }: Props) {
             </Link>
           </Chapter>
 
-          <Chapter n={6} title="Questions">
+          <Chapter n={tools.length ? 7 : 6} title="Questions">
             <FAQAccordion faqs={s.faqs} />
           </Chapter>
 

@@ -1,0 +1,70 @@
+{
+  "title": "Loose tooth",
+  "cardText": "A tooth that moves or feels different",
+  "illustration": "loose-tooth",
+  "order": 6,
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Gum Disease Treatment, Tooth Extractions and Emergency Dentistry pages. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: advice on loose baby teeth."
+    ]
+  },
+  "steps": [
+    {
+      "question": "loose-tooth"
+    },
+    {
+      "question": "injury-effect"
+    },
+    {
+      "question": "swelling"
+    }
+  ],
+  "summary": "An adult tooth shouldn't feel loose. It can happen after an injury, or when the bone and tissue that hold the tooth have been affected by gum disease.",
+  "explanations": [
+    {
+      "title": "An injury",
+      "text": "A knock can loosen a tooth or push it out of place."
+    },
+    {
+      "title": "Gum disease",
+      "text": "Advanced gum disease can reduce the bone that holds teeth in place."
+    },
+    {
+      "title": "A loose crown or bridge",
+      "text": "Sometimes it's the restoration that has come loose, not the tooth."
+    },
+    {
+      "title": "A baby tooth ready to fall out",
+      "text": "In children, baby teeth loosen naturally. Have it checked if it was knocked, hurts or the gum is swollen."
+    }
+  ],
+  "examine": [
+    "How much the tooth moves",
+    "The gum and bone around it",
+    "Your bite",
+    "Digital X-rays"
+  ],
+  "nextSteps": [
+    "Call us about any loose adult tooth, so we can see it soon.",
+    "If the tooth moved after a knock or a fall, treat it as urgent."
+  ],
+  "questionsToAsk": [
+    "Why is it loose?",
+    "Can the tooth be kept?",
+    "Are my other teeth affected?",
+    "What are my options if it can't be saved?"
+  ],
+  "relatedServiceSlugs": [
+    "emergency-dentistry",
+    "gum-disease-treatment",
+    "tooth-extractions"
+  ],
+  "relatedArticleSlugs": [
+    "what-to-do-during-a-dental-emergency"
+  ]
+}

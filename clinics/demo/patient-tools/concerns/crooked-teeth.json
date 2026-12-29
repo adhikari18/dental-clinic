@@ -1,0 +1,55 @@
+{
+  "title": "Crooked or crowded teeth",
+  "cardText": "Overlaps, gaps or a bite that feels off",
+  "illustration": "crooked-teeth",
+  "order": 10,
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Invisalign / Clear Aligners page.",
+    "openItems": []
+  },
+  "steps": [
+    {
+      "question": "alignment"
+    }
+  ],
+  "summary": "Teeth can be crowded, spaced or out of line for many reasons. Straightening isn't only about looks: overlapping teeth are harder to clean, and an uneven bite can wear teeth down.",
+  "explanations": [
+    {
+      "title": "Crowding",
+      "text": "When there isn't enough room, teeth overlap and trap plaque."
+    },
+    {
+      "title": "Gaps",
+      "text": "Spaces can come from tooth size, a missing tooth or teeth that have moved."
+    },
+    {
+      "title": "Movement after braces",
+      "text": "Teeth can move back if retainers aren't worn."
+    }
+  ],
+  "examine": [
+    "How your teeth line up and meet",
+    "Your gums, and the health of each tooth",
+    "A digital scan of your teeth"
+  ],
+  "nextSteps": [
+    "Book a consultation to talk through what you'd like to change.",
+    "If you've had braces before, bring your retainer if you still have it."
+  ],
+  "questionsToAsk": [
+    "Would clear aligners work for me?",
+    "How long would treatment take?",
+    "What happens if I don't treat it?",
+    "Will I need a retainer afterward?"
+  ],
+  "relatedServiceSlugs": [
+    "invisalign-clear-aligners",
+    "porcelain-veneers",
+    "cosmetic-bonding"
+  ],
+  "relatedArticleSlugs": []
+}

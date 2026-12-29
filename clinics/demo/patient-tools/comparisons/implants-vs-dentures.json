@@ -1,0 +1,35 @@
+{
+  "title": "Dental implants vs. dentures",
+  "cardText": "Fixed in the jaw, or resting on the gums",
+  "metaTitle": "Dental Implants vs. Dentures: Compare Your Options",
+  "metaDescription": "Compare dental implants with full and partial dentures: comfort, care, timeline and what to ask your dentist about replacing several teeth.",
+  "order": 2,
+  "treatments": [
+    "dental-implants",
+    "full-dentures",
+    "partial-dentures"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Dental Implants and Dentures pages.",
+    "openItems": []
+  },
+  "intro": [
+    "Implants are fixed in the jawbone. Dentures rest on your gums and come out for cleaning. The two can also work together, with a few implants holding a denture steady."
+  ],
+  "whenItDepends": "How many teeth are missing matters most. One missing tooth and a whole missing arch are different situations, so not every option here will suit you.",
+  "faqs": [
+    {
+      "question": "Can implants hold a denture in place?",
+      "answer": "In many cases, yes. Two to four implants can hold a denture that snaps into place. Your dentist will check your bone and gums first."
+    },
+    {
+      "question": "Am I too old for implants?",
+      "answer": "Age alone is rarely a barrier. Your general health and the amount of bone matter more."
+    }
+  ],
+  "relatedArticleSlugs": []
+}

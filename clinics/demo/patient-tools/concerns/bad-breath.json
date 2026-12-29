@@ -1,0 +1,60 @@
+{
+  "title": "Bad breath",
+  "cardText": "Breath that doesn't stay fresh",
+  "illustration": "bad-breath",
+  "order": 7,
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Gum Disease Treatment and Exams & Cleanings pages. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: causes outside the mouth."
+    ]
+  },
+  "steps": [
+    {
+      "question": "breath"
+    },
+    {
+      "question": "gum-signs"
+    }
+  ],
+  "summary": "Bad breath that doesn't go away can be a sign of plaque, tartar or gum disease. It's common, and it's something we talk about every day.",
+  "explanations": [
+    {
+      "title": "Plaque and tartar",
+      "text": "Bacteria that build up on teeth and along the gumline can cause an odor."
+    },
+    {
+      "title": "Gum disease",
+      "text": "Bad breath or a metallic taste can be a sign of gum infection."
+    },
+    {
+      "title": "Dry mouth or general health",
+      "text": "Less saliva, some medicines and some health conditions can affect your breath."
+    }
+  ],
+  "examine": [
+    "Your gums, and the depth of the gum around each tooth",
+    "Tartar, and places where food gets trapped",
+    "Older fillings and crowns"
+  ],
+  "nextSteps": [
+    "Book an exam and cleaning so we can look for a cause.",
+    "Brush twice a day for two minutes, and clean between your teeth daily."
+  ],
+  "questionsToAsk": [
+    "Is this coming from my gums?",
+    "How should I clean between my teeth?",
+    "How often should I have a cleaning?"
+  ],
+  "relatedServiceSlugs": [
+    "dental-exams-and-cleanings",
+    "gum-disease-treatment"
+  ],
+  "relatedArticleSlugs": [
+    "how-often-should-you-visit-the-dentist"
+  ]
+}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { clinicConfig } from "@/content/clinicConfig";
+import { patientNavLinks } from "@/content/patientTools";
 import { allOfferedServices } from "@/content/services";
 
 const a = "text-white/70 transition-colors hover:text-secondary-light";
@@ -66,6 +67,9 @@ export function Footer() {
               <li><Link href="/new-patients" className={a}>New Patients</Link></li>
               <li><Link href="/insurance-financing" className={a}>Insurance</Link></li>
               <li><Link href="/reviews" className={a}>Reviews</Link></li>
+              {patientNavLinks.map((l) => (
+                <li key={l.href}><Link href={l.href} className={a}>{l.label}</Link></li>
+              ))}
               <li><Link href="/faq" className={a}>FAQ</Link></li>
               <li><Link href="/contact" className={a}>Contact</Link></li>
             </ul>

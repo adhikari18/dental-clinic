@@ -1,0 +1,73 @@
+{
+  "title": "Toothache",
+  "cardText": "Throbbing, aching or sharp pain",
+  "illustration": "toothache",
+  "order": 1,
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Root Canal Treatment, Emergency Dentistry and Tooth-Colored Fillings pages; sensitivity and emergency articles.",
+    "openItems": []
+  },
+  "steps": [
+    {
+      "question": "where"
+    },
+    {
+      "question": "injury-effect"
+    },
+    {
+      "question": "swelling"
+    },
+    {
+      "question": "impact"
+    }
+  ],
+  "summary": "A toothache is often a sign that something is irritating the nerve inside a tooth or the tissue around it. An exam and an X-ray are the way to find the cause.",
+  "explanations": [
+    {
+      "title": "A cavity",
+      "text": "Decay that gets close to the nerve can cause pain. Many early cavities don't hurt at all."
+    },
+    {
+      "title": "Inflammation or infection inside the tooth",
+      "text": "When bacteria reach the soft center of a tooth, it can become inflamed. The pain may throb, or linger after hot or cold drinks."
+    },
+    {
+      "title": "A cracked tooth or worn filling",
+      "text": "This can cause a sharp pain when you bite down or let go."
+    },
+    {
+      "title": "Trapped food",
+      "text": "A piece of food wedged against the gum can cause soreness."
+    }
+  ],
+  "examine": [
+    "The tooth and the teeth around it",
+    "Your bite, and how the tooth responds to gentle tapping",
+    "The gum, for swelling or a small bump",
+    "A digital X-ray, to see the roots and bone"
+  ],
+  "nextSteps": [
+    "Call us if you have severe pain, swelling, or pain that keeps you awake. We keep time open each day for urgent visits.",
+    "Until your visit, you can rinse with warm salt water and gently floss around the tooth.",
+    "Hold a cold compress on the outside of your cheek. Don't use heat, and never put aspirin on your gums."
+  ],
+  "questionsToAsk": [
+    "What is causing the pain?",
+    "Can this tooth be saved?",
+    "What are my options, and what happens if I wait?",
+    "Will the tooth need a crown afterward?"
+  ],
+  "relatedServiceSlugs": [
+    "emergency-dentistry",
+    "root-canal-treatment",
+    "dental-fillings"
+  ],
+  "relatedArticleSlugs": [
+    "what-to-do-during-a-dental-emergency",
+    "common-causes-of-tooth-sensitivity"
+  ]
+}

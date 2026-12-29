@@ -1,0 +1,66 @@
+{
+  "title": "Chipped or broken tooth",
+  "cardText": "A chip, a crack or a lost piece",
+  "illustration": "chipped-tooth",
+  "order": 4,
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Emergency Dentistry, Cosmetic Bonding and Dental Crowns pages; emergency article.",
+    "openItems": []
+  },
+  "steps": [
+    {
+      "question": "damage"
+    },
+    {
+      "question": "injury-effect"
+    },
+    {
+      "question": "impact"
+    }
+  ],
+  "summary": "Teeth can chip or break from a knock, from biting something hard, or because a large filling has weakened them. What we suggest depends on how deep the damage goes.",
+  "explanations": [
+    {
+      "title": "A small chip in the enamel",
+      "text": "This may feel rough but not hurt. It can often be smoothed or repaired with bonding."
+    },
+    {
+      "title": "A broken cusp",
+      "text": "One of the points on a back tooth can snap off, often next to a large, old filling."
+    },
+    {
+      "title": "A crack you can't see",
+      "text": "A cracked tooth can hurt when you bite, even when it looks fine."
+    }
+  ],
+  "examine": [
+    "How deep the break goes",
+    "Whether the nerve has been affected",
+    "Nearby teeth and your bite",
+    "A digital X-ray of the root"
+  ],
+  "nextSteps": [
+    "Call us if a large piece has broken off, or if you're in pain.",
+    "Keep any broken pieces in a small container with a little water or milk, and bring them with you.",
+    "Never use household glue on a tooth or crown."
+  ],
+  "questionsToAsk": [
+    "Is the nerve affected?",
+    "Would bonding, a filling or a crown suit this tooth?",
+    "Could it break again?",
+    "Would a mouthguard or night guard help?"
+  ],
+  "relatedServiceSlugs": [
+    "emergency-dentistry",
+    "cosmetic-bonding",
+    "dental-crowns"
+  ],
+  "relatedArticleSlugs": [
+    "what-to-do-during-a-dental-emergency",
+    "dental-crown-vs-dental-filling"
+  ]
+}

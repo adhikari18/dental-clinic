@@ -1,0 +1,116 @@
+{
+  "name": "Store-bought strips",
+  "order": 13,
+  "situation": "Whitening teeth",
+  "serviceSlug": "",
+  "aftercareSlug": "",
+  "compareWith": [
+    "whitening-in-office",
+    "whitening-take-home-trays"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Whitening article. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: how long results from strips can last."
+    ]
+  },
+  "details": {
+    "what": {
+      "headline": "Flat strips with whitening gel",
+      "points": [
+        "Sold without a dental visit."
+      ],
+      "detail": ""
+    },
+    "concerns": {
+      "headline": "Yellowing and everyday stains",
+      "points": [],
+      "detail": ""
+    },
+    "candidates": {
+      "headline": "People with healthy teeth and gums",
+      "points": [
+        "No dentist checks your teeth first, so ask us if you're unsure."
+      ],
+      "detail": ""
+    },
+    "procedure": {
+      "headline": "You place strips on your teeth",
+      "points": [
+        "Follow the instructions on the package."
+      ],
+      "detail": ""
+    },
+    "visits": {
+      "headline": "No visits",
+      "points": [],
+      "detail": ""
+    },
+    "timeline": {
+      "headline": "About 14 to 21 days",
+      "points": [],
+      "detail": ""
+    },
+    "recovery": {
+      "headline": "Avoid staining food and drink for 48 hours",
+      "points": [
+        "Gel can irritate gums if the strip overlaps them."
+      ],
+      "detail": ""
+    },
+    "durability": {
+      "headline": "Often a few months",
+      "points": [
+        "Coffee, tea, red wine and smoking shorten it."
+      ],
+      "detail": ""
+    },
+    "maintenance": {
+      "headline": "A new pack for each round",
+      "points": [],
+      "detail": ""
+    },
+    "appearance": {
+      "headline": "Color can be uneven",
+      "points": [
+        "Flat strips can miss the curves and the spaces between teeth."
+      ],
+      "detail": ""
+    },
+    "toothStructure": {
+      "headline": "No enamel is removed",
+      "points": [],
+      "detail": ""
+    },
+    "advantages": {
+      "headline": "",
+      "points": [
+        "Easy to buy",
+        "No appointment"
+      ],
+      "detail": ""
+    },
+    "limitations": {
+      "headline": "",
+      "points": [
+        "One size for everyone",
+        "Can slip and touch your gums",
+        "No check for cavities first"
+      ],
+      "detail": ""
+    },
+    "questions": {
+      "headline": "",
+      "points": [
+        "Are strips safe for my teeth?",
+        "Will they work on my kind of stain?",
+        "Do I need a cleaning first?"
+      ],
+      "detail": ""
+    }
+  }
+}

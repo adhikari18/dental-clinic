@@ -1,0 +1,36 @@
+{
+  "title": "Dental implants vs. dental bridges",
+  "cardText": "Two fixed ways to replace a missing tooth",
+  "metaTitle": "Dental Implants vs. Bridges: Compare Your Options",
+  "metaDescription": "Compare dental implants and bridges side by side: how each one works, visits, timeline, care, and what each means for the teeth beside the gap.",
+  "order": 1,
+  "treatments": [
+    "dental-implants",
+    "dental-bridges"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Dental Implants and Dental Bridges pages; article “Dental implants vs. bridges”.",
+    "openItems": []
+  },
+  "intro": [
+    "Both fill a gap with a tooth that stays in place. The main difference is what holds it. An implant stands on its own post in the jawbone. A bridge is held by the teeth on either side."
+  ],
+  "whenItDepends": "The teeth beside the gap often decide it. If they're healthy, an implant leaves them alone. If they already need crowns, a bridge can treat them and fill the gap together.",
+  "faqs": [
+    {
+      "question": "Which one is faster?",
+      "answer": "A bridge usually takes about 2 to 3 weeks. An implant usually takes 3 to 5 months, because the bone needs time to heal around it."
+    },
+    {
+      "question": "Can I have an implant if I lost the tooth years ago?",
+      "answer": "Possibly. Bone can shrink where a tooth is missing, so some people need a bone graft first. A 3D scan shows how much bone there is."
+    }
+  ],
+  "relatedArticleSlugs": [
+    "dental-implants-vs-bridges"
+  ]
+}

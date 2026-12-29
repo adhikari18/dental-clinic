@@ -1,0 +1,68 @@
+/* Shared by the patient tools and aftercare pages. Each template's own look comes from
+   ../patientToolsTheme.ts and the --pt-* variables in globals.css. */
+
+.pt-enter {
+  animation: pt-enter 0.32s ease-out both;
+}
+@keyframes pt-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Treatment drawings. Reduced motion turns the movement off in globals.css. */
+.pt-part {
+  transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+/* Dental chart */
+.pt-tooth {
+  cursor: pointer;
+  outline: none;
+}
+.pt-tooth .pt-tooth-outline {
+  transition: stroke-width 0.15s, stroke 0.15s;
+}
+.pt-tooth:hover .pt-tooth-outline {
+  stroke: var(--pt-ink);
+  stroke-width: 2.5;
+}
+.pt-tooth:focus-visible .pt-tooth-focus {
+  opacity: 1;
+}
+
+.pt-print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+  body > header,
+  body > footer,
+  body > [role="region"],
+  .pt-no-print {
+    display: none !important;
+  }
+  .pt-print-only {
+    display: block;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt !important;
+  }
+  .pt-print-only h1,
+  .pt-print-only h2,
+  .pt-print-only h3 {
+    color: #000;
+    break-after: avoid;
+  }
+  .pt-print-only li,
+  .pt-print-only tr {
+    break-inside: avoid;
+  }
+}

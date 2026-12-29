@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { createPageMetadata } from "@/lib/seo";
 import { clinicConfig, dentists, testimonials, generalFaqs } from "@/content/clinicConfig";
+import { toolCards } from "@/content/patientTools";
 import { featuredHomeServices } from "@/content/services";
 import { Hero } from "@/components/Hero";
 import { ServiceRow } from "@/components/ServiceCard";
@@ -9,6 +10,7 @@ import { DentistProfile } from "@/components/DentistProfile";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { VisitInfo } from "@/components/ContactInformation";
 import { FinalCTASection } from "@/components/FinalCTASection";
+import { ToolShowcase } from "@/components/ToolShowcase";
 import { Container, Section, SectionTitle } from "@/components/ui";
 
 export const metadata = createPageMetadata({
@@ -38,6 +40,18 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+
+      {/* Patient tools */}
+      {toolCards.length > 0 && (
+        <Section tone="soft" labelledBy="tools-heading">
+          <Container>
+            <SectionTitle id="tools-heading" eyebrow="Patient tools" title="How can we help you today?" />
+            <div className="mt-14">
+              <ToolShowcase tools={toolCards} />
+            </div>
+          </Container>
+        </Section>
+      )}
 
       {/* Introduction */}
       <Section tone="white" labelledBy="intro-heading">

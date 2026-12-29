@@ -1,0 +1,170 @@
+{
+  "treatmentName": "Root canal",
+  "title": "Root canal recovery guide",
+  "metaDescription": "Aftercare following root canal treatment: what may be normal, how to eat and clean, and when to call the clinic.",
+  "cardText": "Tenderness, chewing with care and your next visit",
+  "order": 4,
+  "serviceSlug": "root-canal-treatment",
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Recovery notes and FAQ on the Root Canal Treatment page. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: every stage, what may be normal, eating, cleaning and when to call.",
+      "Confirm the crown advice and the stage days."
+    ]
+  },
+  "intro": "The infection has been cleaned out of your tooth. The area around the root needs a few days to settle, and the tooth needs protecting until it has its final filling or crown.",
+  "stages": [
+    {
+      "label": "Treatment day",
+      "startDay": 0,
+      "endDay": 0,
+      "headline": "Take it easy while the numbness wears off.",
+      "expect": [
+        "Your mouth will be numb for a few hours.",
+        "The tooth may have a temporary filling."
+      ],
+      "normal": [
+        "Numbness for a few hours",
+        "Some tenderness as it wears off"
+      ],
+      "eat": [
+        "Choose soft foods once you can feel your mouth again.",
+        "Wait until the numbness wears off before eating, so you don't bite your cheek, lip or tongue."
+      ],
+      "care": [
+        "Take pain relief as we advised at your visit.",
+        "Chew on the other side."
+      ],
+      "avoid": [
+        "Hard, crunchy or sticky foods",
+        "Chewing on the treated tooth"
+      ],
+      "hygiene": [
+        "Brush and floss as usual, gently around the treated tooth."
+      ],
+      "contact": [],
+      "checklist": [
+        "I waited for the numbness to wear off before eating",
+        "I chewed on the other side"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Days 1–2",
+      "startDay": 1,
+      "endDay": 2,
+      "headline": "Tenderness is common now.",
+      "expect": [
+        "The tooth may feel sore when you bite or touch it."
+      ],
+      "normal": [
+        "Tenderness when biting",
+        "A sore jaw from keeping your mouth open"
+      ],
+      "eat": [
+        "Soft foods are easiest, such as soup that has cooled a little, yogurt, eggs and pasta."
+      ],
+      "care": [
+        "Take pain relief as we advised at your visit.",
+        "Rest your jaw if it feels stiff."
+      ],
+      "avoid": [
+        "Chewing hard foods on that side"
+      ],
+      "hygiene": [
+        "Keep brushing twice a day and flossing gently.",
+        "Warm salt water rinses can soothe the gum."
+      ],
+      "contact": [],
+      "checklist": [
+        "I kept the area clean",
+        "I avoided hard food on that side"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "Days 3–7",
+      "startDay": 3,
+      "endDay": 7,
+      "headline": "The soreness should be easing.",
+      "expect": [
+        "Biting tenderness usually fades within a few days."
+      ],
+      "normal": [
+        "Mild tenderness that is getting better"
+      ],
+      "eat": [
+        "Go back to your usual foods as it feels comfortable, still taking care with that tooth."
+      ],
+      "care": [
+        "If we planned a crown or final filling, book it now."
+      ],
+      "avoid": [
+        "Hard or crunchy foods on the treated tooth until it has its final restoration"
+      ],
+      "hygiene": [
+        "Brush and floss as usual."
+      ],
+      "contact": [
+        "Pain is getting worse instead of better"
+      ],
+      "checklist": [
+        "The tooth feels better than a few days ago",
+        "My next visit is booked"
+      ],
+      "faqs": []
+    },
+    {
+      "label": "After the first week",
+      "startDay": 8,
+      "endDay": null,
+      "headline": "Protect the tooth for the long run.",
+      "expect": [
+        "A back tooth often needs a crown after root canal treatment to stop it splitting."
+      ],
+      "normal": [
+        "No discomfort, or very little"
+      ],
+      "eat": [
+        "Eat normally once the final crown or filling is in place."
+      ],
+      "care": [
+        "Keep your appointment for the final crown or filling.",
+        "Keep up your regular checkups."
+      ],
+      "avoid": [
+        "Leaving a temporary filling in for longer than planned"
+      ],
+      "hygiene": [
+        "Brush twice a day and clean between your teeth daily."
+      ],
+      "contact": [],
+      "checklist": [
+        "I have had, or booked, the final crown or filling"
+      ],
+      "faqs": []
+    }
+  ],
+  "contactClinic": [
+    "Pain or swelling starts or gets worse after the first few days",
+    "The temporary filling comes out or the tooth breaks",
+    "Your bite feels high or uneven",
+    "You have a fever, a bad taste or a pimple-like bump on the gum",
+    "You notice a rash or itching after your visit"
+  ],
+  "emergencySigns": [],
+  "faqs": [
+    {
+      "question": "Why does it still hurt if the nerve is gone?",
+      "answer": "The tissue around the tip of the root can stay tender for a few days while it heals."
+    },
+    {
+      "question": "Do I really need a crown?",
+      "answer": "Back teeth take heavy chewing forces and can split after root canal treatment. A crown holds the tooth together."
+    }
+  ]
+}

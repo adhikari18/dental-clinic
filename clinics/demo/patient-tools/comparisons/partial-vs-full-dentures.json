@@ -1,0 +1,34 @@
+{
+  "title": "Partial dentures vs. full dentures",
+  "cardText": "Filling some gaps, or replacing a whole arch",
+  "metaTitle": "Partial vs. Full Dentures: Compare Your Options",
+  "metaDescription": "Compare partial and full dentures: who each one is for, how they're made, daily care and getting used to them.",
+  "order": 7,
+  "treatments": [
+    "partial-dentures",
+    "full-dentures"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Dentures page.",
+    "openItems": []
+  },
+  "intro": [
+    "Both are removable. A partial fills the gaps between your natural teeth. A full denture replaces every tooth in the upper or lower jaw."
+  ],
+  "whenItDepends": "This isn't usually a free choice. It depends on how many healthy teeth you have left, and whether they can be kept.",
+  "faqs": [
+    {
+      "question": "Should I sleep in my denture?",
+      "answer": "It's best to take it out at night so your gums can rest."
+    },
+    {
+      "question": "Why does a denture get loose?",
+      "answer": "The jaw ridge slowly changes shape after teeth are lost. Relining every few years helps a denture fit again."
+    }
+  ],
+  "relatedArticleSlugs": []
+}

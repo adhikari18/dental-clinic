@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { createPageMetadata } from "@/lib/seo";
 import { clinicConfig, dentists, testimonials, generalFaqs } from "@/content/clinicConfig";
+import { toolCards } from "@/content/patientTools";
 import { featuredHomeServices } from "@/content/services";
 import { Hero } from "@/components/Hero";
 import { ServiceTicker } from "@/components/ServiceTicker";
@@ -11,6 +12,7 @@ import { DentistProfile } from "@/components/DentistProfile";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { VisitInfo } from "@/components/ContactInformation";
 import { FinalCTASection } from "@/components/FinalCTASection";
+import { ToolShowcase } from "@/components/ToolShowcase";
 import { Container, Section, SectionTitle, Eyebrow } from "@/components/ui";
 
 export const metadata = createPageMetadata({
@@ -33,6 +35,18 @@ export default function HomePage() {
     <>
       <Hero />
       <ServiceTicker />
+
+      {/* Patient tools */}
+      {toolCards.length > 0 && (
+        <Section tone="soft" labelledBy="tools-heading" className="!pb-0">
+          <Container>
+            <SectionTitle id="tools-heading" eyebrow="Patient tools" title="How can we help you today?" />
+            <div className="mt-10">
+              <ToolShowcase tools={toolCards} />
+            </div>
+          </Container>
+        </Section>
+      )}
 
       {/* Introduction */}
       <Section tone="soft" labelledBy="intro-heading">

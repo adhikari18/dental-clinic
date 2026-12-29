@@ -1,0 +1,143 @@
+{
+  "name": "Partial denture",
+  "order": 4,
+  "situation": "Replacing missing teeth",
+  "serviceSlug": "dentures",
+  "aftercareSlug": "dentures",
+  "compareWith": [
+    "full-dentures",
+    "dental-bridges",
+    "dental-implants"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Dentures page. Gaps filled from general dental guidance, awaiting review.",
+    "openItems": [
+      "Newly written from general dental guidance, not from your practice. Please check: number of visits, timeline and effect on nearby teeth.",
+      "Check each drawing and caption under How it works, step by step."
+    ]
+  },
+  "steps": [
+    {
+      "scene": "partial-gap",
+      "caption": "Some teeth are missing. Your remaining natural teeth stay."
+    },
+    {
+      "scene": "partial-impression",
+      "caption": "Impressions are taken, so the partial can be made for your mouth."
+    },
+    {
+      "scene": "partial-fit",
+      "caption": "The partial is fitted to fill the gap, then adjusted."
+    },
+    {
+      "scene": "partial-remove",
+      "caption": "You take it out every day to clean it, and at night."
+    }
+  ],
+  "details": {
+    "what": {
+      "headline": "A removable plate with some teeth",
+      "points": [
+        "Fills gaps while you keep your remaining natural teeth."
+      ],
+      "detail": ""
+    },
+    "concerns": {
+      "headline": "Missing several teeth, with some healthy teeth left",
+      "points": [],
+      "detail": ""
+    },
+    "candidates": {
+      "headline": "People who still have healthy teeth in the arch",
+      "points": [],
+      "detail": ""
+    },
+    "procedure": {
+      "headline": "Made from impressions of your mouth",
+      "points": [
+        "Impressions are taken",
+        "You preview the tooth shape and shade",
+        "The partial is fitted and adjusted"
+      ],
+      "detail": ""
+    },
+    "recovery": {
+      "headline": "Takes time to get used to",
+      "points": [
+        "Speech and chewing can feel different at first."
+      ],
+      "detail": ""
+    },
+    "durability": {
+      "headline": "Needs refitting as your mouth changes",
+      "points": [
+        "Relining every few years helps it stay snug."
+      ],
+      "detail": ""
+    },
+    "maintenance": {
+      "headline": "Take out, brush and soak every day",
+      "points": [
+        "Use a soft denture brush and a non-abrasive cleanser.",
+        "Leave it out at night to rest your gums."
+      ],
+      "detail": ""
+    },
+    "appearance": {
+      "headline": "Fills the gaps in your smile",
+      "points": [
+        "Metal-free frames may be an option."
+      ],
+      "detail": ""
+    },
+    "toothStructure": {
+      "headline": "Rests on nearby teeth and gums",
+      "points": [
+        "Clasps hold onto some teeth.",
+        "Little reshaping may be needed."
+      ],
+      "detail": ""
+    },
+    "advantages": {
+      "headline": "",
+      "points": [
+        "Replaces several teeth at once",
+        "No surgery",
+        "Keeps your remaining natural teeth"
+      ],
+      "detail": ""
+    },
+    "limitations": {
+      "headline": "",
+      "points": [
+        "Comes out for cleaning and sleep",
+        "Can feel bulkier than a bridge",
+        "Needs a period of adjustment"
+      ],
+      "detail": ""
+    },
+    "questions": {
+      "headline": "",
+      "points": [
+        "Are my remaining teeth healthy enough?",
+        "Which frame material suits me?",
+        "Would a bridge or implant be an option?"
+      ],
+      "detail": ""
+    },
+    "visits": {
+      "headline": "Usually several visits",
+      "points": [],
+      "detail": ""
+    },
+    "timeline": {
+      "headline": "Often a few weeks",
+      "points": [],
+      "detail": ""
+    }
+  }
+}

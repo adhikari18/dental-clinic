@@ -7,6 +7,7 @@ import path from "path";
 import { clinicConfig, dentists, generalFaqs } from "../src/content/clinicConfig";
 import { allOfferedServices } from "../src/content/services";
 import { blogArticles } from "../src/content/blogPosts";
+import { allComparisonSlugs, allGuideSlugs, generalToolLinks, patientNavLinks, TOOL_PATHS, toolCards, toolLinksForArticle, toolLinksForService, visibleConcerns, visibleExplorer } from "../src/content/patientTools";
 import {
   getDentistLocalBusinessSchema,
   getDentistPersonSchema,
@@ -61,6 +62,32 @@ for (const s of allOfferedServices) {
 for (const b of blogArticles) {
   validInternalRoutes.add(`/blog/${b.slug}`);
 }
+
+validInternalRoutes.add("/patient-tools");
+for (const toolPath of Object.values(TOOL_PATHS)) validInternalRoutes.add(toolPath);
+for (const slug of allComparisonSlugs) validInternalRoutes.add(`/patient-tools/compare-treatments/${slug}`);
+for (const slug of allGuideSlugs) validInternalRoutes.add(`/aftercare/${slug}`);
+
+// Verify the links between the patient tools and the rest of the site
+const toolHrefs = [
+  ...patientNavLinks,
+  ...generalToolLinks,
+  ...allOfferedServices.flatMap((s) => toolLinksForService(s.slug)),
+  ...blogArticles.flatMap((b) => toolLinksForArticle(b.slug)),
+].map((l) => l.href);
+for (const href of toolHrefs) {
+  if (!validInternalRoutes.has(href)) fail(`Patient tool link "${href}" doesn't resolve to a page`);
+}
+for (const topic of [...visibleConcerns, ...(visibleExplorer ? [...Object.values(visibleExplorer.toothTypes), ...Object.values(visibleExplorer.regions)] : [])]) {
+  for (const slug of topic.relatedArticleSlugs) {
+    if (!validInternalRoutes.has(`/blog/${slug}`)) fail(`Patient tools link to non-existent article "${slug}"`);
+  }
+}
+pass(
+  toolCards.length
+    ? `Verified ${toolHrefs.length} links to ${toolCards.length} patient tools.`
+    : "No patient tools are published yet, so the site doesn't link to them."
+);
 
 // Verify all relatedServiceSlugs in services and blog posts resolve to offered services
 for (const service of allOfferedServices) {

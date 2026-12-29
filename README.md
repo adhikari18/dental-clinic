@@ -18,6 +18,10 @@ patient forms, insurance and financing, 8 blog articles, FAQ, contact with map, 
 terms, 404 and error pages, plus `sitemap.xml`, `robots.txt`, canonical URLs, Open Graph tags and JSON-LD
 (Dentist/LocalBusiness, Service, FAQPage, BlogPosting, BreadcrumbList).
 
+Each template also has four [patient tools](#patient-tools): a dental concern navigator, an interactive
+tooth explorer, a treatment comparison and printable, QR-linked aftercare guides. They stay hidden on the
+live site until a dentist has approved their content.
+
 ## Preview all templates
 
 ```bash
@@ -58,6 +62,7 @@ Next.js exports and one managed Azure Function at `/api/appointment`.
 To build the deployment artifact locally after installing template dependencies:
 
 ```bash
+npm ci --prefix tools/aftercare-cards   # once
 AZURE_SITE_URL=https://your-app.azurestaticapps.net npm run build:azure
 ```
 
@@ -84,6 +89,7 @@ The clinic's content is JSON in [`clinics/demo/`](clinics/demo), shared by all f
 | `clinic.json` | Code (your team) | Name, address, phone, links, trust highlights, technology. Kept in step with the Google Business Profile. |
 | `hours.json`, `team.json`, `offers.json`, `reviews.json`, `smile-gallery.json`, `insurance.json`, `faqs.json` | CMS | What clinic staff update |
 | `blog/<slug>.json` | CMS | One file per post; the file name is the URL |
+| `patient-tools/` | CMS | Everything clinical in the [patient tools](#patient-tools), with its review status |
 
 `src/content/clinicConfig.ts` and `src/content/blogPosts.ts` load these files and check every field
 while the site builds. A bad edit stops the build with the file and field to fix, for example
@@ -91,8 +97,10 @@ while the site builds. A bad edit stops the build with the file and field to fix
 (`src/content/services*.ts`) are still TypeScript.
 
 Code that doesn't depend on the design is identical in every template:
-`src/content`, `src/lib`, `src/app/api`, `src/app/robots.ts`, `src/app/sitemap.ts`, `public/images`,
-`scripts/validate-site.ts`, `next.config.ts`, `.env.example`.
+`src/content`, `src/lib`, `src/app/api`, `src/app/patient-tools`, `src/app/aftercare`,
+`src/components/patient-tools`, `src/components/AnalyticsScripts.tsx`, `src/app/robots.ts`,
+`src/app/sitemap.ts`, `public/images`, `scripts/validate-site.ts`, `next.config.ts`, `.env.example`.
+`npm test` fails when a copy differs.
 
 Edit them in one template, then copy them to the rest:
 
@@ -149,6 +157,122 @@ Run `npm run dev`, then `npm run cms` in a second terminal, and open `http://loc
 Locally, Decap writes straight to the files in `clinics/demo/` (no sign-in, drafts or pull requests),
 and the template dev servers show the change on reload. Review with `git diff` and commit as usual.
 
+## Patient tools
+
+| Tool | Address |
+| --- | --- |
+| Overview | `/patient-tools` |
+| Dental Concern Navigator | `/patient-tools/dental-concerns` |
+| Interactive Tooth Explorer | `/patient-tools/tooth-explorer` |
+| Treatment Comparison | `/patient-tools/compare-treatments`, plus a page per popular comparison such as `/patient-tools/compare-treatments/implants-vs-bridges` |
+| Aftercare guides | `/aftercare` and `/aftercare/<treatment>`, the addresses printed on cards |
+
+The home page, navigation, footer, treatment pages, articles, FAQ and booking confirmation link to a tool
+as soon as it has published content, and only then.
+
+### Review status
+
+All clinical text lives in `clinics/demo/patient-tools/`. Every entry has a review status:
+
+| Status | Development and pull request previews | Live site |
+| --- | --- | --- |
+| **Draft**: not checked by a dentist | Shown, looking like any other page | Hidden |
+| **Reviewed**: approved by a dentist, held back | Shown | Hidden |
+| **Published**: approved by a dentist | Shown | Shown, with the reviewer's name and date |
+
+Everything in this repository starts as a draft. The build stops if an entry is marked Reviewed or
+Published without the dentist's name, the review date, all required text, or with open items left. It also
+stops if something it depends on isn't published:
+
+1. **Urgent help** comes first. The navigator and every aftercare guide need it.
+2. **Navigator questions**, then **Concerns**.
+3. **Treatments to compare**, then **Popular comparisons**.
+4. **Tooth explorer** and **Aftercare guides**, in any order.
+
+A guide or comparison that isn't published still has a page at its address. It gives the clinic's phone
+number instead of the guide, so a printed card never leads to an error.
+
+Preview pages don't say which content is unapproved, so check the status in the CMS or the review document
+before relying on one. `npm run dev` always shows drafts. A production build shows them only with `PATIENT_TOOLS_PREVIEW=true`,
+which the workflow sets for pull requests. Never set it for the live site.
+
+### Publish content
+
+In the CMS, open an entry under **Patient tools**. With the dentist, settle each item in **Open items for
+the dentist** and delete it. Enter the dentist's name, credentials and review date, and set the status to
+Published. The dentist must have approved that exact text; after a later change to it, have it reviewed
+again and update the date.
+
+**Tools & contact settings** turns tools on and off, and sets the after-hours number and the cards' logo.
+
+### Review on paper
+
+For a dentist who doesn't use the CMS, `npm run review-pack` writes all the clinical text, drawings and open
+items to `print/dentist-review/review.html`. Print it or save it as a PDF. The dentist marks it up and signs
+it, then someone enters their changes and their approval in the CMS. Keep the signed copy.
+
+### Add an aftercare guide
+
+1. In the CMS, choose **Patient tools – Aftercare guides → New aftercare guide**. The treatment name becomes
+   the address: "Root canal" becomes `/aftercare/root-canal`. Don't rename the file once cards are printed.
+2. Add the stages. Day 0 is the day of the procedure, each stage starts the day after the last one ends, and
+   only the last stage can have no end.
+3. Save it as a draft and open the preview.
+4. Optionally, add a drawing for it in `src/components/patient-tools/Illustration.tsx` under the same name.
+   Until then it shows a plain tooth.
+
+### Step-by-step drawings in comparisons
+
+A treatment's **How it works, step by step** field in the CMS sets the drawings above the comparison and
+their captions. Ten treatments have three or four steps, and aligners and braces have one still drawing.
+Whitening has none, because a drawing wouldn't add anything. Nothing moves until the visitor presses Play or
+Next, and visitors who ask their device for less motion get still pictures.
+
+The dentist reviews the drawings and captions together with the rest of the treatment. Captions describe the
+step, never the result. You can leave steps out or clear the list, but not reorder them.
+
+To add a drawing, name its scenes in `src/lib/patient-tools/procedures.mjs`, draw them in
+`src/components/patient-tools/ProcedureDrawing.tsx`, and add them to the `scene` options in
+`showcase/admin/config.yml`. Leave out instruments, blood and "after" smiles.
+
+### Print aftercare cards
+
+```bash
+npm ci --prefix tools/aftercare-cards   # once
+npm run aftercare-cards                 # cards for every published guide
+npm run aftercare-cards -- --preview    # samples of every guide, marked "do not print"
+```
+
+Open `print/aftercare-cards/index.html`. Each guide has a single card (3.5 × 2 in), sheets of ten for A4
+and US Letter, and its QR code as SVG and PNG. The live build puts the same page at
+`/admin/aftercare-cards/`. It isn't linked from the public site, but anyone with the address can open it.
+
+Print at 100% ("Actual size") and scan one card before printing the rest. The codes hold only the guide's
+address, taken from `urls.siteUrl` in `clinic.json`, and each one is read back before it's saved.
+
+Nothing is created while the clinic's details aren't marked `VERIFIED`, its name or phone number is a
+placeholder, the address is local, a preview or an example, or the guide or the urgent help text isn't
+published. The command lists what's missing.
+
+### Privacy
+
+- Answers in the navigator and explorer stay in the page's memory. They are never sent, stored or put in
+  the address, and a reload clears them.
+- Aftercare progress is saved only if the patient turns it on, only in their browser, and can be deleted
+  on the same page.
+- Google Analytics and Tag Manager don't load on `/patient-tools` or `/aftercare`. When either is
+  configured, links between those pages and the rest of the site load the page in full, so a running script
+  never carries over. Keep other third-party scripts off these pages too.
+
+### Where the code is
+
+| Path (in each template) | Holds |
+| --- | --- |
+| `src/components/patient-tools/`, `src/app/patient-tools/`, `src/app/aftercare/` | The tools. Identical in every template. |
+| `src/content/patientTools/` | Loads and checks the content, and decides what may be shown |
+| `src/lib/patient-tools/` | Rules without a design: review status, recovery days, question order, tooth numbering |
+| `src/components/patientToolsTheme.ts`, `src/components/ToolShowcase.tsx`, the `--pt-*` colors in `globals.css` | The template's own look. Never synced. |
+
 ## Root scripts
 
 | Command | What it does |
@@ -156,7 +280,8 @@ and the template dev servers show the change on reload. Review with `git diff` a
 | `npm run dev` | `next dev` in every template + showcase server |
 | `npm run preview` | Builds any template without a build, then `next start` in each + showcase |
 | `npm run build` | Production build of every template |
-| `npm run setup` | `npm install` in every template |
+| `npm run setup` | Installs every template and the aftercare card generator |
 | `npm run sync-content -- --from <name>` | Copy shared content/logic from one template to the others and to `api/` |
-| `npm test` | Tests for the appointment handler and CMS sign-in (Node's built-in test runner, no install needed) |
+| `npm run aftercare-cards` | Creates printable aftercare cards (see [Print aftercare cards](#print-aftercare-cards)) |
+| `npm test` | Tests for the appointment handler, CMS sign-in, patient tools and aftercare cards (needs `npm run setup` once) |
 | `npm run cms` | Local file server for the CMS at `http://localhost:3000/admin/` (run alongside `npm run dev`) |

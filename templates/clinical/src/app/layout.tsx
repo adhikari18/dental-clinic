@@ -8,6 +8,7 @@ import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 import { JsonLd } from "@/components/JsonLd";
 import { getDentistLocalBusinessSchema } from "@/lib/structuredData";
 import { clinicConfig } from "@/content/clinicConfig";
+import { patientNavLinks } from "@/content/patientTools";
 
 const headingFont = Manrope({
   subsets: ["latin"],
@@ -56,7 +57,7 @@ export default function RootLayout({
 
         <JsonLd data={getDentistLocalBusinessSchema()} />
 
-        <Header />
+        <Header patientLinks={patientNavLinks} />
 
         <main id="main-content" className="flex-1">
           {children}
@@ -64,7 +65,7 @@ export default function RootLayout({
 
         <Footer />
         <MobileStickyCTA />
-        <AnalyticsScripts />
+        <AnalyticsScripts basePath={process.env.NEXT_PUBLIC_BASE_PATH ?? ""} />
       </body>
     </html>
   );

@@ -1,0 +1,124 @@
+{
+  "name": "Clear aligners",
+  "order": 9,
+  "situation": "Straightening teeth",
+  "serviceSlug": "invisalign-clear-aligners",
+  "aftercareSlug": "",
+  "compareWith": [
+    "traditional-braces"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Invisalign / Clear Aligners page.",
+    "openItems": [
+      "Check the drawing and its caption."
+    ]
+  },
+  "steps": [
+    {
+      "scene": "aligners",
+      "caption": "Clear trays fit over the teeth. You take them out to eat, brush and floss."
+    }
+  ],
+  "details": {
+    "what": {
+      "headline": "Clear, removable trays",
+      "points": [
+        "A series of custom trays, including Invisalign®, moves teeth in small steps."
+      ],
+      "detail": ""
+    },
+    "concerns": {
+      "headline": "Crowding, gaps and some bite problems",
+      "points": [],
+      "detail": ""
+    },
+    "candidates": {
+      "headline": "Adults and older teens with mild to moderate crowding",
+      "points": [
+        "You need to wear them 20 to 22 hours a day."
+      ],
+      "detail": ""
+    },
+    "procedure": {
+      "headline": "A new tray every 1 to 2 weeks",
+      "points": [
+        "Your teeth are scanned",
+        "Small tooth-colored attachments may be added",
+        "You change trays at home between checks"
+      ],
+      "detail": ""
+    },
+    "visits": {
+      "headline": "A check every 6 to 8 weeks",
+      "points": [],
+      "detail": ""
+    },
+    "timeline": {
+      "headline": "Often 4 to 15 months",
+      "points": [
+        "Depends on how far your teeth need to move, and how much you wear the trays."
+      ],
+      "detail": ""
+    },
+    "recovery": {
+      "headline": "Mild pressure with each new tray",
+      "points": [
+        "Usually for the first 24 to 48 hours."
+      ],
+      "detail": ""
+    },
+    "durability": {
+      "headline": "Retainers keep the result",
+      "points": [
+        "Teeth can move back without them."
+      ],
+      "detail": ""
+    },
+    "maintenance": {
+      "headline": "Take out to eat, brush and floss",
+      "points": [],
+      "detail": ""
+    },
+    "appearance": {
+      "headline": "Hard to notice",
+      "points": [],
+      "detail": ""
+    },
+    "toothStructure": {
+      "headline": "Teeth are moved, not reshaped",
+      "points": [],
+      "detail": ""
+    },
+    "advantages": {
+      "headline": "",
+      "points": [
+        "Removable",
+        "Hard to notice",
+        "No brackets or wires"
+      ],
+      "detail": ""
+    },
+    "limitations": {
+      "headline": "",
+      "points": [
+        "Only work while you're wearing them",
+        "Severe jaw differences may need a specialist",
+        "Trays can be lost"
+      ],
+      "detail": ""
+    },
+    "questions": {
+      "headline": "",
+      "points": [
+        "Are aligners suitable for my bite?",
+        "What if I miss some hours?",
+        "What will my retainer be like?"
+      ],
+      "detail": ""
+    }
+  }
+}

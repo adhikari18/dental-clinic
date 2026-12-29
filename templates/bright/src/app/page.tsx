@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CalendarCheck, UserPlus, Siren, Wallet, ArrowRight, Baby, Smile, HeartHandshake } from "lucide-react";
 import { createPageMetadata } from "@/lib/seo";
 import { clinicConfig, dentists, testimonials, generalFaqs } from "@/content/clinicConfig";
+import { toolCards } from "@/content/patientTools";
 import { featuredHomeServices, getRelatedServices, getServiceBySlug } from "@/content/services";
 import { Hero } from "@/components/Hero";
 import { ServiceCard } from "@/components/ServiceCard";
@@ -10,6 +11,7 @@ import { DentistProfile } from "@/components/DentistProfile";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { VisitInfo } from "@/components/ContactInformation";
 import { FinalCTASection } from "@/components/FinalCTASection";
+import { ToolShowcase } from "@/components/ToolShowcase";
 import { CTAButton } from "@/components/CTAButton";
 import { Container, Section, SectionTitle } from "@/components/ui";
 
@@ -92,6 +94,18 @@ export default function HomePage() {
         </Container>
       </section>
 
+      {/* Patient tools */}
+      {toolCards.length > 0 && (
+        <Section tone="soft" labelledBy="tools-heading" className="!pb-0">
+          <Container>
+            <SectionTitle id="tools-heading" eyebrow="Patient tools" title="How can we help you today?" center />
+            <div className="mt-12">
+              <ToolShowcase tools={toolCards} />
+            </div>
+          </Container>
+        </Section>
+      )}
+
       {/* Introduction */}
       <Section tone="soft" labelledBy="intro-heading">
         <Container>
@@ -106,7 +120,7 @@ export default function HomePage() {
                   className="object-cover"
                 />
               </div>
-              <div aria-hidden="true" className="blob absolute -bottom-6 -right-6 -z-10 h-32 w-32 bg-secondary" />
+              <div aria-hidden="true" className="blob absolute -bottom-6 -right-3 -z-10 sm:-right-6 h-32 w-32 bg-secondary" />
             </div>
             <div className="order-1 space-y-5 lg:order-2">
               <h2 id="intro-heading" className="font-heading text-3xl font-extrabold leading-tight sm:text-5xl">

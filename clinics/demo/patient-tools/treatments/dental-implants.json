@@ -1,0 +1,147 @@
+{
+  "name": "Dental implant",
+  "order": 1,
+  "situation": "Replacing missing teeth",
+  "serviceSlug": "dental-implants",
+  "aftercareSlug": "dental-implants",
+  "compareWith": [
+    "dental-bridges",
+    "full-dentures",
+    "partial-dentures"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Dental Implants page; article “Dental implants vs. bridges”.",
+    "openItems": [
+      "Confirm the healing time and how long implants last.",
+      "Check each drawing and caption under How it works, step by step."
+    ]
+  },
+  "steps": [
+    {
+      "scene": "implant-plan",
+      "caption": "A scan shows the bone where the tooth is missing, so the implant can be planned."
+    },
+    {
+      "scene": "implant-post",
+      "caption": "A small post is placed in the jawbone."
+    },
+    {
+      "scene": "implant-heal",
+      "caption": "The bone heals around the post. Most of the treatment time is this healing."
+    },
+    {
+      "scene": "implant-crown",
+      "caption": "A custom crown is fitted on top. The teeth on each side aren't touched."
+    }
+  ],
+  "details": {
+    "what": {
+      "headline": "A replacement root and tooth",
+      "points": [
+        "A small post is placed in the jawbone, then topped with a custom crown."
+      ],
+      "detail": "The post is titanium or zirconia. Bone grows onto its surface, a process called osseointegration."
+    },
+    "concerns": {
+      "headline": "Missing one or more teeth",
+      "points": [
+        "Can also hold a bridge or steady a denture."
+      ],
+      "detail": ""
+    },
+    "candidates": {
+      "headline": "Adults with healthy gums and enough bone",
+      "points": [
+        "Some people need a bone graft first.",
+        "Heavy smoking or uncontrolled diabetes can slow healing."
+      ],
+      "detail": ""
+    },
+    "procedure": {
+      "headline": "Placed in the jawbone, then crowned",
+      "points": [
+        "3D scan and planning",
+        "The post is placed",
+        "The bone heals around it",
+        "The crown is fitted"
+      ],
+      "detail": ""
+    },
+    "visits": {
+      "headline": "Several visits over a few months",
+      "points": [],
+      "detail": ""
+    },
+    "timeline": {
+      "headline": "About 3 to 5 months",
+      "points": [
+        "Most of this is healing time between visits."
+      ],
+      "detail": ""
+    },
+    "recovery": {
+      "headline": "Healing after minor surgery",
+      "points": [
+        "Many patients find it milder than having a tooth removed."
+      ],
+      "detail": ""
+    },
+    "durability": {
+      "headline": "Designed to last for decades",
+      "points": [
+        "The crown on top may need replacing sooner than the post."
+      ],
+      "detail": "How long an implant lasts depends on gum health, smoking, bite and regular checkups."
+    },
+    "maintenance": {
+      "headline": "Brush and floss like a natural tooth",
+      "points": [
+        "Regular checkups help keep the gum around it healthy."
+      ],
+      "detail": ""
+    },
+    "appearance": {
+      "headline": "Looks like a single natural tooth",
+      "points": [],
+      "detail": ""
+    },
+    "toothStructure": {
+      "headline": "Neighboring teeth aren't touched",
+      "points": [
+        "Helps keep the jawbone from shrinking where the tooth was."
+      ],
+      "detail": ""
+    },
+    "advantages": {
+      "headline": "",
+      "points": [
+        "Stands on its own",
+        "Can't get a cavity",
+        "Stays fixed in place"
+      ],
+      "detail": ""
+    },
+    "limitations": {
+      "headline": "",
+      "points": [
+        "Needs minor surgery",
+        "Takes longer than a bridge or denture",
+        "Needs enough healthy bone and gum"
+      ],
+      "detail": ""
+    },
+    "questions": {
+      "headline": "",
+      "points": [
+        "Do I have enough bone?",
+        "Would I need a graft?",
+        "What would I wear while it heals?"
+      ],
+      "detail": ""
+    }
+  }
+}

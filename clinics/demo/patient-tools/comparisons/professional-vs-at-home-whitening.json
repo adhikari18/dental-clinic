@@ -1,0 +1,37 @@
+{
+  "title": "Professional vs. at-home whitening",
+  "cardText": "In the office, custom trays, or strips from a store",
+  "metaTitle": "Professional vs. At-Home Whitening: Compare Your Options",
+  "metaDescription": "Compare in-office whitening, custom take-home trays and store-bought strips: time, fit, gum protection and care afterward.",
+  "order": 6,
+  "treatments": [
+    "whitening-in-office",
+    "whitening-take-home-trays",
+    "whitening-store-strips"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Teeth Whitening page; whitening article.",
+    "openItems": []
+  },
+  "intro": [
+    "All three use a whitening gel. They differ in how strong the gel is, how well it stays on your teeth, and whether a dentist checks your teeth first."
+  ],
+  "whenItDepends": "The kind of stain matters. Everyday yellowing usually responds best. Deep gray stains, crowns, veneers and fillings may not change.",
+  "faqs": [
+    {
+      "question": "Should I have my teeth cleaned before whitening?",
+      "answer": "Yes. Gel can't work evenly through tartar, so a cleaning first gives a more even result."
+    },
+    {
+      "question": "Do whitening toothpastes do the same thing?",
+      "answer": "No. Most of them polish away surface stains and don't change the shade of the enamel."
+    }
+  ],
+  "relatedArticleSlugs": [
+    "teeth-whitening-professional-vs-at-home-options"
+  ]
+}

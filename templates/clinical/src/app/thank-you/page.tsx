@@ -1,6 +1,9 @@
 import { createPageMetadata } from "@/lib/seo";
 import { clinicConfig } from "@/content/clinicConfig";
+import { generalToolLinks } from "@/content/patientTools";
 import { CTAButton } from "@/components/CTAButton";
+import { ToolLinks } from "@/components/patient-tools/ToolLinks";
+import { pt } from "@/components/patientToolsTheme";
 import { Container, Section } from "@/components/ui";
 
 export const metadata = createPageMetadata({
@@ -33,6 +36,12 @@ export default function ThankYouPage() {
             Back to home
           </CTAButton>
         </div>
+        {generalToolLinks.length > 0 && (
+          <div className="mt-16">
+            <h2 className={`mb-6 ${pt.h3}`}>While you wait</h2>
+            <ToolLinks links={generalToolLinks} />
+          </div>
+        )}
       </Container>
     </Section>
   );

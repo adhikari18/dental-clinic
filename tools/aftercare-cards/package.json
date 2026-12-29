@@ -1,0 +1,14 @@
+{
+  "name": "aftercare-cards",
+  "private": true,
+  "type": "module",
+  "description": "Printable cards with QR codes for the published aftercare guides. For clinic staff.",
+  "scripts": {
+    "cards": "node generate.mjs"
+  },
+  "dependencies": {
+    "pngjs": "^7.0.0",
+    "qr": "^0.7.3",
+    "qrcode": "^1.5.4"
+  }
+}

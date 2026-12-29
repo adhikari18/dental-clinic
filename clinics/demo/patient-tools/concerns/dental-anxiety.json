@@ -1,0 +1,52 @@
+{
+  "title": "Dental anxiety",
+  "cardText": "Feeling nervous about a visit",
+  "illustration": "dental-anxiety",
+  "order": 13,
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Sedation Dentistry page; anxiety FAQ; first visit article.",
+    "openItems": []
+  },
+  "steps": [
+    {
+      "question": "worry"
+    }
+  ],
+  "summary": "You're not alone. Many people feel nervous about the dentist, often because of a rushed or painful visit when they were young. You can pause at any moment, and we won't lecture you.",
+  "explanations": [
+    {
+      "title": "What often helps",
+      "text": "A slower pace, a clear explanation before each step, and a hand signal that means stop."
+    },
+    {
+      "title": "Extra relaxation",
+      "text": "Options can include laughing gas (nitrous oxide), or a sedative you take before your visit. Your dentist will check your health history first."
+    }
+  ],
+  "examine": [
+    "We start with a conversation, sitting upright and not in the dental chair",
+    "Your health history and any medication",
+    "What has made past visits difficult"
+  ],
+  "nextSteps": [
+    "Tell us you're nervous when you book, so we can allow extra time.",
+    "Print this summary and bring it with you if some things are hard to say out loud.",
+    "You can book a first visit just to talk and look around."
+  ],
+  "questionsToAsk": [
+    "Can we agree on a stop signal?",
+    "Can you explain each step before you do it?",
+    "Which relaxation options are suitable for me?",
+    "Would I need someone to drive me home?"
+  ],
+  "relatedServiceSlugs": [
+    "sedation-dentistry"
+  ],
+  "relatedArticleSlugs": [
+    "what-to-expect-during-your-first-dental-visit"
+  ]
+}

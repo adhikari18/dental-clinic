@@ -1,0 +1,140 @@
+{
+  "name": "Dental crown",
+  "order": 7,
+  "situation": "Repairing a damaged tooth",
+  "serviceSlug": "dental-crowns",
+  "aftercareSlug": "crowns-and-bridges",
+  "compareWith": [
+    "dental-fillings"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Dental Crowns and Same-Day Crowns pages; article “Dental crown vs. dental filling”.",
+    "openItems": [
+      "Confirm how long crowns usually last.",
+      "Check each drawing and caption under How it works, step by step."
+    ]
+  },
+  "steps": [
+    {
+      "scene": "crown-damage",
+      "caption": "A large part of the tooth is damaged."
+    },
+    {
+      "scene": "crown-shape",
+      "caption": "The damaged areas are removed, and the outside of the tooth is reshaped."
+    },
+    {
+      "scene": "crown-temporary",
+      "caption": "A scan is taken. A temporary crown protects the tooth while the final one is made."
+    },
+    {
+      "scene": "crown-final",
+      "caption": "The final crown is bonded in place and covers the whole tooth."
+    }
+  ],
+  "details": {
+    "what": {
+      "headline": "A cap that covers the whole tooth",
+      "points": [],
+      "detail": ""
+    },
+    "concerns": {
+      "headline": "Large cavities, cracks and weakened teeth",
+      "points": [
+        "Also protects many back teeth after a root canal."
+      ],
+      "detail": ""
+    },
+    "candidates": {
+      "headline": "People whose tooth is too weak for a filling",
+      "points": [
+        "Often when more than half of the biting surface is damaged."
+      ],
+      "detail": ""
+    },
+    "procedure": {
+      "headline": "The tooth is shaped, then covered",
+      "points": [
+        "Damaged areas are removed",
+        "A digital scan is taken",
+        "A temporary crown protects the tooth",
+        "The final crown is bonded in place"
+      ],
+      "detail": ""
+    },
+    "visits": {
+      "headline": "Usually 2 visits",
+      "points": [
+        "Some crowns can be made in one."
+      ],
+      "detail": ""
+    },
+    "timeline": {
+      "headline": "One day, or two visits with a temporary crown",
+      "points": [],
+      "detail": ""
+    },
+    "recovery": {
+      "headline": "Eat once the numbness wears off",
+      "points": [
+        "With a temporary crown, avoid sticky foods."
+      ],
+      "detail": ""
+    },
+    "durability": {
+      "headline": "Often 10 to 20 years with good care",
+      "points": [
+        "If you grind your teeth, a night guard helps protect it."
+      ],
+      "detail": ""
+    },
+    "maintenance": {
+      "headline": "Brush and floss as usual",
+      "points": [],
+      "detail": ""
+    },
+    "appearance": {
+      "headline": "Matched to your other teeth",
+      "points": [],
+      "detail": ""
+    },
+    "toothStructure": {
+      "headline": "The outside of the tooth is reshaped",
+      "points": [
+        "The crown then holds the tooth together."
+      ],
+      "detail": "A crown spreads biting force over the whole tooth, which lowers the chance of weak walls splitting apart."
+    },
+    "advantages": {
+      "headline": "",
+      "points": [
+        "Protects a weak or cracked tooth",
+        "Covers the entire tooth",
+        "Works for large repairs"
+      ],
+      "detail": ""
+    },
+    "limitations": {
+      "headline": "",
+      "points": [
+        "More of the tooth is reshaped",
+        "May take two visits",
+        "Heavy grinding can damage it"
+      ],
+      "detail": ""
+    },
+    "questions": {
+      "headline": "",
+      "points": [
+        "Is a crown needed, or would a filling hold?",
+        "Can it be done in one visit?",
+        "Do I need a root canal first?"
+      ],
+      "detail": ""
+    }
+  }
+}

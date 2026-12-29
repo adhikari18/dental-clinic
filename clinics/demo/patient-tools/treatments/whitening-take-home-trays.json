@@ -1,0 +1,115 @@
+{
+  "name": "Take-home trays from a dentist",
+  "order": 12,
+  "situation": "Whitening teeth",
+  "serviceSlug": "teeth-whitening",
+  "aftercareSlug": "teeth-whitening",
+  "compareWith": [
+    "whitening-in-office",
+    "whitening-store-strips"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Teeth Whitening page; whitening article.",
+    "openItems": []
+  },
+  "details": {
+    "what": {
+      "headline": "Custom trays and gel to use at home",
+      "points": [],
+      "detail": ""
+    },
+    "concerns": {
+      "headline": "Yellowing and everyday stains",
+      "points": [],
+      "detail": ""
+    },
+    "candidates": {
+      "headline": "People with healthy teeth and gums",
+      "points": [
+        "Suits people who prefer to whiten gradually."
+      ],
+      "detail": ""
+    },
+    "procedure": {
+      "headline": "You wear trays with gel each day",
+      "points": [
+        "Your teeth are scanned",
+        "Trays are made to fit",
+        "You wear them for 30 to 60 minutes a day"
+      ],
+      "detail": ""
+    },
+    "visits": {
+      "headline": "A visit to scan, and one to collect your trays",
+      "points": [],
+      "detail": ""
+    },
+    "timeline": {
+      "headline": "About 7 to 14 days",
+      "points": [],
+      "detail": ""
+    },
+    "recovery": {
+      "headline": "Avoid staining food and drink for 48 hours",
+      "points": [
+        "Teeth can feel sensitive for a short time."
+      ],
+      "detail": ""
+    },
+    "durability": {
+      "headline": "Often 1 to 3 years",
+      "points": [
+        "You can reuse the trays for touch-ups."
+      ],
+      "detail": ""
+    },
+    "maintenance": {
+      "headline": "Touch-ups with the same trays",
+      "points": [],
+      "detail": ""
+    },
+    "appearance": {
+      "headline": "Lightens natural teeth evenly",
+      "points": [
+        "Doesn't change crowns, veneers or fillings."
+      ],
+      "detail": ""
+    },
+    "toothStructure": {
+      "headline": "No enamel is removed",
+      "points": [],
+      "detail": ""
+    },
+    "advantages": {
+      "headline": "",
+      "points": [
+        "Fits your teeth, so gel stays off your gums",
+        "Works at your own pace",
+        "Easy to top up"
+      ],
+      "detail": ""
+    },
+    "limitations": {
+      "headline": "",
+      "points": [
+        "Takes longer than one visit",
+        "Depends on daily use",
+        "Doesn't lighten crowns, veneers or fillings"
+      ],
+      "detail": ""
+    },
+    "questions": {
+      "headline": "",
+      "points": [
+        "How long should I wear them each day?",
+        "What if my teeth feel sensitive?",
+        "How often can I top up?"
+      ],
+      "detail": ""
+    }
+  }
+}
