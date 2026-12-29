@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Content manager</title>
+  </head>
+  <body>
+    <!--
+      Decap CMS, pinned to one version. The integrity hash makes the browser refuse the
+      script if the CDN copy ever changes. To upgrade, change the version and recompute it:
+        curl -sL https://unpkg.com/decap-cms@<version>/dist/decap-cms.js | openssl dgst -sha384 -binary | openssl base64 -A
+    -->
+    <script>window.CMS_MANUAL_INIT = true;</script>
+    <script
+      src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"
+      integrity="sha384-MAdObDadoqoePDQvPhzv1agDE3KloGTIeks4xnidQUtcLLejonvqG0S6cAMuNa2D"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      // The rest of the configuration is in config.yml next to this page. The sign-in
+      // endpoints are the Azure Functions in /api, on the same address as this page.
+      CMS.init({
+        config: {
+          backend: {
+            name: "github",
+            repo: "adhikari18/dental-clinic",
+            branch: "main",
+            base_url: window.location.origin,
+            auth_endpoint: "api/decap-auth",
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

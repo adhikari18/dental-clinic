@@ -1,0 +1,34 @@
+{
+  "faqs": [
+    {
+      "category": "New Patients & Appointments",
+      "question": "What happens during my first dental visit at [Dental Clinic Name]?",
+      "answer": "Your initial visit lasts approximately 60 to 75 minutes so you never feel rushed. We begin by discussing your health history, comfort preferences, and smile goals. Next, we capture low-radiation digital X-rays and intraoral photos, perform a gentle periodontal (gum) evaluation and oral cancer screening, and—in the absence of active gum disease—complete a thorough preventive cleaning. You will see everything on screen and leave with a clear, written care plan."
+    },
+    {
+      "category": "New Patients & Appointments",
+      "question": "Are you currently accepting new patients and children?",
+      "answer": "Yes! We warmly welcome adults, seniors, and children to our practice in [City, State]. Whether you have kept up with six-month visits or haven't seen a dentist in several years, our team provides a judgment-free, supportive environment."
+    },
+    {
+      "category": "Insurance & Costs",
+      "question": "Do you accept my dental insurance?",
+      "answer": "We work with most major PPO dental insurance plans and happily file claims on your behalf to maximize your annual benefits. Prior to any restorative or cosmetic treatment, our coordinator performs a complimentary benefits check and provides a clear written estimate of your expected copay."
+    },
+    {
+      "category": "Insurance & Costs",
+      "question": "What if I do not have dental insurance?",
+      "answer": "You do not need insurance to receive exceptional dental care. We offer an In-House Wellness Membership Plan that covers your routine semi-annual cleanings, exams, and digital X-rays for one transparent annual fee, plus a courtesy reduction on any restorative procedures."
+    },
+    {
+      "category": "Comfort & Anxiety",
+      "question": "I experience dental anxiety or have sensitive teeth. How can you help?",
+      "answer": "You are not alone—many of our most loyal patients started out feeling nervous. We use topical numbing gels prior to gentle anesthetic delivery, warmed water during cleanings, noise-canceling headphones, and unhurried appointment pacing. We also offer nitrous oxide (laughing gas) and oral conscious sedation for patients who desire deeper relaxation."
+    },
+    {
+      "category": "Emergencies",
+      "question": "Do you offer same-day emergency dental appointments in [City]?",
+      "answer": "Yes. We reserve dedicated time in our daily schedule for urgent dental needs such as severe toothaches, broken or knocked-out teeth, dental swelling, or lost crowns. Call our office as early in the day as possible so we can prioritize your comfort."
+    }
+  ]
+}

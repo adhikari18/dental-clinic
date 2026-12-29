@@ -1,0 +1,37 @@
+{
+  "offers": [
+    {
+      "id": "new-patient-preventive-visit",
+      "title": "New Patient Comprehensive Exam & Digital X-Rays",
+      "subtitle": "Designed for uninsured patients joining our practice",
+      "priceDisplay": "[Verify Clinic Fee]",
+      "description": "Start your care with a thorough, unhurried diagnostic consultation, full-mouth digital X-rays, periodontal health charting, oral cancer screening, and a personalized preventive care plan.",
+      "includedItems": [
+        "Comprehensive tooth-by-tooth & gum health examination (ADA D0150)",
+        "Full series of low-radiation digital X-rays (ADA D0210 / D0274)",
+        "Intraoral HD camera tour & oral cancer screening",
+        "Written, transparent treatment and fee consultation"
+      ],
+      "termsAndConditions": "Offer valid for new uninsured patients only. Cannot be combined with dental insurance or federal/state healthcare programs. Routine preventive cleaning (D1110) may be scheduled once periodontal health is evaluated. Verify active pricing in clinicConfig.ts before enabling.",
+      "validThrough": "Ongoing — Subject to Clinic Verification",
+      "isVerifiedActive": false,
+      "verificationStatus": "PLACEHOLDER_REQUIRES_CLINIC_VERIFICATION"
+    },
+    {
+      "id": "complimentary-second-opinion",
+      "title": "Second-Opinion Restorative & Implant Consultation",
+      "subtitle": "Have a treatment plan from another office? Let's review it together.",
+      "priceDisplay": "Complimentary Review",
+      "description": "Have questions about a recommended crown, root canal, dental implant, or cosmetic treatment plan? Bring your recent X-rays for an honest, pressure-free conversation about your conservative options.",
+      "includedItems": [
+        "20-minute consultation with our lead dentist",
+        "Review of existing diagnostic X-rays and treatment plans",
+        "Discussion of conservative alternatives and phased sequencing"
+      ],
+      "termsAndConditions": "Applies to limited consultation (D9310) when patient provides recent diagnostic X-rays (within 12 months). Additional diagnostic imaging, if clinically necessary, is billed separately with prior consent.",
+      "validThrough": "Ongoing — Subject to Clinic Verification",
+      "isVerifiedActive": false,
+      "verificationStatus": "PLACEHOLDER_REQUIRES_CLINIC_VERIFICATION"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "testimonials": [
+    {
+      "id": "testimonial-1",
+      "patientIdentifier": "Verified Patient Feedback Slot #1",
+      "treatmentContext": "New Patient Comprehensive Exam & Cleaning",
+      "quote": "I had avoided the dentist for years due to past anxiety. From the calm reception area to the way the doctor explained my digital X-rays without any pressure or judgment, this was the most comfortable healthcare experience I have ever had.",
+      "sourceLabel": "Template Preview — Replace with Consented Patient Review",
+      "verificationStatus": "PLACEHOLDER_REQUIRES_CLINIC_VERIFICATION",
+      "consentConfirmed": false
+    },
+    {
+      "id": "testimonial-2",
+      "patientIdentifier": "Verified Patient Feedback Slot #2",
+      "treatmentContext": "Restorative Porcelain Crown & Bite Adjustment",
+      "quote": "Using the 3D digital scanner meant no messy impression putty, and my new crown matched my natural teeth effortlessly. I also appreciated receiving a clear, itemized breakdown of my insurance coverage before we started.",
+      "sourceLabel": "Template Preview — Replace with Consented Patient Review",
+      "verificationStatus": "PLACEHOLDER_REQUIRES_CLINIC_VERIFICATION",
+      "consentConfirmed": false
+    },
+    {
+      "id": "testimonial-3",
+      "patientIdentifier": "Verified Patient Feedback Slot #3",
+      "treatmentContext": "Same-Day Emergency Toothache Care",
+      "quote": "When I cracked a molar on a Tuesday morning, the team worked me into the schedule the same day, relieved my pain immediately, and walked me through all my options clearly.",
+      "sourceLabel": "Template Preview — Replace with Consented Patient Review",
+      "verificationStatus": "PLACEHOLDER_REQUIRES_CLINIC_VERIFICATION",
+      "consentConfirmed": false
+    }
+  ]
+}

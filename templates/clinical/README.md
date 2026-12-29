@@ -27,19 +27,19 @@ A complete, production-ready, WCAG 2.2 AA accessible, and Core Web Vitals–opti
 
 ## 1. Missing Clinic-Specific Information Audit (Update Before Launch)
 
-To adhere to strict clinical and SEO ethics, **no credentials, reviews, star ratings, or appointment slots have been fabricated**. All clinic-specific placeholders are isolated in **[`src/content/clinicConfig.ts`](src/content/clinicConfig.ts)**:
+To adhere to strict clinical and SEO ethics, **no credentials, reviews, star ratings, or appointment slots have been fabricated**. All clinic-specific placeholders are isolated in the JSON files in **[`clinics/demo/`](../../clinics/demo)** at the repository root. Clinic staff edit most of them in the CMS at `/admin/` (see the root README):
 
-1. **Practice Identity & NAP (`clinicConfig`)**:
+1. **Practice Identity & NAP (`clinic.json`)**:
    - Replace `"[Dental Clinic Name]"`, `"[City]"`, `"[State]"`, `"[Neighborhood]"`, and `"[1200 Wellness Way, Suite 200]"` with the clinic's exact legal name and physical address matching your Google Business Profile.
    - Replace `GeoCoordinates` (`latitude`, `longitude`) with exact practice coordinates.
    - Replace `phoneDisplay`, `phoneHref`, and `email` with live practice numbers.
-2. **Dentist Credentials (`dentists` array in `src/content/clinicConfig.ts`)**:
+2. **Dentist Credentials (`dentists` in `clinics/demo/team.json`)**:
    - Replace the sample biography, dental school (`institution`), residency, and ADA/state association membership statuses with verified practitioner records.
 3. **Offered vs. Unoffered Dental Services (`src/content/servicesGeneralRestorative.ts` & `src/content/servicesCosmeticSpecialty.ts`)**:
    - Every service includes an `isOffered: boolean` flag. If the clinic does **not** offer a specific treatment (for example, `same-day-crowns`, `pediatric-dentistry`, or `sedation-dentistry`), set `isOffered: false`. It will automatically be excluded from static route generation, navigation menus, internal links, and `sitemap.xml`.
-4. **Patient Testimonials & Smile Gallery (`src/content/clinicConfig.ts`)**:
+4. **Patient Testimonials & Smile Gallery (`reviews.json`, `smile-gallery.json`)**:
    - Replace the sample testimonial slots and case study cards exclusively with written, HIPAA-consented patient stories and photographs.
-5. **Special Offers & Insurance List (`src/content/clinicConfig.ts`)**:
+5. **Special Offers & Insurance List (`offers.json`, `insurance.json`)**:
    - Verify active PPO insurance plans, In-House Membership pricing, and promotional terms before enabling.
 
 ---
@@ -48,11 +48,11 @@ To adhere to strict clinical and SEO ethics, **no credentials, reviews, star rat
 
 All content is decoupled from React components and lives in `src/content/`:
 
-- **Clinic Hours, Phone, Address, Insurance & Offers**: Edit [`src/content/clinicConfig.ts`](src/content/clinicConfig.ts).
-- **Dentist & Team Profiles**: Edit the `dentists` and `teamMembers` arrays in [`src/content/clinicConfig.ts`](src/content/clinicConfig.ts).
+- **Clinic Hours, Insurance & Offers**: Edit them in the CMS at `/admin/`, or in `hours.json`, `insurance.json` and `offers.json` in [`clinics/demo/`](../../clinics/demo). Phone and address are in `clinic.json`.
+- **Dentist & Team Profiles**: Edit them in the CMS, or `dentists` and `staff` in `clinics/demo/team.json`.
 - **General & Restorative Services**: Edit [`src/content/servicesGeneralRestorative.ts`](src/content/servicesGeneralRestorative.ts).
 - **Cosmetic & Specialty Services**: Edit [`src/content/servicesCosmeticSpecialty.ts`](src/content/servicesCosmeticSpecialty.ts).
-- **Educational Blog Articles**: Add or edit articles in [`src/content/blogPosts.ts`](src/content/blogPosts.ts). Every article includes a `reviewerId` and `updatedAt` date for clinical review governance.
+- **Educational Blog Articles**: Add or edit articles in the CMS, or as JSON files in `clinics/demo/blog/` (the file name is the URL). Every article includes a `reviewerId` and `updatedAt` date for clinical review governance.
 
 After editing any content file, run `npm run validate` to verify that all internal links, metadata, and structured data remain 100% valid.
 
@@ -87,10 +87,10 @@ npm run build       # Static / ISR production build
 
 ## 4. Local SEO Launch Checklist
 
-- [ ] **NAP Consistency**: Verify that `name`, `address`, and `phoneDisplay` in `src/content/clinicConfig.ts` match your Google Business Profile character-for-character.
+- [ ] **NAP Consistency**: Verify that `name`, `address`, and `phoneDisplay` in `clinics/demo/clinic.json` match your Google Business Profile character-for-character.
 - [ ] **Service Toggles**: Set `isOffered: false` on any treatment not performed at the clinic.
 - [ ] **Google Search Console**: Add `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and submit `https://yourdomain.com/sitemap.xml`.
-- [ ] **Google Business Profile Linking**: Update `urls.googleMapsDirections` and `urls.googleBusinessProfile` in `src/content/clinicConfig.ts` with your live Google Maps CID/Place URL.
+- [ ] **Google Business Profile Linking**: Update `urls.googleMapsDirections` and `urls.googleBusinessProfile` in `clinics/demo/clinic.json` with your live Google Maps CID/Place URL.
 - [ ] **Rich Results Test**: Validate the deployed homepage, a service page, and a blog post in Google's Rich Results Test (`Dentist`, `LocalBusiness`, `MedicalWebPage`, `Service`, `FAQPage`, `BlogPosting`, `BreadcrumbList`).
 - [ ] **301 Redirects**: Add any legacy URLs from the clinic's old website to `redirects()` in `next.config.ts`.
 

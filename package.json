@@ -9,6 +9,7 @@
     "build:azure": "node scripts/build-azure.mjs",
     "setup": "node scripts/templates.mjs setup",
     "sync-content": "node scripts/templates.mjs sync",
-    "test": "node --test scripts/*.test.mjs"
+    "test": "node --test scripts/*.test.mjs",
+    "cms": "npx --yes decap-server@3.12.0"
   }
 }

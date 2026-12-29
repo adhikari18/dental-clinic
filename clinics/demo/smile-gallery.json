@@ -1,0 +1,54 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "title": "Conservative Porcelain Veneers & Enamel Brightening",
+      "category": "Cosmetic",
+      "concern": "Worn incisal edges, developmental enamel discoloration, and slight asymmetry across the upper four front teeth.",
+      "solution": "In-office professional whitening followed by four ultra-thin, minimally prepped feldspathic porcelain veneers custom-layered to match natural translucency.",
+      "duration": "3 Weeks (2 Clinical Visits)",
+      "proceduresSlug": [
+        "porcelain-veneers",
+        "teeth-whitening"
+      ],
+      "beforeDescription": "Uneven edge wear and intrinsic shade discrepancy on maxillary incisors.",
+      "afterDescription": "Harmonious tooth proportions, natural incisal translucency, and balanced gingival symmetry.",
+      "clinicalNotes": "Patient HIPAA consent required prior to displaying clinical photography. Replace placeholder card with consented patient before/after photographs.",
+      "patientConsentVerified": false,
+      "verificationStatus": "PLACEHOLDER_REQUIRES_CLINIC_VERIFICATION"
+    },
+    {
+      "id": "case-2",
+      "title": "Single-Tooth Dental Implant & All-Ceramic Crown",
+      "category": "Restorative",
+      "concern": "Fractured lower first molar that could not be saved with endodontic therapy.",
+      "solution": "Atraumatic extraction with socket preservation, 3D CBCT-guided titanium implant placement, and a custom screw-retained zirconia crown.",
+      "duration": "4 Months (Including Osseointegration)",
+      "proceduresSlug": [
+        "dental-implants",
+        "dental-crowns"
+      ],
+      "beforeDescription": "Missing mandibular first molar affecting chewing efficiency.",
+      "afterDescription": "Full occlusal function restored without altering adjacent healthy teeth.",
+      "clinicalNotes": "Patient HIPAA consent required prior to displaying clinical photography.",
+      "patientConsentVerified": false,
+      "verificationStatus": "PLACEHOLDER_REQUIRES_CLINIC_VERIFICATION"
+    },
+    {
+      "id": "case-3",
+      "title": "Same-Day Composite Cosmetic Bonding",
+      "category": "Cosmetic",
+      "concern": "Small midline diastema (gap) and minor chipped corner on upper central incisor.",
+      "solution": "Additive, no-drill nano-hybrid composite bonding sculpted freehand and polished to an enamel-like luster in a single visit.",
+      "duration": "1 Visit (75 Minutes)",
+      "proceduresSlug": [
+        "cosmetic-bonding"
+      ],
+      "beforeDescription": "1.5mm midline spacing and mesial corner chip.",
+      "afterDescription": "Seamless closure of spacing with 100% preservation of healthy natural tooth structure.",
+      "clinicalNotes": "Patient HIPAA consent required prior to displaying clinical photography.",
+      "patientConsentVerified": false,
+      "verificationStatus": "PLACEHOLDER_REQUIRES_CLINIC_VERIFICATION"
+    }
+  ]
+}

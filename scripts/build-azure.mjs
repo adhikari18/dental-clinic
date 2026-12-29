@@ -22,6 +22,8 @@ for (const name of templates) {
   }
 }
 
+// Templates read the clinic's content from ../../clinics/demo (the `@clinic` path in each
+// tsconfig.json), so each build copy below sits two folders under the repo root too.
 const work = mkdtempSync(join(root, ".azure-build-"));
 const output = join(work, "dist");
 const aliases = {
@@ -100,6 +102,7 @@ export default function imageLoader({ src, width }) {
   ));
   writeFileSync(join(output, "robots.txt"), [
     "User-agent: *",
+    "Disallow: /admin/",
     ...templates.map((name) => `Sitemap: ${origin.origin}/${name}/sitemap.xml`),
     "",
   ].join("\n"));
@@ -114,6 +117,8 @@ export default function imageLoader({ src, width }) {
       "Referrer-Policy": "strict-origin-when-cross-origin",
       "X-Frame-Options": "SAMEORIGIN",
     },
+    // Decap ignores admin/config.yml unless it is served as YAML.
+    mimeTypes: { ".yml": "text/yaml" },
     platform: { apiRuntime: "node:22" },
   }, null, 2));
 

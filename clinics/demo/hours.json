@@ -1,0 +1,34 @@
+{
+  "hours": [
+    {
+      "days": "Monday – Thursday",
+      "hours": "7:30 AM – 5:00 PM",
+      "schemaDays": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday"
+      ],
+      "opens": "07:30",
+      "closes": "17:00"
+    },
+    {
+      "days": "Friday",
+      "hours": "8:00 AM – 2:00 PM",
+      "schemaDays": [
+        "Friday"
+      ],
+      "opens": "08:00",
+      "closes": "14:00"
+    },
+    {
+      "days": "Saturday – Sunday",
+      "hours": "Closed (Emergency On-Call for Existing Patients)",
+      "schemaDays": [
+        "Saturday",
+        "Sunday"
+      ],
+      "isClosed": true
+    }
+  ]
+}

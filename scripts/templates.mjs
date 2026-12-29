@@ -99,7 +99,7 @@ async function assignPorts() {
 
 function serveShowcase(port) {
   const base = join(root, "showcase");
-  const types = { ".html": "text/html; charset=utf-8", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".css": "text/css", ".js": "text/javascript" };
+  const types = { ".html": "text/html; charset=utf-8", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".css": "text/css", ".js": "text/javascript", ".yml": "text/yaml; charset=utf-8" };
   const ports = JSON.stringify(Object.fromEntries(TEMPLATES.map((t) => [t.name, t.port])));
   const server = createServer((req, res) => {
     const url = decodeURIComponent((req.url || "/").split("?")[0]);

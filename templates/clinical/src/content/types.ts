@@ -143,6 +143,27 @@ export interface SmileGalleryCase {
   verificationStatus: VerificationStatus;
 }
 
+export interface GeneralFAQ {
+  category: string;
+  question: string;
+  answer: string;
+}
+
+export interface InsuranceAndFinancingData {
+  verificationNote: string;
+  acceptsMostPPO: boolean;
+  ppoProviders: string[];
+  paymentMethods: string[];
+  membershipPlan: {
+    name: string;
+    status: VerificationStatus;
+    adultAnnualFee: string;
+    childAnnualFee: string;
+    perioAnnualFee: string;
+    benefits: string[];
+  };
+}
+
 export interface SpecialOfferData {
   id: string;
   title: string;

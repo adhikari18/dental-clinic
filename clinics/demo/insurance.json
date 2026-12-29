@@ -1,0 +1,34 @@
+{
+  "verificationNote": "Below is our sample list of PPO dental insurance plans commonly accepted. Please verify your exact group plan with our patient care coordinator prior to treatment.",
+  "acceptsMostPPO": true,
+  "ppoProviders": [
+    "Delta Dental PPO & Premier",
+    "Cigna Dental PPO",
+    "Aetna Extend & PPO",
+    "MetLife PDP Plus",
+    "Guardian DentalGuard Preferred",
+    "UnitedHealthcare Dental PPO",
+    "BlueCross BlueShield Dental",
+    "Principal Dental PPO"
+  ],
+  "paymentMethods": [
+    "All major credit and debit cards (Visa, Mastercard, American Express, Discover)",
+    "Health Savings Accounts (HSA) & Flexible Spending Accounts (FSA)",
+    "In-House Preventive Membership Plan for uninsured individuals and families",
+    "Flexible monthly payment plans via third-party healthcare financing (subject to credit approval)"
+  ],
+  "membershipPlan": {
+    "name": "In-House Wellness Membership Plan",
+    "status": "PLACEHOLDER_REQUIRES_CLINIC_VERIFICATION",
+    "adultAnnualFee": "$395 / year",
+    "childAnnualFee": "$295 / year",
+    "perioAnnualFee": "$595 / year",
+    "benefits": [
+      "Two comprehensive preventive cleanings and exams per year",
+      "All routine digital checkup X-rays and annual oral cancer screening",
+      "One emergency exam and diagnostic X-ray per year if needed",
+      "15% courtesy reduction on restorative and cosmetic treatments",
+      "No annual maximums, deductibles, waiting periods, or pre-authorizations"
+    ]
+  }
+}

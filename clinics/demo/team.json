@@ -1,0 +1,71 @@
+{
+  "dentists": [
+    {
+      "id": "dr-lead-dentist",
+      "name": "Dr. Elena Vance, DDS",
+      "credentials": "DDS — Lead Family & Cosmetic Dentist",
+      "role": "Founder & Clinical Director",
+      "image": "/images/dentist-portrait.jpg",
+      "imageAlt": "Portrait of Dr. Elena Vance, DDS in the sunlit consultation studio at [Dental Clinic Name]",
+      "shortBio": "Dedicated to conservative, minimally invasive dentistry that preserves natural tooth structure while restoring lifelong function and confidence.",
+      "fullBio": [
+        "Dr. Elena Vance founded [Dental Clinic Name] in [City, State] with a clear vision: to replace the rushed, impersonal clinical atmosphere of traditional dental offices with a calm, transparent, and deeply respectful patient experience.",
+        "Combining evidence-based restorative protocols with an eye for natural facial esthetics, Dr. Vance takes time to listen to every patient's goals, health history, and comfort preferences before recommending a tailored care plan.",
+        "Please note: Replace this sample biography, alma mater, and continuing education fellowships in src/content/clinicConfig.ts with the verified credentials of the practicing dentist(s) prior to launch."
+      ],
+      "philosophyQuote": "Great dentistry begins with listening. When patients feel unhurried, informed, and genuinely cared for, achieving a healthy, lasting smile becomes a collaborative partnership.",
+      "education": [
+        {
+          "degree": "Doctor of Dental Surgery (DDS)",
+          "institution": "[Verified Dental School Name — Update in clinicConfig.ts]",
+          "note": "Requires clinic verification before live publication"
+        },
+        {
+          "degree": "Advanced Education in General Dentistry (AEGD) / Residency",
+          "institution": "[Verified Residency Program — Update in clinicConfig.ts]"
+        },
+        {
+          "degree": "Bachelor of Science in Human Biology",
+          "institution": "[Verified Undergraduate University]"
+        }
+      ],
+      "memberships": [
+        "American Dental Association (ADA) — [Verify Membership Status]",
+        "[State] Dental Association — [Verify Membership Status]",
+        "Academy of General Dentistry (AGD) — [Verify Membership Status]"
+      ],
+      "clinicalFocus": [
+        "Biomimetic & Conservative Restorative Dentistry",
+        "Natural-Looking Porcelain Veneers & Aesthetic Bonding",
+        "Implant Restoration & Full-Mouth Rehabilitation",
+        "Dental Anxiety Management & Comfort-Focused Care"
+      ],
+      "verificationStatus": "PLACEHOLDER_REQUIRES_CLINIC_VERIFICATION"
+    }
+  ],
+  "staff": [
+    {
+      "id": "team-hygienist-1",
+      "name": "Claire Sterling, RDH",
+      "role": "Lead Registered Dental Hygienist",
+      "credentials": "RDH, BS",
+      "bio": "Specializes in gentle periodontal therapy, preventive education, and helping anxious patients feel completely at ease during routine cleanings. [Sample profile — replace with verified clinic staff]",
+      "verificationStatus": "PLACEHOLDER_REQUIRES_CLINIC_VERIFICATION"
+    },
+    {
+      "id": "team-coordinator-1",
+      "name": "Marcus Chen",
+      "role": "Patient Care & Insurance Coordinator",
+      "bio": "Helps patients navigate dental insurance benefits, transparent treatment estimates, and flexible scheduling with clarity and warmth. [Sample profile — replace with verified clinic staff]",
+      "verificationStatus": "PLACEHOLDER_REQUIRES_CLINIC_VERIFICATION"
+    },
+    {
+      "id": "team-assistant-1",
+      "name": "Sofia Ramirez, RDA",
+      "role": "Lead Registered Dental Assistant",
+      "credentials": "RDA",
+      "bio": "Oversees chairside comfort, digital 3D scanning, and our hospital-grade sterilization protocols. [Sample profile — replace with verified clinic staff]",
+      "verificationStatus": "PLACEHOLDER_REQUIRES_CLINIC_VERIFICATION"
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+# Decap CMS configuration: https://decapcms.org/docs/configuration-options/
+# The GitHub connection (repository, sign-in) is set in index.html.
+#
+# Every edit becomes a pull request ("editorial workflow"). Azure builds a preview site
+# for it, and publishing in the CMS merges it to main, which deploys the live site.
+publish_mode: editorial_workflow
+
+# On localhost, `npm run cms` lets the CMS edit the files on this computer instead.
+local_backend: true
+
+# Uploads go to the shared image folder that every template's build uses.
+media_folder: templates/editorial/public/images
+public_folder: /images
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: practice
+    label: Practice
+    description: >-
+      Hours, team, offers and other details clinic staff keep up to date. The practice
+      name, address and phone number are managed by your web team.
+    editor: { preview: false }
+    files:
+      - name: hours
+        label: Opening hours
+        file: clinics/demo/hours.json
+        preview_path: editorial/contact/
+        fields:
+          - label: Hours
+            name: hours
+            widget: list
+            summary: "{{fields.days}}: {{fields.hours}}"
+            fields:
+              - { label: "Days, as shown on the site", name: days, widget: string, hint: "For example: Monday – Thursday" }
+              - { label: "Hours, as shown on the site", name: hours, widget: string, hint: "For example: 7:30 AM – 5:00 PM" }
+              - label: "Days these hours cover (used by Google)"
+                name: schemaDays
+                widget: select
+                multiple: true
+                options: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+              - { label: "Closed on these days", name: isClosed, widget: boolean, required: false, default: false }
+              - &time
+                label: "Opens (24-hour time, used by Google)"
+                name: opens
+                widget: string
+                required: false
+                hint: "For example 07:30. Leave empty when closed."
+                pattern: ['^(([01][0-9]|2[0-3]):[0-5][0-9])?$', "Use a 24-hour time such as 07:30"]
+              - { <<: *time, label: "Closes (24-hour time, used by Google)", name: closes, hint: "For example 17:00. Leave empty when closed." }
+
+      - name: team
+        label: Dentists & team
+        file: clinics/demo/team.json
+        preview_path: editorial/about/
+        fields:
+          - label: Dentists
+            name: dentists
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - &id
+                label: ID
+                name: id
+                widget: string
+                hint: "A short unique name, lowercase with dashes, such as dr-smith. Don't change it later."
+                pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Use lowercase letters, numbers and dashes"]
+              - { label: Name, name: name, widget: string, hint: "For example: Dr. Jane Smith, DDS" }
+              - { label: Credentials, name: credentials, widget: string }
+              - { label: Role, name: role, widget: string }
+              - { label: Photo, name: image, widget: image, choose_url: false }
+              - { label: "Photo description (for screen readers)", name: imageAlt, widget: string }
+              - { label: Short bio, name: shortBio, widget: text }
+              - { label: Full bio, name: fullBio, widget: list, field: { label: Paragraph, name: paragraph, widget: text } }
+              - { label: Philosophy quote, name: philosophyQuote, widget: text }
+              - label: Education
+                name: education
+                widget: list
+                summary: "{{fields.degree}}"
+                fields:
+                  - { label: Degree, name: degree, widget: string }
+                  - { label: Institution, name: institution, widget: string }
+                  - { label: Note, name: note, widget: string, required: false }
+              - { label: Memberships, name: memberships, widget: list, field: { label: Membership, name: membership, widget: string } }
+              - { label: Clinical focus, name: clinicalFocus, widget: list, field: { label: Focus area, name: focus, widget: string } }
+              - &status
+                label: Verification status
+                name: verificationStatus
+                widget: select
+                options:
+                  - { label: "Verified by the clinic", value: VERIFIED }
+                  - { label: "Placeholder, needs the clinic to confirm", value: PLACEHOLDER_REQUIRES_CLINIC_VERIFICATION }
+                default: PLACEHOLDER_REQUIRES_CLINIC_VERIFICATION
+          - label: Team members
+            name: staff
+            widget: list
+            summary: "{{fields.name}} ({{fields.role}})"
+            fields:
+              - *id
+              - { label: Name, name: name, widget: string }
+              - { label: Role, name: role, widget: string }
+              - { label: Credentials, name: credentials, widget: string, required: false }
+              - { label: Bio, name: bio, widget: text }
+              - *status
+
+      - name: offers
+        label: Special offers
+        file: clinics/demo/offers.json
+        preview_path: editorial/special-offers/
+        fields:
+          - label: Offers
+            name: offers
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - *id
+              - { label: Title, name: title, widget: string }
+              - { label: Subtitle, name: subtitle, widget: string }
+              - { label: Price, name: priceDisplay, widget: string, hint: "As shown, for example $99 or Complimentary" }
+              - { label: Description, name: description, widget: text }
+              - { label: "What's included", name: includedItems, widget: list, field: { label: Item, name: item, widget: string } }
+              - { label: Terms and conditions, name: termsAndConditions, widget: text }
+              - { label: Valid through, name: validThrough, widget: string, hint: "For example: December 31, 2026, or Ongoing" }
+              - { label: "Offer is confirmed and active", name: isVerifiedActive, widget: boolean, required: false, default: false }
+              - *status
+
+      - name: reviews
+        label: Patient reviews
+        file: clinics/demo/reviews.json
+        preview_path: editorial/reviews/
+        fields:
+          - label: Reviews
+            name: testimonials
+            widget: list
+            summary: "{{fields.patientIdentifier}}"
+            fields:
+              - *id
+              - { label: Patient name as shown, name: patientIdentifier, widget: string, hint: "For example: Sarah K. Only with the patient's written permission." }
+              - { label: Treatment, name: treatmentContext, widget: string }
+              - { label: Review, name: quote, widget: text }
+              - { label: Source, name: sourceLabel, widget: string, hint: "For example: Google review, March 2026" }
+              - { label: "The patient's written permission is on file", name: consentConfirmed, widget: boolean, required: false, default: false }
+              - *status
+
+      - name: gallery
+        label: Smile gallery
+        file: clinics/demo/smile-gallery.json
+        preview_path: editorial/smile-gallery/
+        fields:
+          - label: Cases
+            name: cases
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - *id
+              - { label: Title, name: title, widget: string }
+              - { label: Category, name: category, widget: select, options: [Cosmetic, Restorative, Orthodontic] }
+              - { label: Concern, name: concern, widget: text }
+              - { label: Treatment, name: solution, widget: text }
+              - { label: Duration, name: duration, widget: string }
+              - label: Treatments used
+                name: proceduresSlug
+                widget: select
+                multiple: true
+                options: &services
+                  - { label: "Exams & Cleanings", value: dental-exams-and-cleanings }
+                  - { label: "Digital X-Rays & 3D Imaging", value: digital-x-rays }
+                  - { label: "Tooth-Colored Fillings", value: dental-fillings }
+                  - { label: "Gum Disease Treatment", value: gum-disease-treatment }
+                  - { label: "Tooth Extractions", value: tooth-extractions }
+                  - { label: "Emergency Dentistry", value: emergency-dentistry }
+                  - { label: "Dental Crowns", value: dental-crowns }
+                  - { label: "Dental Bridges", value: dental-bridges }
+                  - { label: "Dental Implants", value: dental-implants }
+                  - { label: "Dentures & Partials", value: dentures }
+                  - { label: "Root Canal Treatment", value: root-canal-treatment }
+                  - { label: "Teeth Whitening", value: teeth-whitening }
+                  - { label: "Porcelain Veneers", value: porcelain-veneers }
+                  - { label: "Cosmetic Bonding", value: cosmetic-bonding }
+                  - { label: "Smile Makeovers", value: smile-makeovers }
+                  - { label: "Invisalign / Clear Aligners", value: invisalign-clear-aligners }
+                  - { label: "Pediatric Dentistry", value: pediatric-dentistry }
+                  - { label: "Custom Night Guards", value: night-guards }
+                  - { label: "Same-Day Crowns", value: same-day-crowns }
+                  - { label: "Sedation Dentistry", value: sedation-dentistry }
+              - { label: Before, name: beforeDescription, widget: text }
+              - { label: After, name: afterDescription, widget: text }
+              - { label: Internal notes, name: clinicalNotes, widget: text }
+              - { label: "The patient's written permission is on file", name: patientConsentVerified, widget: boolean, required: false, default: false }
+              - *status
+
+      - name: insurance
+        label: Insurance & financing
+        file: clinics/demo/insurance.json
+        preview_path: editorial/insurance-financing/
+        fields:
+          - { label: Note above the plan list, name: verificationNote, widget: text }
+          - { label: Accepts most PPO plans, name: acceptsMostPPO, widget: boolean, required: false, default: false }
+          - { label: PPO plans accepted, name: ppoProviders, widget: list, field: { label: Plan, name: plan, widget: string } }
+          - { label: Payment methods, name: paymentMethods, widget: list, field: { label: Method, name: method, widget: string } }
+          - label: Membership plan
+            name: membershipPlan
+            widget: object
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { <<: *status, name: status }
+              - { label: Adult fee, name: adultAnnualFee, widget: string, hint: "For example: $395 / year" }
+              - { label: Child fee, name: childAnnualFee, widget: string }
+              - { label: Gum care (perio) fee, name: perioAnnualFee, widget: string }
+              - { label: Benefits, name: benefits, widget: list, field: { label: Benefit, name: benefit, widget: string } }
+
+      - name: faqs
+        label: FAQs
+        file: clinics/demo/faqs.json
+        preview_path: editorial/faq/
+        fields:
+          - label: Questions
+            name: faqs
+            widget: list
+            summary: "{{fields.question}}"
+            fields:
+              - { label: Category, name: category, widget: string, hint: "Questions with the same category are grouped together" }
+              - { label: Question, name: question, widget: string }
+              - { label: Answer, name: answer, widget: text }
+
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    folder: clinics/demo/blog
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} ({{publishedAt}})"
+    sortable_fields: [publishedAt, title]
+    preview_path: "editorial/blog/{{slug}}/"
+    editor: { preview: false }
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Title in search results, name: metaTitle, widget: string, hint: "About 60 characters" }
+      - { label: Description in search results, name: metaDescription, widget: text, hint: "About 155 characters" }
+      - label: Category
+        name: category
+        widget: select
+        options: [Preventive Care, Restorative Dentistry, Cosmetic Dentistry, Emergency Care, Patient Education]
+      - { label: Reading time (minutes), name: readingTimeMinutes, widget: number, value_type: int, min: 1, default: 4 }
+      - &date { label: Published, name: publishedAt, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { <<: *date, label: Last updated, name: updatedAt }
+      - &dentist
+        label: Author
+        name: authorId
+        widget: relation
+        collection: practice
+        file: team
+        search_fields: ["dentists.*.name"]
+        display_fields: ["dentists.*.name"]
+        value_field: "dentists.*.id"
+      - { <<: *dentist, label: Clinical reviewer, name: reviewerId }
+      - { label: Summary, name: excerpt, widget: text }
+      - { label: Key takeaways, name: keyTakeaways, widget: list, field: { label: Takeaway, name: takeaway, widget: text } }
+      - label: Sections
+        name: sections
+        widget: list
+        summary: "{{fields.heading}}"
+        fields:
+          - { label: Heading, name: heading, widget: string }
+          - { label: Paragraphs, name: paragraphs, widget: list, field: { label: Paragraph, name: paragraph, widget: text } }
+          - { label: Bullet points, name: bulletPoints, widget: list, required: false, field: { label: Point, name: point, widget: string } }
+          - label: Comparison table
+            name: comparisonTable
+            widget: object
+            required: false
+            collapsed: true
+            hint: "Optional. Each row needs one cell per column header."
+            fields:
+              - { label: Caption, name: caption, widget: string, required: false }
+              - { label: Column headers, name: headers, widget: list, required: false, field: { label: Header, name: header, widget: string } }
+              - label: Rows
+                name: rows
+                widget: list
+                required: false
+                fields:
+                  - { label: Cells, name: cells, widget: list, field: { label: Cell, name: cell, widget: string } }
+      - label: FAQs
+        name: faqs
+        widget: list
+        required: false
+        summary: "{{fields.question}}"
+        fields:
+          - { label: Question, name: question, widget: string }
+          - { label: Answer, name: answer, widget: text }
+      - { label: Related treatments, name: relatedServiceSlugs, widget: select, multiple: true, required: false, options: *services }
+      - label: Related posts
+        name: relatedArticleSlugs
+        widget: relation
+        collection: blog
+        multiple: true
+        required: false
+        search_fields: [title]
+        display_fields: [title]
+        value_field: "{{slug}}"

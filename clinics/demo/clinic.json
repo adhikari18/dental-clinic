@@ -1,0 +1,91 @@
+{
+  "verificationStatus": "PLACEHOLDER_REQUIRES_CLINIC_VERIFICATION",
+  "name": "[Dental Clinic Name]",
+  "legalName": "[Dental Clinic Name], PLLC",
+  "tagline": "Modern Family & Cosmetic Dentistry",
+  "city": "[City]",
+  "state": "[State]",
+  "stateAbbr": "[ST]",
+  "cityState": "[City, State]",
+  "neighborhood": "[Neighborhood]",
+  "nearbyNeighborhoods": [
+    "Downtown [City]",
+    "North [City] District",
+    "Westside Historic District",
+    "Oak Creek Estates",
+    "Riverside Commons"
+  ],
+  "address": {
+    "street": "[1200 Wellness Way, Suite 200]",
+    "city": "[City]",
+    "state": "[State]",
+    "postalCode": "[00000]",
+    "fullFormatted": "[1200 Wellness Way, Suite 200, City, State 00000]",
+    "landmarkNote": "Located on the second floor of the Atrium Medical & Wellness Building, two blocks east of Central Park.",
+    "parkingNote": "Complimentary reserved patient parking is available in the surface lot directly behind our building, with step-free elevator access to Suite 200.",
+    "transitNote": "Accessible via Metro Bus Lines 4 and 12 (Wellness Way Stop) with covered drop-off at the main lobby."
+  },
+  "GeoCoordinates": {
+    "latitude": "30.2672",
+    "longitude": "-97.7431"
+  },
+  "contact": {
+    "phoneDisplay": "(555) 234-5678",
+    "phoneHref": "tel:+15552345678",
+    "emergencyPhoneDisplay": "(555) 234-5679",
+    "emergencyNote": "Active patients experiencing severe dental pain, swelling, or trauma after hours can reach our on-call clinical line.",
+    "email": "care@exampledentalclinic.com",
+    "fax": "(555) 234-5680"
+  },
+  "urls": {
+    "siteUrl": "https://www.vancedentalstudio.com",
+    "googleMapsDirections": "https://maps.google.com/?q=1200+Wellness+Way+Suite+200",
+    "googleBusinessProfile": "https://www.google.com/maps",
+    "externalSchedulerUrl": "",
+    "social": {
+      "instagram": "https://www.instagram.com/",
+      "facebook": "https://www.facebook.com/",
+      "linkedin": "https://www.linkedin.com/"
+    }
+  },
+  "trustIndicators": [
+    {
+      "label": "Evidence-Based Clinical Care",
+      "detail": "Comprehensive preventive, restorative & cosmetic treatment"
+    },
+    {
+      "label": "Digital Diagnostic Precision",
+      "detail": "Low-radiation 3D CBCT imaging & intraoral optical scanners"
+    },
+    {
+      "label": "Transparent Treatment Plans",
+      "detail": "Upfront written fee & insurance estimates before every visit"
+    },
+    {
+      "label": "Comfort-First Environment",
+      "detail": "Unhurried appointments, gentle technique & sedation options"
+    }
+  ],
+  "technologyHighlights": [
+    {
+      "name": "3D Cone Beam Computed Tomography (CBCT)",
+      "summary": "High-definition three-dimensional imaging of teeth, bone volume, nerve pathways, and airway structures for precise dental implant and endodontic planning.",
+      "patientBenefit": "Ultra-low radiation exposure with immediate visual clarity during your consultation."
+    },
+    {
+      "name": "Digital Intraoral Optical Scanning",
+      "summary": "Fast, high-accuracy 3D optical impressions replace traditional goopy impression trays for crowns, veneers, night guards, and clear aligners.",
+      "patientBenefit": "Zero gag reflex discomfort and superior marginal fit for restorations."
+    },
+    {
+      "name": "Intraoral HD Cameras",
+      "summary": "Pen-sized high-resolution cameras allow you to see exactly what the dentist sees on a chairside monitor.",
+      "patientBenefit": "Co-diagnostic transparency—never feel left in the dark about why a treatment is recommended."
+    },
+    {
+      "name": "Hospital-Grade Sterilization & Waterline Filtration",
+      "summary": "Closed-loop distilled water delivery systems and Class-B steam autoclaves with weekly biological spore testing.",
+      "patientBenefit": "Exceeds CDC, OSHA, and ADA infection control standards for every patient visit."
+    }
+  ]
+}
