@@ -48,6 +48,7 @@ export function useTurnstile() {
   const token = useRef("");
   const failed = useRef(false);
   const boxShowing = useRef(false);
+  const expired = useRef(false);
 
   useEffect(() => {
     if (!SITE_KEY) return;
@@ -66,7 +67,12 @@ export function useTurnstile() {
           },
           "before-interactive-callback": () => (boxShowing.current = true),
           "after-interactive-callback": () => (boxShowing.current = false),
-          "expired-callback": () => (token.current = ""),
+          // A proof lasts 5 minutes. Get a new one when the form is sent, not over and over on an idle page.
+          "refresh-expired": "never",
+          "expired-callback": () => {
+            token.current = "";
+            expired.current = true;
+          },
           "error-callback": () => {
             token.current = "";
             failed.current = true;
@@ -88,6 +94,7 @@ export function useTurnstile() {
     /** The proof to send with the form, waiting a little if the check is still running. Throws a message for the visitor. */
     async getToken() {
       if (!SITE_KEY) return "";
+      if (expired.current) this.reset();
       for (const end = Date.now() + WAIT_MS; !token.current && !failed.current && !boxShowing.current && Date.now() < end; ) {
         await new Promise((done) => setTimeout(done, 100));
       }
@@ -103,6 +110,7 @@ export function useTurnstile() {
       if (boxShowing.current) return; // The visitor still has to complete this one.
       token.current = "";
       failed.current = false;
+      expired.current = false;
       if (widget.current) window.turnstile?.reset(widget.current);
     },
   };
