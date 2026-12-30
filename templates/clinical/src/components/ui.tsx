@@ -62,22 +62,25 @@ export function PageHeader({
   title,
   intro,
   crumbs,
+  compact = false,
   children,
 }: {
   eyebrow?: string;
   title: string;
   intro?: string;
   crumbs: BreadcrumbItem[];
+  /** Shorter header for pages people come to use, so the tool itself starts higher up. */
+  compact?: boolean;
   children?: ReactNode;
 }) {
   return (
-    <header className="relative isolate overflow-hidden border-b border-surface-sand bg-gradient-to-b from-secondary-subtle to-white pb-14 pt-6 sm:pb-20">
+    <header className={`relative isolate overflow-hidden border-b border-surface-sand bg-gradient-to-b from-secondary-subtle to-white ${compact ? "pb-7 pt-4 sm:pb-8" : "pb-14 pt-6 sm:pb-20"}`}>
       <div aria-hidden="true" className="dot-grid absolute inset-y-0 right-0 -z-10 hidden w-1/2 [mask-image:linear-gradient(to_left,black,transparent)] md:block" />
       <Container>
         <Breadcrumbs items={crumbs} />
-        <div className="mt-10 max-w-3xl space-y-5">
+        <div className={compact ? "mt-5 max-w-5xl space-y-3" : "mt-10 max-w-3xl space-y-5"}>
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          <h1 className="font-heading text-4xl font-extrabold leading-[1.1] text-primary sm:text-[3.4rem]">{title}</h1>
+          <h1 className={`font-heading font-extrabold leading-[1.1] text-primary ${compact ? "text-3xl sm:text-[2.6rem]" : "text-4xl sm:text-[3.4rem]"}`}>{title}</h1>
           {intro && <p className="text-lg leading-relaxed text-charcoal-muted sm:text-xl">{intro}</p>}
           {children}
         </div>

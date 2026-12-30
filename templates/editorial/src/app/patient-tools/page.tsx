@@ -22,8 +22,8 @@ export default function PatientToolsPage() {
   return (
     <>
       <PageHeader
+        compact
         crumbs={[{ name: "Patient Tools", path: "/patient-tools" }]}
-        eyebrow="Patient tools"
         title="How can we help you today?"
         intro={toolCards.length ? "Simple tools for before, during and after your visit. No sign-up, and your answers stay with you." : undefined}
       />
@@ -32,7 +32,7 @@ export default function PatientToolsPage() {
         <Unavailable message="We're still preparing these tools. In the meantime, we're happy to answer your questions." />
       ) : (
         <>
-          <Section tone="soft" className={pt.section}>
+          <Section tone="soft" className={pt.sectionTop}>
             <Container>
               <h2 className="sr-only">Choose a tool</h2>
               <ToolShowcase tools={toolCards} />

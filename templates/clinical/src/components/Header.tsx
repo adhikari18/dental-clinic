@@ -104,7 +104,7 @@ export function Header({ patientLinks }: { patientLinks: NavLink[] }) {
       <div className="bg-white">
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
           <Link href="/" className="flex items-center gap-3">
-            <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
+            <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary">
               <svg viewBox="0 0 32 32" className="h-6 w-6">
                 <path
                   d="M16 7.5c-2.8 0-4.2.9-5.6.9v5.8c0 4.8 2.3 9.6 3.7 9.6s.9-4.8 1.9-4.8.9 4.8 1.9 4.8 3.7-4.8 3.7-9.6V8.4c-1.4 0-2.8-.9-5.6-.9z"
@@ -113,10 +113,10 @@ export function Header({ patientLinks }: { patientLinks: NavLink[] }) {
               </svg>
             </span>
             <span className="leading-tight">
-              <span className="block font-heading text-lg font-extrabold tracking-tight text-primary">
+              <span className="block font-heading text-lg font-extrabold leading-tight tracking-tight text-primary text-balance">
                 {clinicConfig.name}
               </span>
-              <span className={`block text-xs text-charcoal-subtle ${roomy ? "" : "xl:hidden 2xl:block"}`}>{clinicConfig.tagline}</span>
+              <span className={`hidden text-xs text-charcoal-subtle min-[360px]:block ${roomy ? "" : "xl:hidden"}`}>{clinicConfig.tagline}</span>
             </span>
           </Link>
 
@@ -187,7 +187,7 @@ export function Header({ patientLinks }: { patientLinks: NavLink[] }) {
             <a
               href={clinicConfig.contact.phoneHref}
               onClick={() => trackConversionEvent("call_click", { ui_location: "header" })}
-              className={`hidden min-h-[44px] items-center gap-2 rounded-lg border border-surface-sand px-4 font-heading text-[15px] font-bold text-primary hover:border-primary ${roomy ? "xl:inline-flex" : "2xl:inline-flex"}`}
+              className={`hidden min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg border border-surface-sand px-4 font-heading text-[15px] font-bold text-primary hover:border-primary ${roomy ? "xl:inline-flex" : ""}`}
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
               Call

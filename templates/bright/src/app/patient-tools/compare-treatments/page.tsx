@@ -26,11 +26,11 @@ export default function CompareTreatmentsPage() {
   return (
     <>
       <PageHeader
+        compact
         crumbs={[
           { name: "Patient Tools", path: "/patient-tools" },
           { name: "Compare Treatments", path: "/patient-tools/compare-treatments" },
         ]}
-        eyebrow="Treatment comparison"
         title="Compare your options."
         intro={available.treatmentComparison ? "See how two or three treatments differ, so you know what to ask at your visit." : undefined}
       />
@@ -39,7 +39,7 @@ export default function CompareTreatmentsPage() {
       ) : (
         <>
           <DraftMarker reviews={contentReviews} />
-          <Section tone="soft" className={pt.section}>
+          <Section tone="soft" className={pt.sectionTop}>
             <Container>
               <Suspense fallback={<p className="text-lg text-charcoal-muted">Loading the comparison…</p>}>
                 <ComparisonTool treatments={comparedTreatments} />

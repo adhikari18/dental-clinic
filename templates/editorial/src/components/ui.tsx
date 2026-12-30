@@ -74,21 +74,24 @@ export function PageHeader({
   title,
   intro,
   crumbs,
+  compact = false,
   children,
 }: {
   eyebrow?: string;
   title: string;
   intro?: string;
   crumbs: BreadcrumbItem[];
+  /** Shorter header for pages people come to use, so the tool itself starts higher up. */
+  compact?: boolean;
   children?: ReactNode;
 }) {
   return (
-    <header className="bg-surface-white pb-14 pt-6 sm:pb-20">
+    <header className={`bg-surface-white ${compact ? "pb-7 pt-4 sm:pb-9" : "pb-14 pt-6 sm:pb-20"}`}>
       <Container>
         <Breadcrumbs items={crumbs} />
-        <div className="mt-10 max-w-3xl space-y-5">
+        <div className={compact ? "mt-5 max-w-5xl space-y-3" : "mt-10 max-w-3xl space-y-5"}>
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          <h1 className="font-heading text-4xl font-semibold leading-[1.1] text-primary sm:text-6xl">
+          <h1 className={`font-heading font-semibold leading-[1.1] text-primary ${compact ? "text-3xl sm:text-5xl" : "text-4xl sm:text-6xl"}`}>
             {title}
           </h1>
           {intro && (

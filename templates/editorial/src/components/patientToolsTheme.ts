@@ -6,6 +6,8 @@
  */
 export const pt = {
   section: "!py-14 sm:!py-20",
+  // The first section under a compact page header
+  sectionTop: "!pb-14 !pt-8 sm:!pb-20 sm:!pt-10",
   // Type
   h2: "font-heading text-3xl font-semibold leading-tight sm:text-4xl",
   h3: "font-heading text-xl font-semibold leading-snug",
@@ -33,6 +35,7 @@ export const pt = {
   // Cards for comparisons and guides
   cardGrid: "grid gap-x-10 gap-y-2 sm:grid-cols-2 lg:grid-cols-3",
   card: "border-t border-primary/25 pt-6 pb-8",
+  guideCard: "flex items-center gap-4 !pt-5 !pb-6",
   // Progress and stages
   track: "h-px bg-surface-sand",
   fill: "h-[3px] -translate-y-px bg-primary",

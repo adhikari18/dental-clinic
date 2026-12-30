@@ -28,7 +28,7 @@ function Logo() {
     <Link href="/" className="flex items-center gap-2.5">
       <span
         aria-hidden="true"
-        className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary"
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary"
       >
         <svg viewBox="0 0 32 32" className="h-6 w-6">
           <path
@@ -37,7 +37,7 @@ function Logo() {
           />
         </svg>
       </span>
-      <span className="font-heading text-xl font-extrabold tracking-tight text-primary-dark">
+      <span className="font-heading text-[17px] font-extrabold leading-tight min-[360px]:text-xl min-[360px]:leading-tight tracking-tight text-primary-dark text-balance">
         {clinicConfig.name}
       </span>
     </Link>
@@ -89,7 +89,7 @@ export function Header({ patientLinks }: { patientLinks: NavLink[] }) {
 
   const active = (href: string) => pathname === href || pathname.startsWith(href + "/");
   const navLink = (href: string) =>
-    `rounded-full px-4 py-2 text-[15px] font-semibold transition-colors ${
+    `whitespace-nowrap rounded-full py-2 ${roomy ? "px-4" : "px-3"} text-[15px] font-semibold transition-colors ${
       active(href) ? "bg-sky-subtle text-primary" : "text-charcoal hover:bg-sky-subtle hover:text-primary"
     }`;
 
@@ -128,7 +128,7 @@ export function Header({ patientLinks }: { patientLinks: NavLink[] }) {
       </div>
 
       <div className="border-b border-surface-sand bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
           <Logo />
 
           <nav aria-label="Primary" className={`hidden items-center ${menuFrom}`}>

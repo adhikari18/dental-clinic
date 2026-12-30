@@ -61,27 +61,30 @@ export function PageHeader({
   title,
   intro,
   crumbs,
+  compact = false,
   children,
 }: {
   eyebrow?: string;
   title: string;
   intro?: string;
   crumbs: BreadcrumbItem[];
+  /** Shorter header for pages people come to use, so the tool itself starts higher up. */
+  compact?: boolean;
   children?: ReactNode;
 }) {
   return (
     <div className="px-2 pt-2 sm:px-3 sm:pt-3">
-      <header className="relative isolate overflow-hidden rounded-[2rem] bg-primary pb-16 pt-8 text-white sm:rounded-[2.5rem] sm:pb-24">
+      <header className={`relative isolate overflow-hidden rounded-[2rem] bg-primary text-white sm:rounded-[2.5rem] ${compact ? "pb-8 pt-5 sm:pb-10 sm:pt-6" : "pb-16 pt-8 sm:pb-24"}`}>
         <div
           aria-hidden="true"
           className="absolute -right-24 -top-24 -z-10 h-96 w-96 rounded-full bg-secondary/20 blur-3xl"
         />
         <Container>
           <Breadcrumbs items={crumbs} />
-          <div className="mt-12 max-w-4xl space-y-6">
+          <div className={compact ? "mt-5 max-w-6xl space-y-3" : "mt-12 max-w-4xl space-y-6"}>
             {eyebrow && <Eyebrow light>{eyebrow}</Eyebrow>}
-            <h1 className="font-heading text-[2.6rem] font-bold leading-[1.02] !text-white sm:text-7xl">{title}</h1>
-            {intro && <p className="max-w-2xl text-lg leading-relaxed text-white/75 sm:text-xl">{intro}</p>}
+            <h1 className={`font-heading font-bold leading-[1.02] !text-white ${compact ? "text-4xl sm:text-[3.4rem]" : "text-[2.6rem] sm:text-7xl"}`}>{title}</h1>
+            {intro && <p className={`text-lg leading-relaxed text-white/75 sm:text-xl ${compact ? "max-w-4xl" : "max-w-2xl"}`}>{intro}</p>}
             {children && <div className="[&_.text-charcoal-muted]:text-white/70">{children}</div>}
           </div>
         </Container>

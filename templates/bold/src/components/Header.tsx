@@ -68,15 +68,15 @@ export function Header({ patientLinks }: { patientLinks: NavLink[] }) {
 
   const active = (href: string) => pathname === href || pathname.startsWith(href + "/");
   const navLink = (href: string) =>
-    `rounded-full px-3.5 py-2 font-heading text-[15px] font-medium transition-colors ${
+    `whitespace-nowrap rounded-full px-3.5 py-2 font-heading text-[15px] font-medium transition-colors ${
       active(href) ? "bg-primary text-white" : "text-primary hover:bg-surface-sandLight"
     }`;
 
   return (
     <header className="sticky top-0 z-50 px-2 pt-2 sm:px-3 sm:pt-3">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between rounded-2xl border border-surface-sand bg-white/90 pl-4 pr-2 shadow-[0_10px_30px_-20px_rgba(17,24,39,0.4)] backdrop-blur sm:pl-5">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 rounded-2xl border border-surface-sand bg-white/90 pl-4 pr-2 shadow-[0_10px_30px_-20px_rgba(17,24,39,0.4)] backdrop-blur sm:pl-5">
         <Link href="/" className="flex items-center gap-2.5">
-          <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-lg bg-secondary">
+          <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-secondary">
             <svg viewBox="0 0 32 32" className="h-5 w-5">
               <path
                 d="M16 7.5c-2.8 0-4.2.9-5.6.9v5.8c0 4.8 2.3 9.6 3.7 9.6s.9-4.8 1.9-4.8.9 4.8 1.9 4.8 3.7-4.8 3.7-9.6V8.4c-1.4 0-2.8-.9-5.6-.9z"
@@ -84,7 +84,7 @@ export function Header({ patientLinks }: { patientLinks: NavLink[] }) {
               />
             </svg>
           </span>
-          <span className="font-heading text-lg font-bold tracking-tight text-primary">{clinicConfig.name}</span>
+          <span className="font-heading text-lg font-bold leading-tight tracking-tight text-primary text-balance">{clinicConfig.name}</span>
         </Link>
 
         <nav aria-label="Primary" className={`hidden items-center ${menuFrom}`}>

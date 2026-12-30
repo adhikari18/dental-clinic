@@ -46,11 +46,11 @@ export default function DentalConcernsPage() {
     <>
       <div className="pt-no-print">
         <PageHeader
+          compact
           crumbs={[
             { name: "Patient Tools", path: "/patient-tools" },
             { name: "Dental Concerns", path: "/patient-tools/dental-concerns" },
           ]}
-          eyebrow="Dental concern navigator"
           title="Let's work out what to ask."
           intro={available.dentalConcerns ? "Tell us what you've noticed, in your own words. You'll get clear information and a summary to bring to your visit. It isn't a diagnosis." : undefined}
         />
@@ -60,7 +60,7 @@ export default function DentalConcernsPage() {
       ) : (
         <>
           <DraftMarker reviews={contentReviews} />
-          <Section tone="soft" className={pt.section}>
+          <Section tone="soft" className={pt.sectionTop}>
             <Container>
               <div>
                 <ConcernNavigator concerns={concerns} questions={visibleQuestions} urgent={visibleUrgentGuidance} contact={clinicContact} />

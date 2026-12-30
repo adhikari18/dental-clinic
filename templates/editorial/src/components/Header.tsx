@@ -84,10 +84,10 @@ export function Header({ patientLinks }: { patientLinks: NavLink[] }) {
 
   return (
     <header className="sticky top-0 z-50 border-b border-surface-sand/80 bg-surface-white/95 backdrop-blur">
-      <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link
           href="/"
-          className="font-heading text-xl font-semibold tracking-tight text-primary"
+          className="font-heading text-xl font-semibold leading-tight tracking-tight text-primary text-balance"
         >
           {clinicConfig.name}
         </Link>
@@ -161,7 +161,7 @@ export function Header({ patientLinks }: { patientLinks: NavLink[] }) {
             <Link
               key={l.href}
               href={l.href}
-              className={`text-[15px] hover:text-primary ${
+              className={`whitespace-nowrap text-[15px] hover:text-primary ${
                 active(l.href) ? "text-primary" : "text-charcoal"
               }`}
             >

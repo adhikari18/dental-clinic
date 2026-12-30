@@ -72,25 +72,28 @@ export function PageHeader({
   title,
   intro,
   crumbs,
+  compact = false,
   children,
 }: {
   eyebrow?: string;
   title: string;
   intro?: string;
   crumbs: BreadcrumbItem[];
+  /** Shorter header for pages people come to use, so the tool itself starts higher up. */
+  compact?: boolean;
   children?: ReactNode;
 }) {
   return (
-    <header className="border-b border-surface-sand bg-surface-sandLight pb-16 pt-8 text-center sm:pb-24">
+    <header className={`border-b border-surface-sand bg-surface-sandLight text-center ${compact ? "pb-8 pt-5 sm:pb-10" : "pb-16 pt-8 sm:pb-24"}`}>
       <Container>
         <div className="flex justify-center">
           <Breadcrumbs items={crumbs} />
         </div>
-        <div className="mx-auto mt-12 max-w-3xl space-y-6 [&>div]:justify-center">
+        <div className={`mx-auto [&>div]:justify-center ${compact ? "mt-5 max-w-5xl space-y-3" : "mt-12 max-w-3xl space-y-6"}`}>
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          <h1 className="font-heading text-4xl leading-[1.1] text-primary sm:text-6xl">{title}</h1>
+          <h1 className={`font-heading leading-[1.1] text-primary ${compact ? "text-3xl sm:text-5xl" : "text-4xl sm:text-6xl"}`}>{title}</h1>
           <Ornament className="justify-center" />
-          {intro && <p className="mx-auto max-w-2xl text-lg leading-relaxed text-charcoal-muted sm:text-xl">{intro}</p>}
+          {intro && <p className={`mx-auto text-lg leading-relaxed text-charcoal-muted sm:text-xl ${compact ? "max-w-4xl" : "max-w-2xl"}`}>{intro}</p>}
           {children}
         </div>
       </Container>

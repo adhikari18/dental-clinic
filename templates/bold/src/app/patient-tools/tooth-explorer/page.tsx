@@ -28,11 +28,11 @@ export default function ToothExplorerPage() {
   return (
     <>
       <PageHeader
+        compact
         crumbs={[
           { name: "Patient Tools", path: "/patient-tools" },
           { name: "Tooth Explorer", path: "/patient-tools/tooth-explorer" },
         ]}
-        eyebrow="Interactive tooth explorer"
         title="Get to know your teeth."
         intro={visibleExplorer ? "Select any tooth to see what it does and how we look after it." : undefined}
       />
@@ -41,7 +41,7 @@ export default function ToothExplorerPage() {
       ) : (
         <>
           <DraftMarker reviews={[visibleExplorer.review]} />
-          <Section tone="soft" className={pt.section}>
+          <Section tone="soft" className={pt.sectionTop}>
             <Container>
               <ToothExplorer
                 toothTypes={withLinks(visibleExplorer.toothTypes)}

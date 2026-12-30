@@ -39,7 +39,7 @@ export default async function AftercareGuidePage({ params }: Props) {
   if (!guide || !visibleUrgentGuidance) {
     return (
       <>
-        <PageHeader crumbs={[{ name: "Aftercare", path: "/aftercare" }, { name: "Guide", path: `/aftercare/${slug}` }]} eyebrow="Aftercare" title="We're updating this guide." />
+        <PageHeader compact crumbs={[{ name: "Aftercare", path: "/aftercare" }, { name: "Guide", path: `/aftercare/${slug}` }]} title="We're updating this guide." />
         <Unavailable message="Please follow the instructions your dentist gave you." />
       </>
     );
@@ -49,20 +49,17 @@ export default async function AftercareGuidePage({ params }: Props) {
   return (
     <>
       <PageHeader
+        compact
         crumbs={[
           { name: "Aftercare", path: "/aftercare" },
           { name: guide.treatmentName, path: `/aftercare/${slug}` },
         ]}
-        eyebrow="Your recovery guide"
         title={guide.title}
-        intro="Let's take it one day at a time."
+        intro={guide.intro}
       />
       <DraftMarker reviews={[review, reviews.urgent]} />
-      <Section tone="soft" className={pt.section}>
+      <Section tone="soft" className={pt.sectionTop}>
         <Container>
-          <div className="pt-no-print mb-10 max-w-3xl">
-            <p className="text-xl leading-relaxed text-charcoal">{guide.intro}</p>
-          </div>
           <AftercareCompanion guide={content} urgent={visibleUrgentGuidance} contact={clinicContact} />
           <ReviewedBy review={review} className="mt-8" />
         </Container>

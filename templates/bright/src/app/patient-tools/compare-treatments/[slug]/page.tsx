@@ -55,12 +55,12 @@ export default async function CuratedComparisonPage({ params }: Props) {
   return (
     <>
       <PageHeader
+        compact
         crumbs={[
           { name: "Patient Tools", path: "/patient-tools" },
           { name: "Compare Treatments", path: PATH },
           { name: comparison?.title ?? "Comparison", path: `${PATH}/${slug}` },
         ]}
-        eyebrow="Treatment comparison"
         title={comparison?.title ?? "Compare your options."}
         intro={comparison?.intro[0]}
       />
@@ -69,7 +69,7 @@ export default async function CuratedComparisonPage({ params }: Props) {
       ) : (
         <>
           <DraftMarker reviews={page.reviews} />
-          <Section tone="soft" className={pt.section}>
+          <Section tone="soft" className={pt.sectionTop}>
             <Container>
               {comparison.intro.slice(1).map((p) => (
                 <p key={p} className="mb-4 max-w-3xl text-lg leading-relaxed text-charcoal">
