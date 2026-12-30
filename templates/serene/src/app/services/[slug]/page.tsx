@@ -3,14 +3,14 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { allOfferedServices, getServiceBySlug, getRelatedServices } from "@/content/services";
 import { clinicConfig } from "@/content/clinicConfig";
-import { toolLinksForService } from "@/content/patientTools";
+import { comparisonLinksForService, toolLinksForService } from "@/content/patientTools";
 import { createPageMetadata } from "@/lib/seo";
 import { getServicePageSchema } from "@/lib/structuredData";
 import { CTAButton } from "@/components/CTAButton";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { FinalCTASection } from "@/components/FinalCTASection";
 import { JsonLd } from "@/components/JsonLd";
-import { ToolLinks } from "@/components/patient-tools/ToolLinks";
+import { CompareOptions, ToolLinks } from "@/components/patient-tools/ToolLinks";
 import { Container, Section, PageHeader, PlainList } from "@/components/ui";
 
 interface Props {
@@ -94,6 +94,7 @@ export default async function ServicePage({ params }: Props) {
                 {p}
               </p>
             ))}
+            <CompareOptions links={comparisonLinksForService(s.slug)} />
           </Chapter>
 
           <Chapter n={1} title="Who it's for">

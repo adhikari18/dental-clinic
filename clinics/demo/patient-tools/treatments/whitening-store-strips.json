@@ -16,6 +16,20 @@
     "sourceNotes": "Whitening article. Gaps filled from general dental guidance, awaiting review.",
     "openItems": []
   },
+  "steps": [
+    {
+      "scene": "whitening-strips-place",
+      "caption": "You place a strip across your front teeth."
+    },
+    {
+      "scene": "whitening-strips-wear",
+      "caption": "Leave it on for the time on the package. Gel can irritate gums if the strip overlaps them."
+    },
+    {
+      "scene": "whitening-strips-remove",
+      "caption": "Take it off when the time is up. A full course is about 14 to 21 days."
+    }
+  ],
   "details": {
     "what": {
       "headline": "Flat strips with whitening gel",
@@ -42,6 +56,14 @@
         "Follow the instructions on the package."
       ],
       "detail": ""
+    },
+    "comfort": {
+      "headline": "No numbing needed",
+      "points": [
+        "Some people feel sensitivity or sore gums. If it doesn't settle, stop and ask a dentist."
+      ],
+      "detail": "",
+      "pending": true
     },
     "visits": {
       "headline": "No visits",

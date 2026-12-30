@@ -37,11 +37,11 @@ export default function PrivacyPolicyPage() {
             2. Information Collected via Appointment Request Forms
           </h2>
           <p>
-            Our website appointment request form collects only general contact
-            and scheduling preferences (Name, Phone, Email, Preferred Date,
-            New/Existing Patient status, and General Visit Category). We
-            explicitly instruct visitors not to submit sensitive medical details
-            or Social Security numbers through general marketing forms.
+            Our website appointment request form collects only your name, phone
+            number, email address (optional), and preferred date and time. It
+            does not ask why you want to be seen. Please do not submit any
+            Protected Health Information (PHI) through this website, including
+            symptoms, conditions, treatments, medications or insurance details.
           </p>
         </section>
 

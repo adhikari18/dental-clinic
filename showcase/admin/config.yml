@@ -613,8 +613,30 @@ collections:
               - { label: "Bonding 1: before", value: bonding-match }
               - { label: "Bonding 2: resin layers", value: bonding-layers }
               - { label: "Bonding 3: polished", value: bonding-polish }
-              - { label: "Clear aligners (still)", value: aligners }
-              - { label: "Traditional braces (still)", value: braces }
+              - { label: "Aligners 1: scan", value: aligners-scan }
+              - { label: "Aligners 2: tray", value: aligners-tray }
+              - { label: "Aligners 3: move", value: aligners-move }
+              - { label: "Aligners 4: retainer", value: aligners-retainer }
+              - { label: "Braces 1: plan", value: braces-plan }
+              - { label: "Braces 2: fit", value: braces-fit }
+              - { label: "Braces 3: adjust", value: braces-adjust }
+              - { label: "Braces 4: retainer", value: braces-retainer }
+              - { label: "Office whitening 1: protect", value: whitening-office-protect }
+              - { label: "Office whitening 2: gel", value: whitening-office-gel }
+              - { label: "Office whitening 3: finish", value: whitening-office-finish }
+              - { label: "Whitening trays 1: scan", value: whitening-trays-scan }
+              - { label: "Whitening trays 2: made", value: whitening-trays-made }
+              - { label: "Whitening trays 3: wear", value: whitening-trays-wear }
+              - { label: "Whitening strips 1: place", value: whitening-strips-place }
+              - { label: "Whitening strips 2: wear", value: whitening-strips-wear }
+              - { label: "Whitening strips 3: remove", value: whitening-strips-remove }
+              - { label: "Mini implant 1: plan", value: mini-implant-plan }
+              - { label: "Mini implant 2: posts", value: mini-implant-posts }
+              - { label: "Mini implant 3: attach", value: mini-implant-attach }
+              - { label: "Manual brush 1: place", value: manual-brush-place }
+              - { label: "Manual brush 2: move", value: manual-brush-move }
+              - { label: "Electric brush 1: place", value: electric-brush-place }
+              - { label: "Electric brush 2: move", value: electric-brush-move }
           - { label: Caption, name: caption, widget: text }
       - label: Comparison rows
         name: details
@@ -634,6 +656,15 @@ collections:
           - { <<: *row, label: What it helps with, name: concerns }
           - { <<: *row, label: Who it may suit, name: candidates }
           - { <<: *row, label: How it works, name: procedure }
+          - label: Comfort during treatment
+            name: comfort
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Short answer, name: headline, widget: string, required: false }
+              - { label: Points, name: points, widget: list, required: false, field: { label: Point, name: point, widget: text } }
+              - { label: More detail, name: detail, widget: text, required: false, hint: "Visitors open this if they want it." }
+              - { label: Waiting for a dentist to check, name: pending, widget: boolean, required: false, default: false, hint: "While this is on, this row stays off the live site." }
           - { <<: *row, label: Number of visits, name: visits }
           - { <<: *row, label: Timeline, name: timeline }
           - { <<: *row, label: Recovery, name: recovery }

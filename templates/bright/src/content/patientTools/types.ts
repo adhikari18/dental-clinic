@@ -75,6 +75,7 @@ export const COMPARISON_ROWS = [
   ["concerns", "What it helps with"],
   ["candidates", "Who it may suit"],
   ["procedure", "How it works"],
+  ["comfort", "Comfort during treatment"],
   ["visits", "Number of visits"],
   ["timeline", "Timeline"],
   ["recovery", "Recovery"],
@@ -94,6 +95,8 @@ export interface ComparisonCell {
   points: string[];
   /** Technical explanation, shown on request. */
   detail?: string;
+  /** New wording a dentist hasn't checked. It stays out of the live site; the rest of the page doesn't. */
+  pending?: boolean;
 }
 
 /** One stage of the drawing that shows how a treatment works. */

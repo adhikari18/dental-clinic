@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowLeftRight, Info, Plus, X } from "lucide-react";
 import { MAX_TREATMENTS, parseSelection, SELECTION_PARAM, selectionQuery } from "@/lib/patient-tools/comparison.mjs";
 import { pt } from "../patientToolsTheme";
-import { ComparisonTable, type ComparedTreatment } from "./ComparisonTable";
+import { MainDifferences, ComparisonTable, type ComparedTreatment } from "./ComparisonTable";
 import { ProcedureSteps } from "./ProcedureSteps";
 import { TreatmentPicker } from "./TreatmentPicker";
 
@@ -95,6 +95,7 @@ export function ComparisonTool({ treatments }: { treatments: ComparedTreatment[]
               </span>
             </p>
           )}
+          <MainDifferences treatments={chosen} />
           <ProcedureSteps treatments={chosen} />
           <ComparisonTable treatments={chosen} title={chosen.map((t) => t.name).join(" vs. ")} />
         </div>

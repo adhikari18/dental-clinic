@@ -27,3 +27,17 @@ export function rowDiffers(cells) {
   const text = cells.map((c) => (c ? JSON.stringify([c.headline, c.points]).toLowerCase() : ""));
   return new Set(text).size > 1;
 }
+
+/** Topics for the short summary, most useful first. */
+const SUMMARY_ROWS = /** @type {const} */ (["concerns", "timeline", "recovery", "toothStructure", "durability", "maintenance", "visits"]);
+
+/**
+ * Up to five topics where every treatment has a short answer and the answers differ.
+ * @param {Partial<Record<string, { headline: string }>>[]} details
+ */
+export function mainDifferences(details) {
+  return SUMMARY_ROWS.filter((row) => {
+    const answers = details.map((d) => d[row]?.headline.toLowerCase());
+    return answers.every(Boolean) && new Set(answers).size > 1;
+  }).slice(0, 5);
+}

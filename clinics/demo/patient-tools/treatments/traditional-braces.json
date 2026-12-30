@@ -17,8 +17,20 @@
   },
   "steps": [
     {
-      "scene": "braces",
+      "scene": "braces-plan",
+      "caption": "An exam, X-rays and photos are used to plan the treatment."
+    },
+    {
+      "scene": "braces-fit",
       "caption": "Brackets and a wire are fixed to the teeth. They stay on while you eat, brush and floss."
+    },
+    {
+      "scene": "braces-adjust",
+      "caption": "The wire is adjusted at regular visits, so the teeth keep moving."
+    },
+    {
+      "scene": "braces-retainer",
+      "caption": "The braces come off, and a retainer holds the teeth. They can shift without one."
     }
   ],
   "details": {
@@ -65,6 +77,14 @@
         "A retainer holds the result afterward"
       ],
       "detail": ""
+    },
+    "comfort": {
+      "headline": "Usually no numbing needed",
+      "points": [
+        "You may feel pressure as the wire is fitted or adjusted."
+      ],
+      "detail": "",
+      "pending": true
     },
     "visits": {
       "headline": "A check every 4 to 8 weeks",

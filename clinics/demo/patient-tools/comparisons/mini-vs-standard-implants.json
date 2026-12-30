@@ -1,0 +1,36 @@
+{
+  "title": "Mini vs. standard dental implants",
+  "cardText": "Two sizes of post, often used for different jobs",
+  "metaTitle": "Mini vs. Standard Dental Implants: Compare Your Options",
+  "metaDescription": "Compare mini and standard dental implants side by side: what each one is used for, how it is placed, healing, strength and care.",
+  "order": 9,
+  "treatments": [
+    "mini-implants",
+    "dental-implants"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Written from general dental guidance. No page on this site covers it.",
+    "openItems": [
+      "Does the clinic offer mini implants?"
+    ]
+  },
+  "intro": [
+    "Both are posts placed in the jawbone. A mini implant is narrower, and is mostly used to steady a denture. A standard implant is wider and stronger, and can replace a single tooth."
+  ],
+  "whenItDepends": "It often depends on the job and the bone. A standard implant is the usual choice for replacing a tooth you chew on. A mini implant may help when the bone is narrow or a denture won't stay put.",
+  "faqs": [
+    {
+      "question": "Is a mini implant just a cheaper implant?",
+      "answer": "No. It is narrower and used for different jobs. It is not a like-for-like swap for a standard implant, especially on back teeth."
+    },
+    {
+      "question": "How do I know which one I could have?",
+      "answer": "A scan shows the height and width of your bone. Your dentist can then explain which options fit."
+    }
+  ],
+  "relatedArticleSlugs": []
+}

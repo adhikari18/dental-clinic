@@ -80,7 +80,8 @@ npm run build       # Static / ISR production build
    - `NEXT_PUBLIC_GTM_ID`: Google Tag Manager ID (Optional)
    - `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`: Google Search Console verification token
    - `NEXT_PUBLIC_EXTERNAL_SCHEDULER_URL`: Live practice management booking link (e.g., NexHealth, LocalMed) if available
-   - `APPOINTMENT_WEBHOOK_URL`: Server-side webhook endpoint for appointment requests
+   - `APPOINTMENT_EMAIL_CONNECTION_STRING`, `APPOINTMENT_EMAIL_FROM`, `APPOINTMENT_EMAIL_TO`: Email appointment requests to the clinic
+   - `APPOINTMENT_WEBHOOK_URL`: Send appointment requests to a webhook instead
 2. Push the repository to GitHub/GitLab and import into Vercel. Next.js 15 App Router routes, `sitemap.xml`, `robots.txt`, and 301 redirects in `next.config.ts` deploy automatically with zero extra configuration.
 
 ---

@@ -124,6 +124,15 @@
       ],
       "detail": ""
     },
+    "comfort": {
+      "headline": "Usually no numbing needed",
+      "points": [
+        "Impressions can feel bulky for a few minutes.",
+        "If teeth need to come out first, the area is numbed."
+      ],
+      "detail": "",
+      "pending": true
+    },
     "visits": {
       "headline": "Usually several visits",
       "points": [],

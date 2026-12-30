@@ -33,7 +33,8 @@ function Card({ treatment, playing, setPlaying }: { treatment: Illustrated; play
   };
   const play = () => {
     if (playing) return setPlaying(false);
-    if (last) setIndex(0);
+    // Move at once, so it's clear the button worked.
+    setIndex(last ? 0 : index + 1);
     setPlaying(true);
   };
   const PlayIcon = playing ? Pause : last ? RotateCcw : Play;
@@ -49,9 +50,25 @@ function Card({ treatment, playing, setPlaying }: { treatment: Illustrated; play
       <div className="flex flex-1 flex-col p-5">
         <h3 className={pt.h3}>{name}</h3>
         {steps.length > 1 && (
-          <p className="mt-2 text-[15px] font-semibold text-charcoal-muted">
-            Step {index + 1} of {steps.length}
-          </p>
+          <>
+            <p className="mt-2 text-[15px] font-semibold text-charcoal-muted">
+              Step {index + 1} of {steps.length}
+            </p>
+            {/* One bar per step. While playing, the current bar fills until the next step. */}
+            <div aria-hidden="true" className="mb-2 mt-2 flex gap-1.5">
+              {steps.map((s, i) => (
+                <span key={s.scene} className="relative h-1.5 flex-1 overflow-hidden rounded-full">
+                  <span className="absolute inset-0 bg-[var(--pt-ink)] opacity-20" />
+                  {i <= index && (
+                    <span
+                      className={`absolute inset-0 bg-[var(--pt-ink)] ${playing && i === index ? "pt-step-fill" : ""}`}
+                      style={{ animationDuration: `${SECONDS_PER_STEP}s` }}
+                    />
+                  )}
+                </span>
+              ))}
+            </div>
+          </>
         )}
         {/* Every caption takes up the same space, so the buttons stay put as steps change. */}
         <div className="mt-1 grid flex-1">
@@ -69,7 +86,7 @@ function Card({ treatment, playing, setPlaying }: { treatment: Illustrated; play
             <button type="button" aria-label="Previous step" aria-disabled={index === 0} onClick={() => go(index - 1)} className={step}>
               <ArrowLeft className="h-5 w-5" aria-hidden="true" />
             </button>
-            <button type="button" onClick={play} className={`inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 px-4 text-base font-semibold ${pt.chip}`}>
+            <button type="button" onClick={play} className={`inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 px-4 text-base font-semibold ${playing ? pt.chipOn : pt.chip}`}>
               <PlayIcon className="h-5 w-5" aria-hidden="true" /> {playLabel}
             </button>
             <button type="button" aria-label="Next step" aria-disabled={last} onClick={() => go(index + 1)} className={step}>

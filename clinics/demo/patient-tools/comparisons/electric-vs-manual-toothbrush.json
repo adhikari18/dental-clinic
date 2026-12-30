@@ -1,0 +1,34 @@
+{
+  "title": "Electric vs. manual toothbrush",
+  "cardText": "Which one suits the way you brush",
+  "metaTitle": "Electric vs. Manual Toothbrush: Which Is Right for You?",
+  "metaDescription": "Compare electric and manual toothbrushes side by side: how to use each one, plaque removal, upkeep, and who each one may suit.",
+  "order": 10,
+  "treatments": [
+    "electric-toothbrush",
+    "manual-toothbrush"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Based on general advice on brushing. No page on this site compares toothbrushes.",
+    "openItems": []
+  },
+  "intro": [
+    "Both can clean your teeth well. What matters most is brushing for two minutes, twice a day, and reaching every surface."
+  ],
+  "whenItDepends": "It often comes down to habit. If you tend to rush, press hard, or find a brush awkward to hold, an electric one may help. If you already brush well by hand, a manual one is fine.",
+  "faqs": [
+    {
+      "question": "Do I still need to floss?",
+      "answer": "Yes. Neither brush reaches well between teeth, so clean there once a day too."
+    },
+    {
+      "question": "Soft, medium or hard bristles?",
+      "answer": "Soft. Harder bristles can wear teeth and irritate gums."
+    }
+  ],
+  "relatedArticleSlugs": []
+}

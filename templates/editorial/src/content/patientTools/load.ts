@@ -253,6 +253,7 @@ function parseCell(value: unknown, where: string): ComparisonCell | undefined {
     headline: optStr(o, "headline", where) ?? "",
     points: textList(o, "points", where, optional),
     detail: optStr(o, "detail", where),
+    pending: o.pending === true,
   };
   return cell.headline || cell.points.length ? cell : undefined;
 }

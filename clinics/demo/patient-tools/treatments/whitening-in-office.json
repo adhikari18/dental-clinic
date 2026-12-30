@@ -17,6 +17,20 @@
     "sourceNotes": "Teeth Whitening page; whitening article.",
     "openItems": []
   },
+  "steps": [
+    {
+      "scene": "whitening-office-protect",
+      "caption": "Your gums are covered with a protective barrier."
+    },
+    {
+      "scene": "whitening-office-gel",
+      "caption": "Whitening gel is applied to the teeth in timed rounds."
+    },
+    {
+      "scene": "whitening-office-finish",
+      "caption": "A mineral treatment finishes the visit."
+    }
+  ],
   "details": {
     "what": {
       "headline": "Strong whitening gel applied by a dentist",
@@ -43,6 +57,14 @@
         "A mineral treatment finishes the visit"
       ],
       "detail": ""
+    },
+    "comfort": {
+      "headline": "No numbing needed",
+      "points": [
+        "Some people feel short twinges. You can ask us to stop at any time."
+      ],
+      "detail": "",
+      "pending": true
     },
     "visits": {
       "headline": "1 visit",

@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { handleAppointmentRequest, MAX_BODY_BYTES } from "../api/appointmentRequest.mjs";
+import { createHash, createHmac } from "node:crypto";
+import { deliveryFrom, handleAppointmentRequest, MAX_BODY_BYTES } from "../api/appointmentRequest.mjs";
 
 const webhookUrl = "https://hooks.example.test/appointments";
 const valid = {
@@ -8,8 +9,7 @@ const valid = {
   phone: "(555) 234-5678",
   email: "jane@example.com",
   preferredDate: "2027-01-15",
-  appointmentReason: "Checkup & Cleaning",
-  notes: "Mornings preferred",
+  preferredTime: "Morning",
 };
 
 /** Records webhook calls and answers with the given status, or throws. */
@@ -38,6 +38,13 @@ test("forwards cleaned fields and reports success once the webhook accepts them"
   const { submittedAt, ...payload } = webhook.calls[0].payload;
   assert.deepEqual(payload, { ...valid, name: "Jane Doe" });
   assert.ok(!Number.isNaN(Date.parse(submittedAt)));
+});
+
+test("health details are never passed on, even if a request contains them", async () => {
+  const webhook = fakeWebhook(200);
+  const result = await send({ ...valid, appointmentReason: "Tooth Pain", notes: "I take warfarin", symptoms: "swelling" }, { fetchImpl: webhook.fetchImpl });
+  assert.equal(result.status, 200);
+  assert.deepEqual(Object.keys(webhook.calls[0].payload).sort(), ["email", "name", "phone", "preferredDate", "preferredTime", "submittedAt"]);
 });
 
 test("accepts a request with only name and phone", async () => {
@@ -82,7 +89,7 @@ test("a filled honeypot looks successful but is not forwarded", async () => {
 
 test("rejects oversized requests", async () => {
   const webhook = fakeWebhook(200);
-  const big = await send({ ...valid, notes: "x".repeat(MAX_BODY_BYTES) }, { fetchImpl: webhook.fetchImpl });
+  const big = await send({ ...valid, extra: "x".repeat(MAX_BODY_BYTES) }, { fetchImpl: webhook.fetchImpl });
   assert.equal(big.status, 413);
   const declared = await send(valid, { contentLength: String(MAX_BODY_BYTES + 1), fetchImpl: webhook.fetchImpl });
   assert.equal(declared.status, 413);
@@ -104,8 +111,7 @@ test("rejects invalid input with a message and does not call the webhook", async
     ["bad email", { ...valid, email: "jane@" }],
     ["impossible date", { ...valid, preferredDate: "2027-02-30" }],
     ["wrong date format", { ...valid, preferredDate: "01/15/2027" }],
-    ["long reason", { ...valid, appointmentReason: "x".repeat(101) }],
-    ["long notes", { ...valid, notes: "x".repeat(1001) }],
+    ["unlisted time", { ...valid, preferredTime: "Morning, my tooth hurts" }],
   ];
   for (const [label, body] of cases) {
     const result = await send(body, { fetchImpl: webhook.fetchImpl });
@@ -113,4 +119,55 @@ test("rejects invalid input with a message and does not call the webhook", async
     assert.equal(typeof result.body.error, "string", label);
   }
   assert.equal(webhook.calls.length, 0);
+});
+
+const email = {
+  connectionString: `endpoint=https://clinic.example.test/;accesskey=${Buffer.from("test-key").toString("base64")}`,
+  from: "DoNotReply@clinic.example.test",
+  to: "desk@clinic.example.test, manager@clinic.example.test",
+};
+
+test("emails the contact details, correctly signed, instead of using the webhook", async () => {
+  let call;
+  const fetchImpl = async (url, init) => ((call = { url, init }), new Response("{}", { status: 202 }));
+  const result = await send({ ...valid, name: "Jane\nPhone: 000", notes: "I take warfarin" }, { email, fetchImpl });
+  assert.equal(result.status, 200);
+  assert.equal(call.url, "https://clinic.example.test/emails:send?api-version=2025-09-01");
+  const message = JSON.parse(call.init.body);
+  assert.deepEqual(message.recipients.to.map((r) => r.address), ["desk@clinic.example.test", "manager@clinic.example.test"]);
+  assert.equal(message.senderAddress, email.from);
+  for (const value of ["Jane Phone: 000", valid.phone, valid.email, valid.preferredDate, valid.preferredTime]) {
+    assert.ok(message.content.plainText.includes(value), value);
+    assert.ok(!message.content.subject.includes(value), value);
+  }
+  assert.ok(!call.init.body.includes("warfarin"));
+
+  const { headers } = call.init;
+  const hash = createHash("sha256").update(call.init.body).digest("base64");
+  assert.equal(headers["x-ms-content-sha256"], hash);
+  const signed = `POST\n/emails:send?api-version=2025-09-01\n${headers["x-ms-date"]};clinic.example.test;${hash}`;
+  assert.ok(headers.Authorization.endsWith(`&Signature=${createHmac("sha256", "test-key").update(signed).digest("base64")}`));
+});
+
+test("a half-finished email setup fails instead of falling back to the webhook", async () => {
+  const webhook = fakeWebhook(200);
+  for (const missing of ["connectionString", "from", "to"]) {
+    const result = await send(valid, { email: { ...email, [missing]: undefined }, fetchImpl: webhook.fetchImpl });
+    assert.equal(result.status, 503, missing);
+  }
+  assert.equal(webhook.calls.length, 0);
+});
+
+test("an email that is refused fails with 502 and logs neither details nor keys", async () => {
+  const errors = [];
+  for (const settings of [email, { ...email, connectionString: "wrong secret-value" }]) {
+    const result = await send(valid, { email: settings, fetchImpl: async () => new Response(null, { status: 401 }), logError: (m) => errors.push(m) });
+    assert.equal(result.status, 502);
+  }
+  for (const value of [...Object.values(valid).map((v) => v.trim()), email.connectionString, "secret-value"]) assert.ok(!errors.join().includes(value));
+});
+
+test("delivery settings come from the environment", () => {
+  const env = { APPOINTMENT_EMAIL_CONNECTION_STRING: "c", APPOINTMENT_EMAIL_FROM: "f", APPOINTMENT_EMAIL_TO: "t" };
+  assert.deepEqual(deliveryFrom(env), { webhookUrl: undefined, email: { connectionString: "c", from: "f", to: "t" } });
 });

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { COMPARISON_ROWS, type ComparisonCell, type PageLink, type Treatment } from "@/content/patientTools/types";
-import { rowDiffers } from "@/lib/patient-tools/comparison.mjs";
+import { mainDifferences, rowDiffers } from "@/lib/patient-tools/comparison.mjs";
 import { pt } from "../patientToolsTheme";
 import { PrintButton, ShareButton } from "./PageActions";
 
@@ -55,11 +55,67 @@ const Links = ({ links }: { links: PageLink[] }) => (
   </ul>
 );
 
+const SUMMARY_LABELS = {
+  concerns: "Helps with",
+  timeline: "Time needed",
+  recovery: "Recovery",
+  toothStructure: "Your teeth",
+  durability: "Lasts",
+  maintenance: "Daily care",
+  visits: "Visits",
+};
+
+/** The few differences that matter most, in the same words as the full table below it. */
+export function MainDifferences({ treatments }: { treatments: Pick<ComparedTreatment, "slug" | "name" | "details">[] }) {
+  const rows = mainDifferences(treatments.map((t) => t.details));
+  if (!rows.length) return null;
+  const three = treatments.length > 2;
+  return (
+    <section aria-labelledby="main-differences" className="pt-no-print mb-10">
+      <h2 id="main-differences" className={pt.h2}>
+        The main differences
+      </h2>
+      <div className={`mt-5 overflow-hidden ${pt.panel}`}>
+        <table className={`w-full table-fixed border-collapse text-left leading-snug sm:text-base ${three ? "text-[13px]" : "text-[15px]"}`}>
+          <caption className="sr-only">The main differences</caption>
+          <thead>
+            <tr className={pt.tableHead}>
+              <th scope="col" className={`py-3 pl-3 pr-2 sm:w-[19%] sm:pl-5 ${three ? "w-[22%]" : "w-[26%]"}`}>
+                <span className="sr-only">Topic</span>
+              </th>
+              {treatments.map((t) => (
+                <th key={t.slug} scope="col" className="py-3 pr-2 align-bottom font-heading font-semibold sm:pr-6 sm:text-lg">
+                  {t.name}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((key) => (
+              <tr key={key} className={`align-top last:border-b-0 ${pt.tableRow}`}>
+                <th scope="row" className="py-3 pl-3 pr-2 font-semibold text-primary sm:pl-5">
+                  {SUMMARY_LABELS[key]}
+                </th>
+                {treatments.map((t) => (
+                  <td key={t.slug} className="py-3 pr-2 text-charcoal [overflow-wrap:break-word] sm:pr-6">
+                    {t.details[key]?.headline}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
 /** A table on wide screens and in print, and one block per topic on phones. */
 export function ComparisonTable({ treatments, title }: { treatments: ComparedTreatment[]; title: string }) {
   const [differencesOnly, setDifferencesOnly] = useState(false);
-  const rows = COMPARISON_ROWS.filter(([key]) => !differencesOnly || rowDiffers(treatments.map((t) => t.details[key])));
-  const hidden = COMPARISON_ROWS.length - rows.length;
+  const filled = COMPARISON_ROWS.filter(([key]) => treatments.some((t) => t.details[key]));
+  const rows = filled.filter(([key]) => !differencesOnly || rowDiffers(treatments.map((t) => t.details[key])));
+  const hidden = filled.length - rows.length;
   const hasLinks = treatments.some((t) => t.links.length);
 
   return (

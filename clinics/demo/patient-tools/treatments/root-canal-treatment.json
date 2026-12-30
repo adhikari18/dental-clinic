@@ -59,6 +59,15 @@
       ],
       "detail": ""
     },
+    "comfort": {
+      "headline": "The tooth is numbed first",
+      "points": [
+        "It often feels much like having a filling.",
+        "Ask about sedation if you feel nervous."
+      ],
+      "detail": "",
+      "pending": true
+    },
     "visits": {
       "headline": "Usually 1 or 2 visits",
       "points": [

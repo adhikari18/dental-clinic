@@ -1,37 +1,35 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useEffect, useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, AlertCircle } from "lucide-react";
 import { trackConversionEvent } from "@/lib/analytics";
-import { FIELD_LIMITS } from "@/lib/appointmentRequest.mjs";
+import { FIELD_LIMITS, PREFERRED_TIMES } from "@/lib/appointmentRequest.mjs";
 
 interface FormErrors {
   name?: string;
   phone?: string;
 }
 
-const commonReasons = [
-  "Checkup & Cleaning",
-  "Tooth Pain / Urgent",
-  "Crown / Filling",
-  "Cosmetic (Veneers/Whitening)",
-  "Invisalign®",
-  "Other",
-];
-
+/**
+ * Asks only for what the clinic needs to call back. Don't add a reason for the visit, a notes box or
+ * file uploads: they invite health details, and this form isn't meant to receive any.
+ */
 export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocation?: string }) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [preferredDate, setPreferredDate] = useState("");
-  const [appointmentReason, setAppointmentReason] = useState("Checkup & Cleaning");
-  const [notes, setNotes] = useState("");
+  const [preferredTime, setPreferredTime] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  // Until the page is ready, the browser would submit the form itself and put the visitor's
+  // details in the address. The button stays off until then.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
 
   const validate = (): boolean => {
     const nextErrors: FormErrors = {};
@@ -64,8 +62,7 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
           phone,
           email,
           preferredDate,
-          appointmentReason,
-          notes,
+          preferredTime,
         }),
       });
       if (!response.ok) {
@@ -91,7 +88,9 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
   return (
     <form
       onSubmit={handleSubmit}
+      method="post"
       noValidate
+      aria-describedby="phi-notice"
       aria-label="Request a Dental Appointment"
       className="rounded-3xl bg-surface-white p-7 sm:p-10 border border-surface-sand/80 shadow-sm space-y-6"
     >
@@ -118,51 +117,15 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
         />
       </div>
 
-      {/* Section 1: Quick Visit Reason Pills */}
-      <div>
-        <label
-          htmlFor="appointment-reason"
-          className="block font-heading text-sm font-medium text-primary mb-2.5"
-        >
-          What can we help you with?
-        </label>
-        <div className="flex flex-wrap gap-2">
-          {commonReasons.map((reason) => {
-            const selected = appointmentReason === reason;
-            return (
-              <button
-                key={reason}
-                type="button"
-                onClick={() => setAppointmentReason(reason)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                  selected
-                    ? "bg-primary text-white shadow-sm"
-                    : "bg-surface-soft text-charcoal hover:bg-surface-sand/60 border border-surface-sand/60"
-                }`}
-              >
-                {reason}
-              </button>
-            );
-          })}
-        </div>
-        {/* Hidden select to maintain semantic accessibility and validation mapping */}
-        <select
-          id="appointment-reason"
-          name="appointmentReason"
-          value={appointmentReason}
-          onChange={(e) => setAppointmentReason(e.target.value)}
-          className="sr-only"
-          tabIndex={-1}
-        >
-          {commonReasons.map((r) => (
-            <option key={r} value={r}>
-              {r}
-            </option>
-          ))}
-        </select>
+      <div id="phi-notice" className="rounded-2xl border border-surface-sand bg-surface-soft p-4 text-sm leading-relaxed text-charcoal">
+        <p className="font-semibold">Please do not submit any Protected Health Information (PHI).</p>
+        <p className="mt-1">
+          Leave out symptoms, conditions, treatments, medications and insurance details. We&apos;ll talk about
+          those with you when we call.
+        </p>
       </div>
 
-      {/* Section 2: Contact Details */}
+      {/* Contact details */}
       <div className="space-y-4 pt-1">
         <div>
           <label
@@ -252,48 +215,53 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
           </div>
         </div>
 
-        <div>
-          <label
-            htmlFor="preferred-date"
-            className="block font-heading text-sm font-medium text-primary mb-1.5"
-          >
-            Preferred Date
-          </label>
-          <input
-            id="preferred-date"
-            name="preferredDate"
-            type="date"
-            min={todayIso}
-            value={preferredDate}
-            onChange={(e) => setPreferredDate(e.target.value)}
-            className="block h-12 w-full rounded-2xl border border-surface-sand bg-surface-soft/40 px-4 text-base text-charcoal focus:border-primary focus:bg-surface-white focus:outline-none transition-colors"
-          />
-        </div>
-
-        <div>
-          <label
-            htmlFor="patient-notes"
-            className="block font-heading text-sm font-medium text-primary mb-1.5"
-          >
-            Any notes or preferred time of day?
-          </label>
-          <input
-            id="patient-notes"
-            name="notes"
-            maxLength={FIELD_LIMITS.notes}
-            type="text"
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            placeholder="e.g. Mornings preferred, or specific concerns..."
-            className="block h-12 w-full rounded-2xl border border-surface-sand bg-surface-soft/40 px-4 text-base text-charcoal placeholder:text-charcoal-subtle/50 focus:border-primary focus:bg-surface-white focus:outline-none transition-colors"
-          />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="preferred-date"
+              className="block font-heading text-sm font-medium text-primary mb-1.5"
+            >
+              Preferred Date
+            </label>
+            <input
+              id="preferred-date"
+              name="preferredDate"
+              type="date"
+              min={todayIso}
+              value={preferredDate}
+              onChange={(e) => setPreferredDate(e.target.value)}
+              className="block h-12 w-full rounded-2xl border border-surface-sand bg-surface-soft/40 px-4 text-base text-charcoal focus:border-primary focus:bg-surface-white focus:outline-none transition-colors"
+            />
+          </div>
+          <div>
+            <label
+              htmlFor="preferred-time"
+              className="block font-heading text-sm font-medium text-primary mb-1.5"
+            >
+              Preferred Time
+            </label>
+            <select
+              id="preferred-time"
+              name="preferredTime"
+              value={preferredTime}
+              onChange={(e) => setPreferredTime(e.target.value)}
+              className="block h-12 w-full rounded-2xl border border-surface-sand bg-surface-soft/40 px-4 text-base text-charcoal focus:border-primary focus:bg-surface-white focus:outline-none transition-colors"
+            >
+              <option value="">Any time</option>
+              {PREFERRED_TIMES.map((time) => (
+                <option key={time} value={time}>
+                  {time}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
       </div>
 
       <div className="pt-2">
         <button
           type="submit"
-          disabled={isSubmitting}
+          disabled={!ready || isSubmitting}
           className="inline-flex h-13 min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primary px-8 font-heading text-base font-medium text-white shadow-sm transition-all hover:bg-primary-dark disabled:opacity-60"
         >
           <span>{isSubmitting ? "Sending..." : "Request Appointment"}</span>

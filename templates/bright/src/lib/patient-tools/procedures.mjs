@@ -19,8 +19,14 @@ export const PROCEDURES = {
   filling: { view: "Cutaway view", scenes: ["filling-decay", "filling-clean", "filling-layers", "filling-done"] },
   veneer: { view: "One tooth from the side", scenes: ["veneer-plan", "veneer-shape", "veneer-bond"] },
   bonding: { view: "One tooth from the side", scenes: ["bonding-match", "bonding-layers", "bonding-polish"] },
-  aligners: { view: "Front view", scenes: ["aligners"] },
-  braces: { view: "Front view", scenes: ["braces"] },
+  aligners: { view: "Front view", scenes: ["aligners-scan", "aligners-tray", "aligners-move", "aligners-retainer"] },
+  braces: { view: "Front view", scenes: ["braces-plan", "braces-fit", "braces-adjust", "braces-retainer"] },
+  whiteningOffice: { view: "Front view", scenes: ["whitening-office-protect", "whitening-office-gel", "whitening-office-finish"] },
+  whiteningTrays: { view: "Front view", scenes: ["whitening-trays-scan", "whitening-trays-made", "whitening-trays-wear"] },
+  whiteningStrips: { view: "Front view", scenes: ["whitening-strips-place", "whitening-strips-wear", "whitening-strips-remove"] },
+  miniImplant: { view: "Cutaway view", scenes: ["mini-implant-plan", "mini-implant-posts", "mini-implant-attach"] },
+  manualBrush: { view: "Front view", scenes: ["manual-brush-place", "manual-brush-move"] },
+  electricBrush: { view: "Front view", scenes: ["electric-brush-place", "electric-brush-move"] },
 };
 
 /** @typedef {keyof typeof PROCEDURES} ProcedureName */

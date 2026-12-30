@@ -91,6 +91,8 @@ const Bridge = ({ temporary = false }: { temporary?: boolean }) => {
   );
 };
 
+const DENTURE_BASE = "M22 62C40 70 52 58 66 64 84 70 92 58 106 64 116 68 124 68 134 64 148 58 156 70 174 64 188 58 200 70 218 62V73C218 77 215 79 211 79H29C25 79 22 77 22 73Z";
+
 type Draw = (at: (scene: string) => boolean, from: (scene: string) => boolean) => ReactNode;
 
 /** `at` is true during a scene; `from` is true during a scene and every one after it. */
@@ -144,7 +146,6 @@ const DRAWINGS: Record<ProcedureName, Draw> = {
   },
   denture: (at, from) => {
     const raised = at("denture-preview") || at("denture-remove");
-    const base = "M22 62C40 70 52 58 66 64 84 70 92 58 106 64 116 68 124 68 134 64 148 58 156 70 174 64 188 58 200 70 218 62V73C218 77 215 79 211 79H29C25 79 22 77 22 73Z";
     return (
       <>
         <Jaw />
@@ -154,8 +155,8 @@ const DRAWINGS: Record<ProcedureName, Draw> = {
             {[42, 81, 120, 159, 198].map((x) => (
               <At key={x} x={x} y={68}><path d={SMALL} fill={ADDED} /></At>
             ))}
-            <path d={base} fill={ADDED} />
-            <Part show={at("denture-preview")}><path d={base} fill={WASH} stroke={ACCENT} strokeDasharray="5 5" /></Part>
+            <path d={DENTURE_BASE} fill={ADDED} />
+            <Part show={at("denture-preview")}><path d={DENTURE_BASE} fill={WASH} stroke={ACCENT} strokeDasharray="5 5" /></Part>
           </g>
         </Part>
         <Part show={at("denture-remove")}><path d="M120 76V63M114 69 120 63 126 69" fill="none" stroke={ACCENT} /></Part>
@@ -238,34 +239,136 @@ const DRAWINGS: Record<ProcedureName, Draw> = {
       </At>
     </>
   ),
-  aligners: () => (
+  aligners: (at, from) => (
     <>
-      <FrontTeeth />
-      <path d="M20 88C16 66 18 46 26 40 36 34 46 40 53 42 62 34 78 34 87 41 98 34 142 34 153 41 162 34 178 34 187 42 194 40 204 34 214 40 222 46 224 66 220 88 208 94 196 86 187 92 176 97 164 90 153 95 140 101 100 101 87 95 76 90 64 97 53 92 44 86 32 94 20 88Z" fill={ADDED} fillOpacity=".55" />
+      <FrontTeeth turn={at("aligners-scan") || at("aligners-tray") ? 1 : 0.35} />
+      <Part show={at("aligners-scan")}><Scan x={10} y={34} w={220} h={72} /></Part>
+      <Part show={at("aligners-tray") || at("aligners-move")} from={[0, -30]}><path d={TRAY} fill={ADDED} fillOpacity=".55" /></Part>
+      <Part show={at("aligners-move")}><Nudge /></Part>
+      <Part show={from("aligners-retainer")} from={[0, -30]}><path d={TRAY} {...TEMPORARY} /></Part>
     </>
   ),
-  braces: () => (
+  braces: (at, from) => {
+    const turn = at("braces-plan") || at("braces-fit") ? 1 : 0.35;
+    return (
+      <>
+        <FrontTeeth turn={turn} />
+        <Part show={at("braces-plan")}><Scan x={10} y={34} w={220} h={72} /></Part>
+        <Part show={at("braces-fit")}><path d="M12 73C24 74 28 73 36 72 50 70 58 64 70 64 82 64 92 73 103 73 116 73 124 66 137 66 150 66 158 73 170 73 182 73 192 65 204 65 212 65 220 66 228 67" /></Part>
+        <Part show={at("braces-adjust")}><path d="M12 69H228" /><Nudge /></Part>
+        <Part show={at("braces-fit") || at("braces-adjust")}>
+          {FRONT_TEETH.map(([x, r, y]) => (
+            <rect key={x} x="-7" y="-7" width="14" height="14" rx="2.500" className="pt-part" style={{ transform: `translate(${x}px, ${69 + y * turn}px) rotate(${r * turn}deg)` }} fill={ADDED} />
+          ))}
+        </Part>
+        <Part show={from("braces-retainer")} from={[0, -30]}><path d={TRAY} {...TEMPORARY} /></Part>
+      </>
+    );
+  },
+  // The teeth keep their color in every whitening drawing, because results vary.
+  whiteningOffice: (at, from) => (
     <>
-      <FrontTeeth />
-      <path d="M12 70C40 66 70 73 120 69 170 65 200 73 228 69" fill="none" />
-      {FRONT_TEETH.map(([x, r]) => (
-        <rect key={x} x="-7" y="-7" width="14" height="14" rx="2.500" transform={`translate(${x} 69) rotate(${r})`} fill={ADDED} />
-      ))}
+      <FrontTeeth turn={0.35} />
+      <path d={GUM_EDGE} stroke={ADDED} strokeWidth="11" />
+      <path d={GUM_EDGE} stroke={ACCENT} strokeDasharray="5 5" />
+      <Part show={at("whitening-office-gel")} from={[0, -14]}><Gel /></Part>
+      <Part show={from("whitening-office-finish")} from={[0, -14]}>
+        {FRONT_TEETH.map(([x]) => (
+          <path key={x} d="M0-8C5-1 7 2 7 5A7 7 0 0 1-7 5C-7 2-5-1 0-8Z" transform={`translate(${x} 66)`} fill={WASH} stroke={ACCENT} />
+        ))}
+      </Part>
+    </>
+  ),
+  whiteningTrays: (at, from) => (
+    <>
+      <FrontTeeth turn={0.35} />
+      <Part show={at("whitening-trays-scan")}><Scan x={10} y={34} w={220} h={72} /></Part>
+      <Part show={at("whitening-trays-wear")} from={[0, -26]}><Gel /></Part>
+      <Part show={from("whitening-trays-made")} from={[0, -20]}>
+        <g className="pt-part" style={{ transform: `translate(0px, ${at("whitening-trays-made") ? -28 : 0}px)` }}><path d={TRAY} fill={ADDED} fillOpacity=".45" /></g>
+      </Part>
+    </>
+  ),
+  whiteningStrips: (at) => (
+    <>
+      <FrontTeeth turn={0.35} />
+      <g className="pt-part" style={{ transform: at("whitening-strips-wear") ? "translate(0px, 0px)" : at("whitening-strips-place") ? "translate(0px, -40px)" : "translate(4px, -26px) rotate(-3deg)" }}>
+        <path d="M30 52C90 48 150 48 210 52L212 84C150 80 90 80 28 84Z" fill={ADDED} fillOpacity=".7" />
+      </g>
+      <Part show={at("whitening-strips-place")}><path d="M120 60V74M113 67 120 74 127 67" stroke={ACCENT} /></Part>
+      <Part show={at("whitening-strips-remove")}><path d="M120 74V60M113 67 120 60 127 67" stroke={ACCENT} /></Part>
+    </>
+  ),
+  miniImplant: (at, from) => (
+    <>
+      <Jaw />
+      <Part show={at("mini-implant-plan")}>
+        <Scan x={34} y={84} w={172} h={70} />
+        {MINI_POSTS.map((x) => <path key={x} d="M-4 0H4L2 40 0 44-2 40Z" transform={`translate(${x} 94)`} stroke={ACCENT} strokeDasharray="5 5" />)}
+      </Part>
+      <Part show={from("mini-implant-posts")} from={[0, -40]}>
+        {MINI_POSTS.map((x) => (
+          <g key={x} transform={`translate(${x} 94)`}>
+            <path d="M-4-18H4V0L2 40 0 44-2 40-4 0Z" fill={ADDED} /><path d="M-4 8H4M-3.500 17H3.500M-3 26H3" /><circle cy="-21" r="5" fill={ADDED} />
+          </g>
+        ))}
+      </Part>
+      <Part show={from("mini-implant-attach")} from={[0, -40]}>
+        {[42, 81, 120, 159, 198].map((x) => (
+          <At key={x} x={x} y={67}><path d={SMALL} fill={ADDED} /></At>
+        ))}
+        <path d={DENTURE_BASE} fill={ADDED} />
+      </Part>
+    </>
+  ),
+  manualBrush: (at) => (
+    <>
+      <FrontTeeth turn={0.35} />
+      <g className="pt-part" style={{ transform: `translate(${at("manual-brush-place") ? 0 : 68}px, 0px)` }}>
+        <path d="M46 84V72M54 84V72M62 84V72M70 84V72M78 84V72M86 84V72" stroke={ACCENT} strokeWidth="4" />
+        <path d="M44 60H92C100 60 108 54 118 44L128 34C132 30 138 35 134 40L122 54C112 66 102 72 92 72H44C36 72 36 60 44 60Z" fill={ADDED} />
+      </g>
+      <Part show={at("manual-brush-move")}><path d="M108 24H150M115 17 108 24 115 31M143 17 150 24 143 31" stroke={ACCENT} /></Part>
+    </>
+  ),
+  electricBrush: (at) => (
+    <>
+      <FrontTeeth turn={0.35} />
+      <g className="pt-part" style={{ transform: `translate(${at("electric-brush-place") ? 0 : 67}px, 0px)` }}>
+        <path d="M78 62 104 28C108 22 120 30 116 37L90 72Z" fill={ADDED} />
+        <circle cx="72" cy="74" r="17" fill={ADDED} /><circle cx="72" cy="74" r="10" stroke={ACCENT} strokeWidth="4" strokeDasharray="1 6" />
+        <Part show={at("electric-brush-move")}><path d="M46 62A28 28 0 0 1 58 50M98 86A28 28 0 0 1 86 98" stroke={ACCENT} /></Part>
+      </g>
     </>
   ),
 };
 
-const FRONT_TEETH = [[36, -7], [70, 6], [103, -4], [137, 5], [170, -6], [204, 7]];
-function FrontTeeth() {
+const MINI_POSTS = [60, 100, 140, 180];
+const TRAY = "M20 88C16 66 18 46 26 40 36 34 46 40 53 42 62 34 78 34 87 41 98 34 142 34 153 41 162 34 178 34 187 42 194 40 204 34 214 40 222 46 224 66 220 88 208 94 196 86 187 92 176 97 164 90 153 95 140 101 100 101 87 95 76 90 64 97 53 92 44 86 32 94 20 88Z";
+const GUM_EDGE = "M16 99C24 93 30 91 36 91 46 91 50 98 54 99 60 92 78 92 86 99 94 92 112 92 120 99 128 92 146 92 154 99 162 92 180 92 186 99 192 92 208 91 224 99";
+/** Position, tilt and height of each tooth. */
+const FRONT_TEETH = [[36, -9, 3], [70, 8, -5], [103, -7, 4], [137, 8, -3], [170, -9, 4], [204, 9, -4]];
+/** `turn` is how crooked the teeth are, from 1 down to 0. */
+function FrontTeeth({ turn = 1 }: { turn?: number }) {
   return (
     <>
-      {FRONT_TEETH.map(([x, r]) => (
-        <path key={x} d="M-15 26C-18 6-17-20-13-26-6-30 6-30 13-26 17-20 18 6 15 26Z" transform={`translate(${x} 72) rotate(${r})`} fill={TOOTH} />
+      {FRONT_TEETH.map(([x, r, y]) => (
+        <path key={x} d="M-15 26C-18 6-17-20-13-26-6-30 6-30 13-26 17-20 18 6 15 26Z" className="pt-part" style={{ transform: `translate(${x}px, ${72 + y * turn}px) rotate(${r * turn}deg)` }} fill={TOOTH} />
       ))}
       <path d="M12 100C22 92 30 90 36 90 46 90 50 97 54 98 60 91 78 91 86 98 94 91 112 91 120 98 128 91 146 91 154 98 162 91 180 91 186 98 192 91 210 88 228 100V126C228 133 223 138 216 138H24C17 138 12 133 12 126Z" fill={GUM} />
     </>
   );
 }
+/** Small arrows: the teeth are being moved. */
+const Nudge = () => <path d="M36 24H58M51 17 58 24 51 31M204 24H182M189 17 182 24 189 31" stroke={ACCENT} />;
+/** Whitening gel on the front of each tooth. */
+const Gel = () => (
+  <>
+    {FRONT_TEETH.map(([x]) => (
+      <path key={x} d="M-9-16C-4-19 4-19 9-16 12-8 11 6 9 13 4 16-4 16-9 13-11 6-12-8-9-16Z" transform={`translate(${x} 68)`} fill={ADDED} stroke={ACCENT} />
+    ))}
+  </>
+);
 
 export function ProcedureDrawing({ scene, className = "" }: { scene: string; className?: string }) {
   const name = procedureFor(scene);

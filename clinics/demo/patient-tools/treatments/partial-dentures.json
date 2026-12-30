@@ -126,6 +126,14 @@
       ],
       "detail": ""
     },
+    "comfort": {
+      "headline": "Usually no numbing needed",
+      "points": [
+        "Impressions can feel bulky for a few minutes."
+      ],
+      "detail": "",
+      "pending": true
+    },
     "visits": {
       "headline": "Usually several visits",
       "points": [],

@@ -1,0 +1,130 @@
+{
+  "name": "Manual toothbrush",
+  "order": 17,
+  "situation": "Brushing at home",
+  "serviceSlug": "",
+  "aftercareSlug": "",
+  "compareWith": [
+    "electric-toothbrush"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Based on general advice on brushing. No page on this site compares toothbrushes.",
+    "openItems": []
+  },
+  "steps": [
+    {
+      "scene": "manual-brush-place",
+      "caption": "Place soft bristles where the teeth meet the gums, tilted toward the gums."
+    },
+    {
+      "scene": "manual-brush-move",
+      "caption": "Use short, gentle strokes, and move along a few teeth at a time."
+    }
+  ],
+  "details": {
+    "what": {
+      "headline": "A brush you move by hand",
+      "points": [],
+      "detail": ""
+    },
+    "concerns": {
+      "headline": "Removing plaque every day",
+      "points": [],
+      "detail": ""
+    },
+    "candidates": {
+      "headline": "Anyone who can brush with steady, gentle strokes",
+      "points": [
+        "Choose soft bristles."
+      ],
+      "detail": ""
+    },
+    "procedure": {
+      "headline": "You do the movement",
+      "points": [
+        "Tilt the bristles toward the gums",
+        "Use short, gentle strokes",
+        "Clean every surface"
+      ],
+      "detail": ""
+    },
+    "visits": {
+      "headline": "No visits",
+      "points": [],
+      "detail": ""
+    },
+    "comfort": {
+      "headline": "Gentle pressure is enough",
+      "points": [
+        "Pressing hard can wear teeth and gums."
+      ],
+      "detail": ""
+    },
+    "timeline": {
+      "headline": "2 minutes, twice a day",
+      "points": [
+        "A timer or a song helps."
+      ],
+      "detail": ""
+    },
+    "recovery": {
+      "headline": "None",
+      "points": [],
+      "detail": ""
+    },
+    "durability": {
+      "headline": "Replace every 3 to 4 months",
+      "points": [
+        "Sooner if the bristles splay out."
+      ],
+      "detail": ""
+    },
+    "maintenance": {
+      "headline": "Rinse and let it dry upright",
+      "points": [],
+      "detail": ""
+    },
+    "appearance": {
+      "headline": "Doesn't change tooth color",
+      "points": [
+        "It can lift some surface stains."
+      ],
+      "detail": ""
+    },
+    "toothStructure": {
+      "headline": "Safe with soft bristles and light pressure",
+      "points": [],
+      "detail": ""
+    },
+    "advantages": {
+      "headline": "",
+      "points": [
+        "Costs little and easy to find",
+        "No charging",
+        "Easy to travel with"
+      ],
+      "detail": ""
+    },
+    "limitations": {
+      "headline": "",
+      "points": [
+        "Easy to stop too soon",
+        "Easy to press too hard",
+        "Harder with limited hand movement"
+      ],
+      "detail": ""
+    },
+    "questions": {
+      "headline": "",
+      "points": [
+        "Am I missing any spots?",
+        "Am I pressing too hard?"
+      ],
+      "detail": ""
+    }
+  }
+}

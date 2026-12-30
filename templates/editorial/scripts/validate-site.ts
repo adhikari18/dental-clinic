@@ -277,14 +277,20 @@ const requiredFormIds = [
   "patient-phone",
   "patient-email",
   "preferred-date",
-  "appointment-reason",
+  "preferred-time",
 ];
 for (const id of requiredFormIds) {
   if (!formContent.includes(`id="${id}"`) || !formContent.includes(`htmlFor="${id}"`)) {
     fail(`AppointmentForm is missing explicit label/input association for #${id}`);
   }
 }
-pass("AppointmentForm includes explicit accessible labels, ARIA error bindings, and all 6 required non-PHI fields.");
+if (!formContent.includes("do not submit any Protected Health Information")) {
+  fail("AppointmentForm must ask visitors not to submit Protected Health Information.");
+}
+if (/<textarea|type="file"|name="(notes|appointmentReason)"/.test(formContent)) {
+  fail("AppointmentForm must not have fields that invite health details.");
+}
+pass("AppointmentForm includes explicit accessible labels, ARIA error bindings, and only non-PHI fields.");
 
 const globalsCss = fs.readFileSync(
   path.join(process.cwd(), "src/app/globals.css"),

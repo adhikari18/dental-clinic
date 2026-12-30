@@ -57,6 +57,14 @@
       ],
       "detail": ""
     },
+    "comfort": {
+      "headline": "Often no numbing needed",
+      "points": [
+        "Little or no drilling is involved."
+      ],
+      "detail": "",
+      "pending": true
+    },
     "visits": {
       "headline": "Usually 1 visit",
       "points": [

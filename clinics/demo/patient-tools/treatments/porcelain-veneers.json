@@ -59,6 +59,14 @@
       ],
       "detail": ""
     },
+    "comfort": {
+      "headline": "Often numbed for shaping",
+      "points": [
+        "Ask whether your teeth would need it."
+      ],
+      "detail": "",
+      "pending": true
+    },
     "visits": {
       "headline": "Usually 2 to 3 visits",
       "points": [],

@@ -60,6 +60,14 @@
       ],
       "detail": ""
     },
+    "comfort": {
+      "headline": "The tooth is numbed first",
+      "points": [
+        "You may feel pressure and vibration."
+      ],
+      "detail": "",
+      "pending": true
+    },
     "visits": {
       "headline": "Usually 1 visit",
       "points": [

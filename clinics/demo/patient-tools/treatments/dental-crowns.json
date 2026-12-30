@@ -63,6 +63,14 @@
       ],
       "detail": ""
     },
+    "comfort": {
+      "headline": "The tooth is numbed before shaping",
+      "points": [
+        "You may feel pressure and vibration."
+      ],
+      "detail": "",
+      "pending": true
+    },
     "visits": {
       "headline": "Usually 2 visits",
       "points": [

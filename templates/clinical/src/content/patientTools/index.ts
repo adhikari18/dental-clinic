@@ -25,7 +25,10 @@ const visible = <T extends { review: Review }>(items: T[]) => items.filter((item
 const urgentReady = isVisible(urgentGuidance.review, showDrafts);
 
 const concerns = urgentReady && isVisible(navigatorQuestions.review, showDrafts) ? visible(allConcerns) : [];
-const treatments = visible(allTreatments);
+const treatments = visible(allTreatments).map((t) => ({
+  ...t,
+  details: Object.fromEntries(Object.entries(t.details).filter(([, cell]) => showDrafts || !cell.pending)) as typeof t.details,
+}));
 const guides = urgentReady ? visible(allGuides) : [];
 
 export const available: Record<ToolId, boolean> = {
@@ -119,12 +122,18 @@ const concernsLink: ToolLink[] = available.dentalConcerns
   ? [{ tool: "dentalConcerns", href: TOOL_PATHS.dentalConcerns, title: "Dental concern navigator", text: "Answer a few questions and prepare for your visit." }]
   : [];
 
-/** Tools worth linking from a treatment page. */
-export function toolLinksForService(serviceSlug: string): ToolLink[] {
+/** Comparisons that include a treatment, for people still deciding on its page. */
+export function comparisonLinksForService(serviceSlug: string): PageLink[] {
   const related = visibleTreatments.filter((t) => t.serviceSlug === serviceSlug).map((t) => t.slug);
+  return visibleComparisons
+    .filter((c) => c.treatments.some((slug) => related.includes(slug)))
+    .map((c) => ({ href: `${TOOL_PATHS.treatmentComparison}/${c.slug}`, title: c.title }));
+}
+
+/** Other tools worth linking from a treatment page. */
+export function toolLinksForService(serviceSlug: string): ToolLink[] {
   return [
     ...visibleGuides.filter((g) => g.serviceSlug === serviceSlug).flatMap((g) => guideLink(g.slug)),
-    ...visibleComparisons.filter((c) => c.treatments.some((slug) => related.includes(slug))).slice(0, 2).map(comparisonLink),
     ...(visibleConcerns.some((c) => c.relatedServiceSlugs.includes(serviceSlug)) ? concernsLink : []),
     ...explorerLink,
   ];

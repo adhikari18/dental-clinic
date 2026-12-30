@@ -146,7 +146,7 @@ const sections = [
           `<table>${COMPARISON_ROWS.map(([key, label]) => {
             const cell = t.details[key];
             const filled = cell && (cell.headline || cell.points?.length);
-            return `<tr><th>${esc(label)}</th><td>${filled ? `${cell.headline ? `<b>${esc(cell.headline)}</b>` : ""}${cell.points?.length ? ul(cell.points) : ""}${cell.detail ? p(cell.detail) : ""}` : '<span class="missing">Nothing written yet</span>'}</td></tr>`;
+            return `<tr><th>${esc(label)}${cell?.pending ? "<br><small>New: please check</small>" : ""}</th><td>${filled ? `${cell.headline ? `<b>${esc(cell.headline)}</b>` : ""}${cell.points?.length ? ul(cell.points) : ""}${cell.detail ? p(cell.detail) : ""}` : '<span class="missing">Nothing written yet</span>'}</td></tr>`;
           }).join("")}</table>`,
         ].join(""))
       )

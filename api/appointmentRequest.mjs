@@ -3,13 +3,19 @@
  * and the Azure Function in /api (production). Plain JavaScript with no dependencies so
  * both runtimes can load the same file. `npm run sync-content` copies it to every
  * template and to /api; `npm run build:azure` refuses to build if the copies differ.
+ *
+ * Only the contact and scheduling fields below are ever passed on. The form asks visitors not to
+ * send Protected Health Information, so there is no reason for the visit and no notes: anything
+ * else in a request is dropped here.
  */
 
 export const MAX_BODY_BYTES = 10_000;
-export const FIELD_LIMITS = { name: 100, phone: 30, email: 254, appointmentReason: 100, notes: 1000 };
+export const FIELD_LIMITS = { name: 100, phone: 30, email: 254 };
+export const PREFERRED_TIMES = ["Morning", "Afternoon"];
 /** Hidden form field that people never fill in; bots that fill every field do. */
 export const HONEYPOT_FIELD = "clinic_website_url";
 
+const EMAIL_API_VERSION = "2025-09-01";
 const WEBHOOK_TIMEOUT_MS = 10_000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -33,7 +39,7 @@ function isRealDate(value) {
 /**
  * Validates a request body and returns the cleaned fields, or an error message.
  * @param {unknown} body
- * @returns {{ fields: { name: string, phone: string, email: string, preferredDate: string, appointmentReason: string, notes: string } } | { error: string }}
+ * @returns {{ fields: { name: string, phone: string, email: string, preferredDate: string, preferredTime: string } } | { error: string }}
  */
 export function validateAppointment(body) {
   if (typeof body !== "object" || body === null || Array.isArray(body)) {
@@ -44,9 +50,8 @@ export function validateAppointment(body) {
   const phone = optionalText(input.phone);
   const email = optionalText(input.email);
   const preferredDate = optionalText(input.preferredDate);
-  const appointmentReason = optionalText(input.appointmentReason);
-  const notes = optionalText(input.notes);
-  if ([name, phone, email, preferredDate, appointmentReason, notes].includes(null)) {
+  const preferredTime = optionalText(input.preferredTime);
+  if ([name, phone, email, preferredDate, preferredTime].includes(null)) {
     return { error: "Invalid request body." };
   }
   const fields = {
@@ -54,8 +59,7 @@ export function validateAppointment(body) {
     phone: /** @type {string} */ (phone),
     email: /** @type {string} */ (email),
     preferredDate: /** @type {string} */ (preferredDate),
-    appointmentReason: /** @type {string} */ (appointmentReason),
-    notes: /** @type {string} */ (notes),
+    preferredTime: /** @type {string} */ (preferredTime),
   };
 
   if (!fields.name || !fields.phone) return { error: "Name and phone number are required." };
@@ -72,28 +76,94 @@ export function validateAppointment(body) {
   if (fields.preferredDate && !isRealDate(fields.preferredDate)) {
     return { error: "Please choose a valid preferred date." };
   }
-  if (fields.appointmentReason.length > FIELD_LIMITS.appointmentReason) {
-    return { error: "Please choose a shorter reason for your visit." };
-  }
-  if (fields.notes.length > FIELD_LIMITS.notes) {
-    return { error: `Please keep notes under ${FIELD_LIMITS.notes} characters.` };
+  if (fields.preferredTime && !PREFERRED_TIMES.includes(fields.preferredTime)) {
+    return { error: "Please choose a preferred time from the list." };
   }
   return { fields };
 }
 
 /**
+ * Where requests go, from the app settings. The three email settings go together.
+ * @param {Record<string, string | undefined>} env
+ */
+export const deliveryFrom = (env) => ({
+  webhookUrl: env.APPOINTMENT_WEBHOOK_URL,
+  email: {
+    connectionString: env.APPOINTMENT_EMAIL_CONNECTION_STRING,
+    from: env.APPOINTMENT_EMAIL_FROM,
+    to: env.APPOINTMENT_EMAIL_TO,
+  },
+});
+
+/** @param {Uint8Array | ArrayBuffer} bytes */
+const base64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+
+/**
+ * Builds a signed request that emails the clinic through Azure Communication Services.
+ * https://learn.microsoft.com/azure/communication-services/tutorials/hmac-header-tutorial
+ * The subject carries no personal details, because subjects show in notifications and logs.
+ *
+ * @param {{ connectionString: string, from: string, to: string }} settings
+ * @param {{ name: string, phone: string, email: string, preferredDate: string, preferredTime: string }} fields
+ */
+async function emailRequest(settings, fields) {
+  const endpoint = /endpoint=([^;]+)/i.exec(settings.connectionString)?.[1];
+  const key = /accesskey=([^;]+)/i.exec(settings.connectionString)?.[1];
+  if (!endpoint || !key) throw new Error("APPOINTMENT_EMAIL_CONNECTION_STRING is not a valid connection string");
+  const url = new URL(`/emails:send?api-version=${EMAIL_API_VERSION}`, endpoint);
+  const line = (/** @type {string} */ value) => value.replace(/\s+/g, " ") || "Not given";
+  const body = JSON.stringify({
+    senderAddress: settings.from.trim(),
+    recipients: { to: settings.to.split(",").map((address) => ({ address: address.trim() })).filter((r) => r.address) },
+    content: {
+      subject: "New appointment request from the website",
+      plainText: [
+        "Someone asked for an appointment on the website. Please call them to arrange it.",
+        "",
+        `Name: ${line(fields.name)}`,
+        `Phone: ${line(fields.phone)}`,
+        `Email: ${line(fields.email)}`,
+        `Preferred date: ${line(fields.preferredDate)}`,
+        `Preferred time: ${fields.preferredTime || "Any time"}`,
+        "",
+        "Please don't discuss health details by email.",
+      ].join("\n"),
+    },
+    userEngagementTrackingDisabled: true,
+  });
+  const encoder = new TextEncoder();
+  const { subtle } = globalThis.crypto;
+  const date = new Date().toUTCString();
+  const hash = base64(await subtle.digest("SHA-256", encoder.encode(body)));
+  const secret = await subtle.importKey("raw", Uint8Array.from(atob(key), (c) => c.charCodeAt(0)), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signature = base64(await subtle.sign("HMAC", secret, encoder.encode(`POST\n${url.pathname}${url.search}\n${date};${url.host};${hash}`)));
+  return {
+    url: url.href,
+    body,
+    headers: {
+      "Content-Type": "application/json",
+      "x-ms-date": date,
+      "x-ms-content-sha256": hash,
+      Authorization: `HMAC-SHA256 SignedHeaders=x-ms-date;host;x-ms-content-sha256&Signature=${signature}`,
+    },
+  };
+}
+
+/**
  * Handles one appointment request end to end. Returns the HTTP status and JSON body to send.
- * Success is reported only after the clinic's webhook has accepted the request.
+ * Success is reported only after the email service, or the clinic's webhook, has accepted the
+ * request. If both are set up, the email is used.
  *
  * @param {object} options
  * @param {string} options.rawBody          The request body as text.
  * @param {string | null} [options.contentLength] The Content-Length header, if any.
- * @param {string | undefined} options.webhookUrl
+ * @param {string | undefined} [options.webhookUrl]
+ * @param {{ connectionString?: string, from?: string, to?: string }} [options.email]
  * @param {typeof fetch} [options.fetchImpl]
  * @param {(message: string) => void} [options.logError] Receives messages without patient data.
  * @returns {Promise<{ status: number, body: Record<string, unknown> }>}
  */
-export async function handleAppointmentRequest({ rawBody, contentLength, webhookUrl, fetchImpl = fetch, logError = () => {} }) {
+export async function handleAppointmentRequest({ rawBody, contentLength, webhookUrl, email = {}, fetchImpl = fetch, logError = () => {} }) {
   if (Number(contentLength) > MAX_BODY_BYTES || new TextEncoder().encode(rawBody).length > MAX_BODY_BYTES) {
     return fail(413, "Request is too large.");
   }
@@ -112,21 +182,31 @@ export async function handleAppointmentRequest({ rawBody, contentLength, webhook
   const result = validateAppointment(body);
   if ("error" in result) return fail(400, result.error);
 
-  if (!webhookUrl) {
-    logError("APPOINTMENT_WEBHOOK_URL is not set; the appointment request was not delivered.");
+  const { connectionString, from, to } = email;
+  const emailReady = connectionString && from && to;
+  // A half-finished email setup must not quietly send requests somewhere else.
+  if (!emailReady && (connectionString || from || to || !webhookUrl)) {
+    logError("Appointment delivery is not set up; the request was not delivered. Set all three APPOINTMENT_EMAIL_ settings, or APPOINTMENT_WEBHOOK_URL.");
     return fail(503, "Online booking is unavailable. Please call the clinic.");
   }
 
   try {
-    const response = await fetchImpl(webhookUrl, {
+    const request = emailReady
+      ? await emailRequest({ connectionString, from, to }, result.fields)
+      : {
+          url: /** @type {string} */ (webhookUrl),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...result.fields, submittedAt: new Date().toISOString() }),
+        };
+    const response = await fetchImpl(request.url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...result.fields, submittedAt: new Date().toISOString() }),
+      headers: request.headers,
+      body: request.body,
       signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
     });
-    if (!response.ok) throw new Error(`Webhook returned HTTP ${response.status}`);
+    if (!response.ok) throw new Error(`the service returned HTTP ${response.status}`);
   } catch (error) {
-    logError(`Appointment webhook delivery failed: ${error instanceof Error ? error.message : "unknown error"}`);
+    logError(`Appointment delivery failed: ${error instanceof Error ? error.message : "unknown error"}`);
     return fail(502, "We couldn't send your request. Please try again or call the clinic.");
   }
   return ok;

@@ -61,6 +61,15 @@
       ],
       "detail": ""
     },
+    "comfort": {
+      "headline": "The area is numbed first",
+      "points": [
+        "You may feel pressure and movement. Tell us if anything feels sharp.",
+        "Ask about sedation if you feel nervous."
+      ],
+      "detail": "",
+      "pending": true
+    },
     "visits": {
       "headline": "Usually 1 visit",
       "points": [

@@ -23,6 +23,22 @@ export function ToolLinks({ links }: { links: ToolLink[] }) {
   );
 }
 
+/** Beside a treatment's overview, for people who haven't decided yet. */
+export function CompareOptions({ links }: { links: PageLink[] }) {
+  if (!links.length) return null;
+  return (
+    <div className={`flex items-center gap-5 p-5 ${pt.inset}`}>
+      <Illustration name="treatmentComparison" className="hidden w-20 shrink-0 sm:block" />
+      <div>
+        <p className="font-heading text-lg font-semibold text-primary">Still deciding? Compare your options</p>
+        <div className="mt-1">
+          <PlainLinks links={links} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function PlainLinks({ links }: { links: PageLink[] }) {
   return (
     <ul className="space-y-1">

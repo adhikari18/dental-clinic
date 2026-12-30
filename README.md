@@ -52,12 +52,15 @@ Next.js exports and one managed Azure Function at `/api/appointment`.
    `AZURE_STATIC_WEB_APPS_API_TOKEN_KIND_ISLAND_0DD62CB10`. The workflow defaults
    to the Azure hostname. Set the optional `AZURE_SITE_URL` variable to override
    it with your public HTTPS origin, without a path.
-3. In the Azure app settings, set `APPOINTMENT_WEBHOOK_URL` to the clinic's
-   booking webhook. Without it, the shared API returns an error and the form
-   tells the visitor to retry or call.
+3. Agree with the clinic where booking requests go. The form asks visitors not to send Protected
+   Health Information and collects only name, phone, email, and preferred date and time. A name
+   on a dental booking request can still count as health information, so use a destination the
+   clinic has approved, with a signed business associate agreement where one is needed.
+   See [Email appointment requests](#email-appointment-requests). To use a booking service instead,
+   set `APPOINTMENT_WEBHOOK_URL`. Until one of them is set, the form tells visitors to call.
 4. Push to `main` or run **Azure Static Web Apps CI/CD** from GitHub Actions.
    After deployment, open the showcase, follow each card, reload a nested page,
-   and verify a test booking reaches the webhook.
+   and verify a test booking arrives.
 
 To build the deployment artifact locally after installing template dependencies:
 
@@ -69,6 +72,27 @@ AZURE_SITE_URL=https://your-app.azurestaticapps.net npm run build:azure
 The build writes `dist/`; [the workflow](.github/workflows/azure-static-web-apps-kind-island-0dd62cb10.yml)
 uploads it together with the managed Function in `api/`. The existing
 `npm run dev` and `npm run preview` commands still serve the standalone templates.
+
+### Email appointment requests
+
+1. In the Azure portal, create an **Email Communication Service**. Open it, choose
+   **Provision domains**, and add a free **Azure subdomain**. Its **MailFrom addresses** page shows
+   the sender, such as `DoNotReply@xxxxxxxx.azurecomm.net`.
+2. Create a **Communication Service**. Under **Email → Domains**, connect that domain. Under
+   **Keys**, copy the connection string.
+3. In the Static Web App, open **Settings → Environment variables** and add these for Production:
+
+   | Name | Value |
+   |---|---|
+   | `APPOINTMENT_EMAIL_CONNECTION_STRING` | the connection string (secret, never commit it) |
+   | `APPOINTMENT_EMAIL_FROM` | the sender address |
+   | `APPOINTMENT_EMAIL_TO` | the clinic's inbox; separate several with commas |
+
+4. Send a test booking and check that it arrives, including in the junk folder.
+
+The email holds only the name, phone, email, and preferred date and time. The free Azure subdomain
+sends at most 5 emails a minute and 10 an hour; past that, the form tells visitors to call. Connect the
+clinic's own domain before a real launch: the limits are higher and it is less likely to land in junk.
 
 ### Deploy from your computer
 

@@ -16,6 +16,20 @@
     "sourceNotes": "Teeth Whitening page; whitening article.",
     "openItems": []
   },
+  "steps": [
+    {
+      "scene": "whitening-trays-scan",
+      "caption": "Your teeth are scanned."
+    },
+    {
+      "scene": "whitening-trays-made",
+      "caption": "Trays are made to fit your teeth."
+    },
+    {
+      "scene": "whitening-trays-wear",
+      "caption": "At home, you wear the trays with gel for 30 to 60 minutes a day."
+    }
+  ],
   "details": {
     "what": {
       "headline": "Custom trays and gel to use at home",
@@ -42,6 +56,14 @@
         "You wear them for 30 to 60 minutes a day"
       ],
       "detail": ""
+    },
+    "comfort": {
+      "headline": "No numbing needed",
+      "points": [
+        "Some people feel sensitivity. If it bothers you, stop and ask us."
+      ],
+      "detail": "",
+      "pending": true
     },
     "visits": {
       "headline": "A visit to scan, and one to collect your trays",

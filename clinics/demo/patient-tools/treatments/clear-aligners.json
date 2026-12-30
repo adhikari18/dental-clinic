@@ -17,8 +17,20 @@
   },
   "steps": [
     {
-      "scene": "aligners",
+      "scene": "aligners-scan",
+      "caption": "Your teeth are scanned to plan the trays."
+    },
+    {
+      "scene": "aligners-tray",
       "caption": "Clear trays fit over the teeth. You take them out to eat, brush and floss."
+    },
+    {
+      "scene": "aligners-move",
+      "caption": "You change to a new tray every 1 to 2 weeks. Each one moves the teeth a small step."
+    },
+    {
+      "scene": "aligners-retainer",
+      "caption": "Afterward, you wear a retainer. Teeth can move back without one."
     }
   ],
   "details": {
@@ -49,6 +61,14 @@
         "You change trays at home between checks"
       ],
       "detail": ""
+    },
+    "comfort": {
+      "headline": "No numbing needed",
+      "points": [
+        "New trays can feel tight at first."
+      ],
+      "detail": "",
+      "pending": true
     },
     "visits": {
       "headline": "A check every 6 to 8 weeks",

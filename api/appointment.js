@@ -8,11 +8,11 @@ app.http("appointment", {
   methods: ["POST"],
   authLevel: "anonymous",
   async handler(request, context) {
-    const { handleAppointmentRequest } = await shared;
+    const { deliveryFrom, handleAppointmentRequest } = await shared;
     const result = await handleAppointmentRequest({
       rawBody: await request.text(),
       contentLength: request.headers.get("content-length"),
-      webhookUrl: process.env.APPOINTMENT_WEBHOOK_URL,
+      ...deliveryFrom(process.env),
       logError: (message) => context.error(message),
     });
     return { status: result.status, jsonBody: result.body };

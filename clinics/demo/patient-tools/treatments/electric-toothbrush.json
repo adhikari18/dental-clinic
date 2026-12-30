@@ -1,0 +1,138 @@
+{
+  "name": "Electric toothbrush",
+  "order": 18,
+  "situation": "Brushing at home",
+  "serviceSlug": "",
+  "aftercareSlug": "",
+  "compareWith": [
+    "manual-toothbrush"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Based on general advice on brushing. No page on this site compares toothbrushes. Reviews of studies have found a small average advantage in plaque removal for powered brushes.",
+    "openItems": [
+      "Check the statement about plaque removal."
+    ]
+  },
+  "steps": [
+    {
+      "scene": "electric-brush-place",
+      "caption": "Hold the brush head against one tooth, where it meets the gum."
+    },
+    {
+      "scene": "electric-brush-move",
+      "caption": "Let the brush do the moving, then guide it slowly to the next tooth."
+    }
+  ],
+  "details": {
+    "what": {
+      "headline": "A brush with a powered head",
+      "points": [
+        "The head spins back and forth or vibrates."
+      ],
+      "detail": ""
+    },
+    "concerns": {
+      "headline": "Removing plaque every day",
+      "points": [
+        "On average, studies find it removes a little more plaque than a manual brush."
+      ],
+      "detail": ""
+    },
+    "candidates": {
+      "headline": "Anyone, and handy if gripping or moving a brush is hard",
+      "points": [
+        "Also useful around braces."
+      ],
+      "detail": ""
+    },
+    "procedure": {
+      "headline": "The brush does the movement",
+      "points": [
+        "Hold it against each tooth",
+        "Guide it slowly along",
+        "Clean every surface"
+      ],
+      "detail": ""
+    },
+    "visits": {
+      "headline": "No visits",
+      "points": [],
+      "detail": ""
+    },
+    "comfort": {
+      "headline": "Gentle pressure is enough",
+      "points": [
+        "Pressing hard can wear teeth and gums."
+      ],
+      "detail": ""
+    },
+    "timeline": {
+      "headline": "2 minutes, twice a day",
+      "points": [
+        "Many have a built-in timer."
+      ],
+      "detail": ""
+    },
+    "recovery": {
+      "headline": "None",
+      "points": [],
+      "detail": ""
+    },
+    "durability": {
+      "headline": "Replace the head every 3 to 4 months",
+      "points": [
+        "The handle can last for years."
+      ],
+      "detail": ""
+    },
+    "maintenance": {
+      "headline": "Rinse the head, and keep the handle charged",
+      "points": [],
+      "detail": ""
+    },
+    "appearance": {
+      "headline": "Doesn't change tooth color",
+      "points": [
+        "It can lift some surface stains."
+      ],
+      "detail": ""
+    },
+    "toothStructure": {
+      "headline": "Safe with soft bristles and light pressure",
+      "points": [
+        "Some warn you when you press too hard."
+      ],
+      "detail": ""
+    },
+    "advantages": {
+      "headline": "",
+      "points": [
+        "Less effort",
+        "Often has a timer",
+        "Some have a pressure sensor"
+      ],
+      "detail": ""
+    },
+    "limitations": {
+      "headline": "",
+      "points": [
+        "Costs more",
+        "Needs charging or batteries",
+        "Replacement heads must fit the handle"
+      ],
+      "detail": ""
+    },
+    "questions": {
+      "headline": "",
+      "points": [
+        "Which type of head suits me?",
+        "Is it safe with my gums, implants or braces?"
+      ],
+      "detail": ""
+    }
+  }
+}

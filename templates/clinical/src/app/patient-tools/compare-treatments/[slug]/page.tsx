@@ -7,7 +7,7 @@ import { selectionQuery } from "@/lib/patient-tools/comparison.mjs";
 import { clinicConfig } from "@/content/clinicConfig";
 import { allComparisonSlugs, articleLinks, isPreview, visibleComparisons, visibleTreatments } from "@/content/patientTools";
 import { comparedTreatments } from "@/components/patient-tools/comparedTreatments";
-import { ComparisonTable } from "@/components/patient-tools/ComparisonTable";
+import { MainDifferences, ComparisonTable } from "@/components/patient-tools/ComparisonTable";
 import { DecisionCTA } from "@/components/patient-tools/DecisionCTA";
 import { ProcedureSteps } from "@/components/patient-tools/ProcedureSteps";
 import { DraftMarker, ReviewedBy } from "@/components/patient-tools/ReviewNote";
@@ -76,6 +76,7 @@ export default async function CuratedComparisonPage({ params }: Props) {
                   {p}
                 </p>
               ))}
+              <MainDifferences treatments={compared} />
               <div className={`mb-10 p-6 sm:p-7 ${pt.care}`}>
                 <h2 className={pt.h3}>What it often depends on</h2>
                 <p className="mt-2 max-w-3xl text-lg leading-relaxed text-charcoal">{comparison.whenItDepends}</p>

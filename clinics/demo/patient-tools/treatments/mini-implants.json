@@ -1,0 +1,148 @@
+{
+  "name": "Mini implant",
+  "order": 16,
+  "situation": "Replacing missing teeth",
+  "serviceSlug": "dental-implants",
+  "aftercareSlug": "",
+  "compareWith": [
+    "dental-implants",
+    "full-dentures"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewerName": "",
+    "reviewerCredentials": "",
+    "lastReviewed": "",
+    "sourceNotes": "Written from general dental guidance. No page on this site covers it.",
+    "openItems": [
+      "Does the clinic offer mini implants?",
+      "Check the healing time and how long they last."
+    ]
+  },
+  "steps": [
+    {
+      "scene": "mini-implant-plan",
+      "caption": "A scan shows how much bone there is, so the posts can be planned."
+    },
+    {
+      "scene": "mini-implant-posts",
+      "caption": "Narrow posts are placed in the jawbone."
+    },
+    {
+      "scene": "mini-implant-attach",
+      "caption": "A denture clips onto the tops of the posts. Some mini implants hold a small crown instead."
+    }
+  ],
+  "details": {
+    "what": {
+      "headline": "A narrower post in the jawbone",
+      "points": [
+        "Less than about 3 millimeters wide, and often made in one piece."
+      ],
+      "detail": ""
+    },
+    "concerns": {
+      "headline": "Mostly steadying a loose denture",
+      "points": [
+        "Sometimes used to replace a small tooth."
+      ],
+      "detail": ""
+    },
+    "candidates": {
+      "headline": "People whose jawbone is too narrow for a standard implant",
+      "points": [
+        "Gums still need to be healthy."
+      ],
+      "detail": ""
+    },
+    "procedure": {
+      "headline": "Posts are placed, then a denture clips on",
+      "points": [
+        "Scan and planning",
+        "Narrow posts are placed",
+        "The denture is fitted to clip onto them"
+      ],
+      "detail": ""
+    },
+    "comfort": {
+      "headline": "The area is numbed first",
+      "points": [
+        "You may feel pressure and vibration."
+      ],
+      "detail": ""
+    },
+    "visits": {
+      "headline": "Often fewer visits than a standard implant",
+      "points": [],
+      "detail": ""
+    },
+    "timeline": {
+      "headline": "Often shorter than a standard implant",
+      "points": [
+        "Some can be used soon after they are placed."
+      ],
+      "detail": ""
+    },
+    "recovery": {
+      "headline": "Often milder than a standard implant",
+      "points": [
+        "The opening in the gum is usually smaller."
+      ],
+      "detail": ""
+    },
+    "durability": {
+      "headline": "Can last for years",
+      "points": [
+        "There is less long-term research than for standard implants."
+      ],
+      "detail": ""
+    },
+    "maintenance": {
+      "headline": "Clean around each post every day",
+      "points": [
+        "Take the denture out to clean it.",
+        "The clips wear and need replacing from time to time."
+      ],
+      "detail": ""
+    },
+    "appearance": {
+      "headline": "Hidden under the denture",
+      "points": [],
+      "detail": ""
+    },
+    "toothStructure": {
+      "headline": "Neighboring teeth aren't touched",
+      "points": [
+        "Needs less bone width than a standard implant."
+      ],
+      "detail": ""
+    },
+    "advantages": {
+      "headline": "",
+      "points": [
+        "Smaller procedure",
+        "May avoid a bone graft",
+        "Can make a lower denture steadier"
+      ],
+      "detail": ""
+    },
+    "limitations": {
+      "headline": "",
+      "points": [
+        "Not as strong as a standard implant",
+        "Not suited to heavy biting forces",
+        "Several are needed to hold a denture"
+      ],
+      "detail": ""
+    },
+    "questions": {
+      "headline": "",
+      "points": [
+        "Is my bone wide enough for a standard implant?",
+        "How many would I need?",
+        "What happens if one comes loose?"
+      ],
+      "detail": ""
+    }
+  }
+}
