@@ -70,6 +70,27 @@ The build writes `dist/`; [the workflow](.github/workflows/azure-static-web-apps
 uploads it together with the managed Function in `api/`. The existing
 `npm run dev` and `npm run preview` commands still serve the standalone templates.
 
+### Deploy from your computer
+
+Use this when GitHub Actions is stuck. It needs macOS or the `SWA_CLI_DEPLOYMENT_TOKEN` variable.
+
+1. In the Azure portal, open the `dental-showcase` Static Web App and choose **Manage deployment token**.
+   Copy the token, then save it to your Keychain once. Paste it when asked; nothing shows as you type.
+
+   ```bash
+   security add-generic-password -U -a "$USER" -s dental-showcase-deploy -w
+   ```
+
+2. Commit and push to `main`, then run:
+
+   ```bash
+   npm run deploy
+   ```
+
+It runs the tests, builds the site, asks before publishing, and then checks that the new build is online.
+`npm run deploy -- --check` does the same without contacting Azure. Don't use the Azure tool's own
+`--dry-run`: it sends a request to close the environment.
+
 ## Deploy one template
 
 Each folder under `templates/` has its own `package.json`, lockfile, `.env.example`, `.gitignore` and README.

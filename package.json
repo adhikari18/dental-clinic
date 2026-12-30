@@ -7,6 +7,7 @@
     "preview": "node scripts/templates.mjs preview",
     "build": "node scripts/templates.mjs build",
     "build:azure": "node scripts/build-azure.mjs",
+    "deploy": "node scripts/deploy.mjs",
     "setup": "node scripts/templates.mjs setup && npm ci --prefix tools/aftercare-cards",
     "sync-content": "node scripts/templates.mjs sync",
     "review-pack": "node scripts/review-pack.mjs",
