@@ -94,6 +94,17 @@ The email holds only the name, phone, email, and preferred date and time. The fr
 sends at most 5 emails a minute and 10 an hour; past that, the form tells visitors to call. Connect the
 clinic's own domain before a real launch: the limits are higher and it is less likely to land in junk.
 
+### Block spam bookings with Cloudflare Turnstile
+
+1. In the Cloudflare dashboard, open **Turnstile** and add a **Managed** widget. List every address the
+   form is served from, such as `kind-island-0dd62cb10.6.azurestaticapps.net` and the clinic's domain.
+2. Put the **site key** in `turnstileSiteKey` in `clinics/demo/clinic.json`, then deploy. It is public.
+3. Then add the **secret key** to the Static Web App's environment variables as `TURNSTILE_SECRET_KEY`.
+
+Keep that order. Once the secret is set, the server refuses requests without a valid check, so a site
+that is still missing the site key couldn't take bookings. To turn it off, remove the secret first.
+Without both, the form works with only its hidden trap field. Development uses Cloudflare's test keys.
+
 ### Deploy from your computer
 
 Use this when GitHub Actions is stuck. It needs macOS or the `SWA_CLI_DEPLOYMENT_TOKEN` variable.

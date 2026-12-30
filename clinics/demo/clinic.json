@@ -37,6 +37,7 @@
     "email": "care@exampledentalclinic.com",
     "fax": "(555) 234-5680"
   },
+  "turnstileSiteKey": "0x4AAAAAAHKKz-dYO_J6IEfg",
   "urls": {
     "siteUrl": "https://www.vancedentalstudio.com",
     "googleMapsDirections": "https://maps.google.com/?q=1200+Wellness+Way+Suite+200",

@@ -42,6 +42,13 @@ export default function PrivacyPolicyPage() {
             does not ask why you want to be seen. Please do not submit any
             Protected Health Information (PHI) through this website, including
             symptoms, conditions, treatments, medications or insurance details.
+            {clinicConfig.turnstileSiteKey && (
+              <>
+                {" "}The form uses Cloudflare Turnstile to block automated spam. Cloudflare receives
+                technical information, such as your IP address and browser details, but not what you
+                type in the form.
+              </>
+            )}
           </p>
         </section>
 

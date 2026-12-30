@@ -4,6 +4,7 @@ import { useEffect, useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, AlertCircle } from "lucide-react";
 import { trackConversionEvent } from "@/lib/analytics";
+import { useTurnstile } from "@/lib/useTurnstile";
 import { FIELD_LIMITS, PREFERRED_TIMES } from "@/lib/appointmentRequest.mjs";
 
 interface FormErrors {
@@ -26,6 +27,7 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const robotCheck = useTurnstile();
   // Until the page is ready, the browser would submit the form itself and put the visitor's
   // details in the address. The button stays off until then.
   const [ready, setReady] = useState(false);
@@ -54,6 +56,7 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
     setSubmitError("");
 
     try {
+      const turnstileToken = await robotCheck.getToken();
       const response = await fetch("/api/appointment", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -63,6 +66,7 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
           email,
           preferredDate,
           preferredTime,
+          turnstileToken,
         }),
       });
       if (!response.ok) {
@@ -75,6 +79,7 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
       });
       router.push("/thank-you");
     } catch (error) {
+      robotCheck.reset();
       setSubmitError(
         (error instanceof Error && error.message) ||
           "We couldn't send your request. Please try again or call the clinic."
@@ -257,6 +262,9 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
           </div>
         </div>
       </div>
+
+      {/* Empty unless Cloudflare needs the visitor to tick a box */}
+      <div ref={robotCheck.box} />
 
       <div className="pt-2">
         <button

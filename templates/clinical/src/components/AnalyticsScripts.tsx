@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
+import { clinicConfig } from "@/content/clinicConfig";
 import { isPrivatePath } from "@/lib/patient-tools/privacy.mjs";
 
 const ga4Id = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID;
@@ -16,6 +17,8 @@ const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
  * so links between the two kinds of page load the next page in full. That way a tracked
  * page and a private page never share a document.
  *
+ * The booking form's robot check (useTurnstile) is kept off private pages the same way.
+ *
  * `basePath` is the subfolder the site is served from, if any.
  */
 export function AnalyticsScripts({ basePath }: { basePath: string }) {
@@ -23,7 +26,7 @@ export function AnalyticsScripts({ basePath }: { basePath: string }) {
   const isPrivate = isPrivatePath(pathname);
 
   useEffect(() => {
-    if (!ga4Id && !gtmId) return;
+    if (!ga4Id && !gtmId && !clinicConfig.turnstileSiteKey) return;
     const onClick = (event: MouseEvent) => {
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target instanceof Element ? event.target.closest("a") : null;
