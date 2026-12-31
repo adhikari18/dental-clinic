@@ -53,7 +53,7 @@ Next.js exports and one managed Azure Function at `/api/appointment`.
    to the Azure hostname. Set the optional `AZURE_SITE_URL` variable to override
    it with your public HTTPS origin, without a path.
 3. Agree with the clinic where booking requests go. The [Clinical booking page](templates/clinical/README.md#appointment-delivery)
-   sends requests directly to Web3Forms. The following Azure delivery settings and Turnstile
+   sends requests directly to Web3Forms. The following Azure delivery settings and hCaptcha
    verification instructions apply to the other four templates. Their forms ask visitors not to send Protected
    Health Information and collect only name, phone, email, and preferred date and time. A name
    on a dental booking request can still count as health information, so use a destination the
@@ -96,16 +96,19 @@ The email holds only the name, phone, email, and preferred date and time. The fr
 sends at most 5 emails a minute and 10 an hour; past that, the form tells visitors to call. Connect the
 clinic's own domain before a real launch: the limits are higher and it is less likely to land in junk.
 
-### Block spam bookings with Cloudflare Turnstile
+### Block spam bookings with hCaptcha
 
-1. In the Cloudflare dashboard, open **Turnstile** and add a **Managed** widget. List every address the
-   form is served from, such as `kind-island-0dd62cb10.6.azurestaticapps.net` and the clinic's domain.
-2. Put the **site key** in `turnstileSiteKey` in `clinics/demo/clinic.json`, then deploy. It is public.
-3. Then add the **secret key** to the Static Web App's environment variables as `TURNSTILE_SECRET_KEY`.
+Editorial, Bright, Serene and Bold use invisible hCaptcha. Clinical uses the one built into Web3Forms.
 
-Keep that order. Once the secret is set, the server refuses requests without a valid check, so a site
-that is still missing the site key couldn't take bookings. To turn it off, remove the secret first.
-Without both, the form works with only its hidden trap field. Development uses Cloudflare's test keys.
+1. In the hCaptcha dashboard, add a site and allow the domains the form is served from. Put its **site
+   key** in `HCAPTCHA_SITE_KEY` in `templates/editorial/src/lib/appointmentRequest.mjs`, run
+   `npm run sync-content`, and deploy. It is public.
+2. Then add the account's **secret key** to the Static Web App's environment variables as
+   `HCAPTCHA_SECRET_KEY`.
+
+Keep that order. Once the secret is set, the server refuses requests without a valid check. Until then
+it doesn't verify them, so bots can skip the check. To turn hCaptcha off, remove the secret first, then
+empty the site key. Development uses hCaptcha's test keys.
 
 ### Deploy from your computer
 

@@ -15,15 +15,18 @@ export const PREFERRED_TIMES = ["Morning", "Afternoon"];
 /** Hidden form field that people never fill in; bots that fill every field do. */
 export const HONEYPOT_FIELD = "clinic_website_url";
 
+/** The public hCaptcha key, used by the form and checked by the server. Empty turns hCaptcha off. */
+export const HCAPTCHA_SITE_KEY = "8490a2aa-474a-4118-b32e-26021b6adec8";
+
 const EMAIL_API_VERSION = "2025-09-01";
-const TURNSTILE_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
-const TURNSTILE_TOKEN_LIMIT = 2048;
+const HCAPTCHA_URL = "https://api.hcaptcha.com/siteverify";
+const HCAPTCHA_TOKEN_LIMIT = 8000;
 const WEBHOOK_TIMEOUT_MS = 10_000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 const ok = { status: 200, body: { ok: true, message: "Appointment request received. Our coordinator will contact you shortly." } };
-const NOT_CONFIRMED = "We couldn't confirm that you're not a robot. Please try again or call the clinic.";
+const NOT_CONFIRMED = "The security check didn't pass. Please try again or call the clinic.";
 const fail = (status, error) => ({ status, body: { error } });
 
 /** @param {unknown} value */
@@ -86,12 +89,22 @@ export function validateAppointment(body) {
 }
 
 /**
+ * The first address in X-Forwarded-For, without the port that Azure adds.
+ * @param {string | null | undefined} header
+ */
+function visitorAddress(header) {
+  const first = (header ?? "").split(",")[0].trim();
+  const address = first.match(/^\[([\da-f:.]+)\](?::\d+)?$/i)?.[1] ?? first.replace(/^(\d+(?:\.\d+){3}):\d+$/, "$1");
+  return /^(\d{1,3}(\.\d{1,3}){3}|[\da-f.]*:[\da-f:.]+)$/i.test(address) ? address : "";
+}
+
+/**
  * Where requests go and how they are checked, from the app settings. The three email settings go together.
  * @param {Record<string, string | undefined>} env
  */
 export const deliveryFrom = (env) => ({
   webhookUrl: env.APPOINTMENT_WEBHOOK_URL,
-  turnstileSecret: env.TURNSTILE_SECRET_KEY,
+  hcaptchaSecret: env.HCAPTCHA_SECRET_KEY,
   email: {
     connectionString: env.APPOINTMENT_EMAIL_CONNECTION_STRING,
     from: env.APPOINTMENT_EMAIL_FROM,
@@ -163,12 +176,14 @@ async function emailRequest(settings, fields) {
  * @param {string | null} [options.contentLength] The Content-Length header, if any.
  * @param {string | undefined} [options.webhookUrl]
  * @param {{ connectionString?: string, from?: string, to?: string }} [options.email]
- * @param {string | undefined} [options.turnstileSecret] When set, requests must pass Cloudflare Turnstile.
+ * @param {string | undefined} [options.hcaptchaSecret] When set, requests must pass hCaptcha.
+ * @param {string} [options.hcaptchaSiteKey]
+ * @param {string | null} [options.forwardedFor] The X-Forwarded-For header, for the visitor's address.
  * @param {typeof fetch} [options.fetchImpl]
  * @param {(message: string) => void} [options.logError] Receives messages without patient data.
  * @returns {Promise<{ status: number, body: Record<string, unknown> }>}
  */
-export async function handleAppointmentRequest({ rawBody, contentLength, webhookUrl, email = {}, turnstileSecret, fetchImpl = fetch, logError = () => {} }) {
+export async function handleAppointmentRequest({ rawBody, contentLength, webhookUrl, email = {}, hcaptchaSecret, hcaptchaSiteKey = HCAPTCHA_SITE_KEY, forwardedFor, fetchImpl = fetch, logError = () => {} }) {
   if (Number(contentLength) > MAX_BODY_BYTES || new TextEncoder().encode(rawBody).length > MAX_BODY_BYTES) {
     return fail(413, "Request is too large.");
   }
@@ -195,26 +210,31 @@ export async function handleAppointmentRequest({ rawBody, contentLength, webhook
     return fail(503, "Online booking is unavailable. Please call the clinic.");
   }
 
-  if (turnstileSecret) {
-    const token = body.turnstileToken;
-    if (typeof token !== "string" || !token || token.length > TURNSTILE_TOKEN_LIMIT) return fail(403, NOT_CONFIRMED);
+  if (hcaptchaSecret) {
+    const token = body["h-captcha-response"];
+    if (typeof token !== "string" || !token || token.length > HCAPTCHA_TOKEN_LIMIT) return fail(403, NOT_CONFIRMED);
     try {
-      // Only the proof is sent to Cloudflare, never what the visitor typed.
-      const response = await fetchImpl(TURNSTILE_URL, {
+      // Only the proof and the visitor's address go to hCaptcha, never what the visitor typed.
+      const remoteip = visitorAddress(forwardedFor);
+      const response = await fetchImpl(HCAPTCHA_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ secret: turnstileSecret, response: token }),
+        body: new URLSearchParams({
+          secret: hcaptchaSecret,
+          response: token,
+          sitekey: hcaptchaSiteKey,
+          ...(remoteip ? { remoteip } : {}),
+        }),
         signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
       });
       const answer = await response.json();
       if (answer.success !== true) {
         const codes = Array.isArray(answer["error-codes"]) ? answer["error-codes"].join(", ") : "";
         // These mean the setup is wrong, not the visitor.
-        if (/secret|internal-error|bad-request/.test(codes)) throw new Error(codes);
+        if (/secret|bad-request|remoteip|not-using-dummy-passcode/.test(codes)) throw new Error(codes);
         return fail(403, NOT_CONFIRMED);
       }
     } catch (error) {
-      logError(`Turnstile check failed: ${error instanceof Error ? error.message : "unknown error"}`);
+      logError(`hCaptcha check failed: ${error instanceof Error ? error.message : "unknown error"}`);
       return fail(502, "We couldn't send your request. Please try again or call the clinic.");
     }
   }

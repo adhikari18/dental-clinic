@@ -12,6 +12,7 @@ app.http("appointment", {
     const result = await handleAppointmentRequest({
       rawBody: await request.text(),
       contentLength: request.headers.get("content-length"),
+      forwardedFor: request.headers.get("x-forwarded-for"),
       ...deliveryFrom(process.env),
       logError: (message) => context.error(message),
     });

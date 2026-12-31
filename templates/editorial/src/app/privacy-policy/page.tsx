@@ -1,5 +1,6 @@
 import { createPageMetadata } from "@/lib/seo";
 import { clinicConfig } from "@/content/clinicConfig";
+import { HCAPTCHA_SITE_KEY } from "@/lib/appointmentRequest.mjs";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export const metadata = createPageMetadata({
@@ -42,11 +43,12 @@ export default function PrivacyPolicyPage() {
             does not ask why you want to be seen. Please do not submit any
             Protected Health Information (PHI) through this website, including
             symptoms, conditions, treatments, medications or insurance details.
-            {clinicConfig.turnstileSiteKey && (
+            {HCAPTCHA_SITE_KEY && (
               <>
-                {" "}The form uses Cloudflare Turnstile to block automated spam. Cloudflare receives
-                technical information, such as your IP address and browser details, but not what you
-                type in the form.
+                {" "}The form uses hCaptcha to block automated spam. hCaptcha receives technical
+                information, such as your IP address and browser details, but not what you type in
+                the form. See the{" "}
+                <a href="https://www.hcaptcha.com/privacy" className="underline">hCaptcha Privacy Policy</a>.
               </>
             )}
           </p>

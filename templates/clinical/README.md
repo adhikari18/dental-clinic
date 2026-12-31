@@ -23,7 +23,7 @@ To require verification on every submission, open the matching form in the
 [Web3Forms dashboard](https://app.web3forms.com/), select **Settings → Block Spam → hCaptcha**
 and save. The page uses the [Web3Forms public hCaptcha key](https://docs.web3forms.com/getting-started/customizations/spam-protection/hcaptcha)
 for the free plan. Web3Forms verifies the `h-captcha-response` token. This page does not
-use the Azure appointment API or its Turnstile settings.
+use the Azure appointment API or its hCaptcha keys.
 
 ## Deploying this template
 

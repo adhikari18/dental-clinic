@@ -169,14 +169,14 @@ test("an email that is refused fails with 502 and logs neither details nor keys"
 
 test("delivery settings come from the environment", () => {
   const env = { APPOINTMENT_EMAIL_CONNECTION_STRING: "c", APPOINTMENT_EMAIL_FROM: "f", APPOINTMENT_EMAIL_TO: "t" };
-  assert.deepEqual(deliveryFrom(env), { webhookUrl: undefined, turnstileSecret: undefined, email: { connectionString: "c", from: "f", to: "t" } });
+  assert.deepEqual(deliveryFrom(env), { webhookUrl: undefined, hcaptchaSecret: undefined, email: { connectionString: "c", from: "f", to: "t" } });
 });
 
-/** Answers Cloudflare's check with `answer` and accepts everything else, recording each call. */
-function fakeTurnstile(answer) {
+/** Answers hCaptcha's check with `answer` and accepts everything else, recording each call. */
+function fakeHcaptcha(answer) {
   const calls = [];
   const fetchImpl = async (url, init) => {
-    calls.push({ url: String(url), payload: JSON.parse(init.body) });
+    calls.push({ url: String(url), payload: init.body instanceof URLSearchParams ? Object.fromEntries(init.body) : JSON.parse(init.body) });
     if (!String(url).includes("siteverify")) return new Response(null, { status: 200 });
     if (answer === "network-error") throw new TypeError("fetch failed");
     return Response.json(answer);
@@ -184,31 +184,40 @@ function fakeTurnstile(answer) {
   return { calls, fetchImpl };
 }
 
-test("a request that passes Turnstile is delivered, and Cloudflare sees only the proof", async () => {
-  const { calls, fetchImpl } = fakeTurnstile({ success: true });
-  const result = await send({ ...valid, turnstileToken: "proof" }, { turnstileSecret: "s3cret", fetchImpl });
+test("a request that passes hCaptcha is delivered, and hCaptcha sees only the proof", async () => {
+  const { calls, fetchImpl } = fakeHcaptcha({ success: true });
+  const result = await send({ ...valid, "h-captcha-response": "proof" }, { hcaptchaSecret: "s3cret", hcaptchaSiteKey: "site", forwardedFor: "203.0.113.10:5123, 10.0.0.1", fetchImpl });
   assert.equal(result.status, 200);
   assert.equal(calls.length, 2);
-  assert.deepEqual(calls[0].payload, { secret: "s3cret", response: "proof" });
-  assert.ok(!("turnstileToken" in calls[1].payload));
+  assert.deepEqual(calls[0].payload, { secret: "s3cret", response: "proof", sitekey: "site", remoteip: "203.0.113.10" });
+  assert.ok(!("h-captcha-response" in calls[1].payload));
 });
 
-test("a request without a valid Turnstile proof is never delivered", async () => {
+test("a request without a valid hCaptcha proof is never delivered", async () => {
   const cases = [
     [{ success: true }, undefined, 403, 0],
-    [{ success: true }, "x".repeat(2049), 403, 0],
+    [{ success: true }, "x".repeat(8001), 403, 0],
     [{ success: true }, ["proof"], 403, 0],
-    [{ success: false, "error-codes": ["timeout-or-duplicate"] }, "used", 403, 1],
+    [{ success: false, "error-codes": ["already-seen-response"] }, "used", 403, 1],
     [{ success: false, "error-codes": ["invalid-input-secret"] }, "proof", 502, 1],
     ["network-error", "proof", 502, 1],
   ];
-  for (const [answer, turnstileToken, status, count] of cases) {
-    const { calls, fetchImpl } = fakeTurnstile(answer);
+  for (const [answer, proof, status, count] of cases) {
+    const { calls, fetchImpl } = fakeHcaptcha(answer);
     const errors = [];
-    const result = await send({ ...valid, turnstileToken }, { turnstileSecret: "s3cret", fetchImpl, logError: (m) => errors.push(m) });
+    const result = await send({ ...valid, "h-captcha-response": proof }, { hcaptchaSecret: "s3cret", fetchImpl, logError: (m) => errors.push(m) });
     assert.equal(result.status, status);
     assert.equal(calls.length, count);
     assert.equal(errors.length, status === 502 ? 1 : 0);
     assert.ok(!errors.join().includes("s3cret"));
+  }
+});
+
+test("only a real visitor address is passed to hCaptcha", async () => {
+  const cases = [["198.51.100.7", "198.51.100.7"], ["[2001:db8::1]:443", "2001:db8::1"], ["2001:db8::1", "2001:db8::1"], ["unknown", undefined], [null, undefined]];
+  for (const [forwardedFor, expected] of cases) {
+    const { calls, fetchImpl } = fakeHcaptcha({ success: true });
+    await send({ ...valid, "h-captcha-response": "proof" }, { hcaptchaSecret: "s3cret", forwardedFor, fetchImpl });
+    assert.equal(calls[0].payload.remoteip, expected);
   }
 });
