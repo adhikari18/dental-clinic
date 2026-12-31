@@ -1,10 +1,10 @@
 "use client";
 
-import { useRef, useState, FormEvent } from "react";
-import HCaptcha from "@hcaptcha/react-hcaptcha";
+import { useEffect, useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, AlertCircle } from "lucide-react";
 import { trackConversionEvent } from "@/lib/analytics";
+import { useHcaptcha } from "@/lib/useHcaptcha";
 import { FIELD_LIMITS, PREFERRED_TIMES } from "@/lib/appointmentRequest.mjs";
 
 // Web3Forms verifies tokens issued for this public site key on its free plan.
@@ -22,14 +22,10 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
-  const captcha = useRef<HCaptcha>(null);
-  const [captchaToken, setCaptchaToken] = useState("");
-  const [captchaError, setCaptchaError] = useState("");
-
-  const expireCaptcha = () => {
-    setCaptchaToken("");
-    setCaptchaError("The verification expired. Please complete hCaptcha again.");
-  };
+  const securityCheck = useHcaptcha(WEB3FORMS_HCAPTCHA_SITE_KEY);
+  // Until the page is ready, the browser would submit the form itself without the security check.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
 
   const validate = (): boolean => {
     const nextErrors: FormErrors = {};
@@ -46,7 +42,7 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (isSubmitting || !captchaToken || !validate()) return;
+    if (isSubmitting || !validate()) return;
     const form = e.currentTarget;
     const data = new FormData(form);
     if (data.has("botcheck")) return;
@@ -55,9 +51,15 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
       return;
     }
 
-    data.set("h-captcha-response", captchaToken);
     setIsSubmitting(true);
     setSubmitError("");
+    try {
+      data.set("h-captcha-response", await securityCheck.getToken());
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Please try again or call the clinic.");
+      setIsSubmitting(false);
+      return;
+    }
 
     try {
       const response = await fetch(form.action, {
@@ -70,10 +72,7 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
         throw new Error("Web3Forms did not accept the request.");
       }
     } catch {
-      // The previous attempt may have consumed this single-use token.
-      setCaptchaToken("");
-      captcha.current?.resetCaptcha();
-      setSubmitError("We couldn't send your request. Please complete hCaptcha again and retry, or call the clinic.");
+      setSubmitError("We couldn't send your request. Please try again or call the clinic.");
       setIsSubmitting(false);
       return;
     }
@@ -256,33 +255,10 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
         </div>
       </div>
 
-      <div className="space-y-2">
-        <p className="text-sm text-charcoal-muted">Complete hCaptcha to send your request.</p>
-        <HCaptcha
-          ref={captcha}
-          sitekey={WEB3FORMS_HCAPTCHA_SITE_KEY}
-          reCaptchaCompat={false}
-          sentry={false}
-          size="compact"
-          onVerify={(token) => {
-            setCaptchaToken(token);
-            setCaptchaError("");
-            setSubmitError("");
-          }}
-          onExpire={expireCaptcha}
-          onChalExpired={expireCaptcha}
-          onError={() => {
-            setCaptchaToken("");
-            setCaptchaError("hCaptcha is unavailable. Please refresh the page or call the clinic.");
-          }}
-        />
-        {captchaError && <p role="alert" className="text-sm text-red-700">{captchaError}</p>}
-      </div>
-
       <div className="pt-2">
         <button
           type="submit"
-          disabled={!captchaToken || isSubmitting}
+          disabled={!ready || isSubmitting}
           className="inline-flex h-13 min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primary px-8 font-heading text-base font-medium text-white shadow-sm transition-all hover:bg-primary-dark disabled:opacity-60"
         >
           <span>{isSubmitting ? "Sending..." : "Request Appointment"}</span>
@@ -290,6 +266,14 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
         </button>
       </div>
       {submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
+      <div>
+        <div ref={securityCheck.box} />
+        <p className="text-xs leading-relaxed text-charcoal-muted">
+          This site is protected by hCaptcha and its{" "}
+          <a href="https://www.hcaptcha.com/privacy" className="underline">Privacy Policy</a> and{" "}
+          <a href="https://www.hcaptcha.com/terms" className="underline">Terms of Service</a> apply.
+        </p>
+      </div>
     </form>
   );
 }

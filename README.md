@@ -98,7 +98,7 @@ clinic's own domain before a real launch: the limits are higher and it is less l
 
 ### Block spam bookings with hCaptcha
 
-Editorial, Bright, Serene and Bold use invisible hCaptcha. Clinical uses the one built into Web3Forms.
+Editorial, Bright, Serene and Bold use invisible hCaptcha, checked by our server. Clinical does too, with the key and checks of Web3Forms.
 
 1. In the hCaptcha dashboard, add a site and allow the domains the form is served from. Put its **site
    key** in `HCAPTCHA_SITE_KEY` in `templates/editorial/src/lib/appointmentRequest.mjs`, run

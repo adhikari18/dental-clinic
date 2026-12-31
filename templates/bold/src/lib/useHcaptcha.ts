@@ -9,7 +9,7 @@ import { HCAPTCHA_SITE_KEY } from "./appointmentRequest.mjs";
  * nothing. Development uses hCaptcha's public test key, which always passes.
  * https://docs.hcaptcha.com/invisible
  */
-const SITE_KEY = process.env.NODE_ENV === "development" ? "10000000-ffff-ffff-ffff-000000000001" : HCAPTCHA_SITE_KEY;
+const DEFAULT_KEY = process.env.NODE_ENV === "development" ? "10000000-ffff-ffff-ffff-000000000001" : HCAPTCHA_SITE_KEY;
 const LOAD_MS = 10_000;
 
 interface HCaptcha {
@@ -51,29 +51,30 @@ function load(): Promise<HCaptcha> {
   return loading;
 }
 
-export function useHcaptcha() {
+/** @param siteKey A form service's own key, when that service checks the result instead of our server. */
+export function useHcaptcha(siteKey = DEFAULT_KEY) {
   const box = useRef<HTMLDivElement>(null);
   const widget = useRef<string | undefined>(undefined);
 
   useEffect(() => {
-    if (!SITE_KEY) return;
+    if (!siteKey) return;
     load().catch(() => {}); // Ready by the time the form is sent. getToken reports any problem.
     return () => {
       if (widget.current !== undefined) window.hcaptcha?.remove(widget.current);
       widget.current = undefined;
     };
-  }, []);
+  }, [siteKey]);
 
   return {
     box,
-    enabled: Boolean(SITE_KEY),
+    enabled: Boolean(siteKey),
     /** The proof to send with the form. Each works once, so every try gets a new one. Throws a message for the visitor. */
     async getToken() {
-      if (!SITE_KEY) return "";
+      if (!siteKey) return "";
       try {
         const hcaptcha = await load();
         if (widget.current === undefined) {
-          widget.current = hcaptcha.render(box.current!, { sitekey: SITE_KEY, size: "invisible" });
+          widget.current = hcaptcha.render(box.current!, { sitekey: siteKey, size: "invisible" });
         } else {
           hcaptcha.reset(widget.current);
         }
