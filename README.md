@@ -52,8 +52,10 @@ Next.js exports and one managed Azure Function at `/api/appointment`.
    `AZURE_STATIC_WEB_APPS_API_TOKEN_KIND_ISLAND_0DD62CB10`. The workflow defaults
    to the Azure hostname. Set the optional `AZURE_SITE_URL` variable to override
    it with your public HTTPS origin, without a path.
-3. Agree with the clinic where booking requests go. The form asks visitors not to send Protected
-   Health Information and collects only name, phone, email, and preferred date and time. A name
+3. Agree with the clinic where booking requests go. The [Clinical booking page](templates/clinical/README.md#appointment-delivery)
+   sends requests directly to Web3Forms. The following Azure delivery settings and Turnstile
+   verification instructions apply to the other four templates. Their forms ask visitors not to send Protected
+   Health Information and collect only name, phone, email, and preferred date and time. A name
    on a dental booking request can still count as health information, so use a destination the
    clinic has approved, with a signed business associate agreement where one is needed.
    See [Email appointment requests](#email-appointment-requests). To use a booking service instead,

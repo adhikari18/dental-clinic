@@ -11,6 +11,20 @@
 - **Design files:** `src/components/*`, `src/app/page.tsx`, `src/app/services/**`, `src/app/globals.css`, `tailwind.config.ts`, `src/app/layout.tsx`.
 - **Shared content and logic** (identical in every template): `src/content`, `src/lib`, `src/app/api`, `robots.ts`, `sitemap.ts`, `public/images`. Edit them in one template and run `npm run sync-content -- --from clinical` from the repository root to copy them to the others.
 
+## Appointment delivery
+
+The booking page posts directly to Web3Forms. The public access key in
+[`AppointmentForm.tsx`](src/components/AppointmentForm.tsx) selects the destination inbox.
+Replace it with the clinic's own Web3Forms key before reusing this template.
+Test with fictional information and confirm the clinic has approved the provider and inbox
+before accepting real requests. The form includes a required scheduling message.
+
+To require verification on every submission, open the matching form in the
+[Web3Forms dashboard](https://app.web3forms.com/), select **Settings → Block Spam → hCaptcha**
+and save. The page uses the [Web3Forms public hCaptcha key](https://docs.web3forms.com/getting-started/customizations/spam-protection/hcaptcha)
+for the free plan. Web3Forms verifies the `h-captcha-response` token. This page does not
+use the Azure appointment API or its Turnstile settings.
+
 ## Deploying this template
 
 - **Azure Static Web Apps:** set `app_location` to `templates/clinical` (or the folder's path in its own repo) and `output_location` to empty; SWA detects Next.js hybrid rendering, which the `/api/appointment` route needs.
@@ -80,9 +94,6 @@ npm run build       # Static / ISR production build
    - `NEXT_PUBLIC_GTM_ID`: Google Tag Manager ID (Optional)
    - `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`: Google Search Console verification token
    - `NEXT_PUBLIC_EXTERNAL_SCHEDULER_URL`: Live practice management booking link (e.g., NexHealth, LocalMed) if available
-   - `APPOINTMENT_EMAIL_CONNECTION_STRING`, `APPOINTMENT_EMAIL_FROM`, `APPOINTMENT_EMAIL_TO`: Email appointment requests to the clinic
-   - `TURNSTILE_SECRET_KEY`: Secret for the booking form's robot check; its site key is `turnstileSiteKey` in clinic.json
-   - `APPOINTMENT_WEBHOOK_URL`: Send appointment requests to a webhook instead
 2. Push the repository to GitHub/GitLab and import into Vercel. Next.js 15 App Router routes, `sitemap.xml`, `robots.txt`, and 301 redirects in `next.config.ts` deploy automatically with zero extra configuration.
 
 ---

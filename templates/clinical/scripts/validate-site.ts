@@ -287,10 +287,22 @@ for (const id of requiredFormIds) {
 if (!formContent.includes("do not submit any Protected Health Information")) {
   fail("AppointmentForm must ask visitors not to submit Protected Health Information.");
 }
-if (/<textarea|type="file"|name="(notes|appointmentReason)"/.test(formContent)) {
+const textareas = formContent.match(/<textarea\b[^>]*>/g) ?? [];
+if (formContent.includes('action="https://api.web3forms.com/submit"')) {
+  const message = textareas[0] ?? "";
+  if (textareas.length !== 1 || !message.includes('id="scheduling-message"') ||
+      !message.includes('name="message"') || !message.includes("required") ||
+      !message.includes('aria-describedby="phi-notice"') ||
+      !formContent.includes('htmlFor="scheduling-message"')) {
+    fail("Web3Forms requires one labeled scheduling message with the privacy notice.");
+  }
+} else if (textareas.length) {
+  fail("The appointment API does not accept free-text messages.");
+}
+if (/type="file"|name="(notes|appointmentReason)"/.test(formContent)) {
   fail("AppointmentForm must not have fields that invite health details.");
 }
-pass("AppointmentForm includes explicit accessible labels, ARIA error bindings, and only non-PHI fields.");
+pass("Checked appointment form labels, scheduling fields and privacy notice.");
 
 const globalsCss = fs.readFileSync(
   path.join(process.cwd(), "src/app/globals.css"),
