@@ -1,6 +1,5 @@
 import { createPageMetadata } from "@/lib/seo";
 import { clinicConfig } from "@/content/clinicConfig";
-import { HCAPTCHA_SITE_KEY } from "@/lib/appointmentRequest.mjs";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export const metadata = createPageMetadata({
@@ -43,12 +42,19 @@ export default function PrivacyPolicyPage() {
             does not ask why you want to be seen. Please do not submit any
             Protected Health Information (PHI) through this website, including
             symptoms, conditions, treatments, medications or insurance details.
-            {HCAPTCHA_SITE_KEY && (
+          </p>
+          <p>
+            The form is handled by Formspark, which emails your request to us
+            and keeps a copy. See the{" "}
+            <a href="https://formspark.io/legal/privacy-policy" className="underline">Formspark Privacy Policy</a>.
+            {clinicConfig.turnstileSiteKey && (
               <>
-                {" "}The form uses hCaptcha to block automated spam. hCaptcha receives technical
-                information, such as your IP address and browser details, but not what you type in
-                the form. See the{" "}
-                <a href="https://www.hcaptcha.com/privacy" className="underline">hCaptcha Privacy Policy</a>.
+                {" "}Cloudflare Turnstile checks for automated spam. It receives technical information,
+                such as your IP address and browser details, but not what you type in the form. See
+                the{" "}
+                <a href="https://www.cloudflare.com/turnstile-privacy-policy/" className="underline">
+                  Cloudflare Turnstile Privacy Addendum
+                </a>.
               </>
             )}
           </p>

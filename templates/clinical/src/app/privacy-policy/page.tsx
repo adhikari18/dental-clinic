@@ -37,14 +37,26 @@ export default function PrivacyPolicyPage() {
             2. Information Collected via Appointment Request Forms
           </h2>
           <p>
-            The appointment form sends your name, phone number, email address,
-            scheduling message and any preferred date and time to Web3Forms,
-            which forwards the request by email. Please do not submit any
+            Our website appointment request form collects only your name, phone
+            number, email address (optional), and preferred date and time. It
+            does not ask why you want to be seen. Please do not submit any
             Protected Health Information (PHI) through this website, including
             symptoms, conditions, treatments, medications or insurance details.
-            {" "}The form uses hCaptcha to check for automated spam. See the{" "}
-            <a href="https://www.hcaptcha.com/privacy" className="underline">hCaptcha Privacy Policy</a>{" "}
-            for details about how it processes browser and device information.
+          </p>
+          <p>
+            The form is handled by Formspark, which emails your request to us
+            and keeps a copy. See the{" "}
+            <a href="https://formspark.io/legal/privacy-policy" className="underline">Formspark Privacy Policy</a>.
+            {clinicConfig.turnstileSiteKey && (
+              <>
+                {" "}Cloudflare Turnstile checks for automated spam. It receives technical information,
+                such as your IP address and browser details, but not what you type in the form. See
+                the{" "}
+                <a href="https://www.cloudflare.com/turnstile-privacy-policy/" className="underline">
+                  Cloudflare Turnstile Privacy Addendum
+                </a>.
+              </>
+            )}
           </p>
         </section>
 

@@ -52,14 +52,11 @@ Next.js exports and one managed Azure Function at `/api/appointment`.
    `AZURE_STATIC_WEB_APPS_API_TOKEN_KIND_ISLAND_0DD62CB10`. The workflow defaults
    to the Azure hostname. Set the optional `AZURE_SITE_URL` variable to override
    it with your public HTTPS origin, without a path.
-3. Agree with the clinic where booking requests go. The [Clinical booking page](templates/clinical/README.md#appointment-delivery)
-   sends requests directly to Web3Forms. The following Azure delivery settings and hCaptcha
-   verification instructions apply to the other four templates. Their forms ask visitors not to send Protected
-   Health Information and collect only name, phone, email, and preferred date and time. A name
-   on a dental booking request can still count as health information, so use a destination the
-   clinic has approved, with a signed business associate agreement where one is needed.
-   See [Email appointment requests](#email-appointment-requests). To use a booking service instead,
-   set `APPOINTMENT_WEBHOOK_URL`. Until one of them is set, the form tells visitors to call.
+3. Agree with the clinic where booking requests go, and set up [Formspark](#appointment-requests).
+   The forms ask visitors not to send Protected Health Information and collect only name, phone,
+   email, and preferred date and time. A name on a dental booking request can still count as health
+   information, so use a destination the clinic has approved, with a signed business associate
+   agreement where one is needed.
 4. Push to `main` or run **Azure Static Web Apps CI/CD** from GitHub Actions.
    After deployment, open the showcase, follow each card, reload a nested page,
    and verify a test booking arrives.
@@ -75,40 +72,26 @@ The build writes `dist/`; [the workflow](.github/workflows/azure-static-web-apps
 uploads it together with the managed Function in `api/`. The existing
 `npm run dev` and `npm run preview` commands still serve the standalone templates.
 
-### Email appointment requests
+### Appointment requests
 
-1. In the Azure portal, create an **Email Communication Service**. Open it, choose
-   **Provision domains**, and add a free **Azure subdomain**. Its **MailFrom addresses** page shows
-   the sender, such as `DoNotReply@xxxxxxxx.azurecomm.net`.
-2. Create a **Communication Service**. Under **Email → Domains**, connect that domain. Under
-   **Keys**, copy the connection string.
-3. In the Static Web App, open **Settings → Environment variables** and add these for Production:
+All five booking forms send to Formspark, which emails the clinic and keeps a copy in its dashboard.
+Cloudflare Turnstile blocks bots.
 
-   | Name | Value |
-   |---|---|
-   | `APPOINTMENT_EMAIL_CONNECTION_STRING` | the connection string (secret, never commit it) |
-   | `APPOINTMENT_EMAIL_FROM` | the sender address |
-   | `APPOINTMENT_EMAIL_TO` | the clinic's inbox; separate several with commas |
+1. In Formspark, create a form for the clinic and put its ID in `formsparkFormId` in
+   `clinics/demo/clinic.json`. The clinic's inbox gets the emails through the form's notification settings.
+2. In the Cloudflare dashboard, open **Turnstile** and add a widget in **Invisible** mode. List every
+   hostname the form is served from. Put the **site key** in `turnstileSiteKey` in `clinic.json`.
+3. Deploy, then open the form's settings in Formspark. Under **Spam protection → Challenge**, choose
+   **Turnstile** and paste the widget's **secret key**. Until then, bots can skip the check.
+4. Under **Allowed domains**, add the same hostnames.
+5. Under **Honeypot**, set **Custom field name** to `company_website`, the hidden field that only bots fill in.
+6. Send a test booking and check that it arrives, including in the junk folder.
 
-4. Send a test booking and check that it arrives, including in the junk folder.
+The form ID and site key are public. Never commit the secret key. Formspark's free plan covers 250
+requests in total, not per month. Development uses Cloudflare's test key, so once step 3 is done,
+Formspark rejects bookings sent from a development server.
 
-The email holds only the name, phone, email, and preferred date and time. The free Azure subdomain
-sends at most 5 emails a minute and 10 an hour; past that, the form tells visitors to call. Connect the
-clinic's own domain before a real launch: the limits are higher and it is less likely to land in junk.
-
-### Block spam bookings with hCaptcha
-
-Editorial, Bright, Serene and Bold use invisible hCaptcha, checked by our server. Clinical does too, with the key and checks of Web3Forms.
-
-1. In the hCaptcha dashboard, add a site and allow the domains the form is served from. Put its **site
-   key** in `HCAPTCHA_SITE_KEY` in `templates/editorial/src/lib/appointmentRequest.mjs`, run
-   `npm run sync-content`, and deploy. It is public.
-2. Then add the account's **secret key** to the Static Web App's environment variables as
-   `HCAPTCHA_SECRET_KEY`.
-
-Keep that order. Once the secret is set, the server refuses requests without a valid check. Until then
-it doesn't verify them, so bots can skip the check. To turn hCaptcha off, remove the secret first, then
-empty the site key. Development uses hCaptcha's test keys.
+The Azure Function at `/api/appointment` is still deployed, but the forms no longer use it.
 
 ### Deploy from your computer
 

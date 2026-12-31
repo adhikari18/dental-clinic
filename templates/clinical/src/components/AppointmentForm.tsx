@@ -4,26 +4,38 @@ import { useEffect, useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, AlertCircle } from "lucide-react";
 import { trackConversionEvent } from "@/lib/analytics";
-import { useHcaptcha } from "@/lib/useHcaptcha";
+import { clinicConfig } from "@/content/clinicConfig";
+import { useTurnstile } from "@/lib/useTurnstile";
 import { FIELD_LIMITS, PREFERRED_TIMES } from "@/lib/appointmentRequest.mjs";
 
-// Web3Forms verifies tokens issued for this public site key on its free plan.
-const WEB3FORMS_HCAPTCHA_SITE_KEY = "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
+// Formspark emails each request to the clinic. Its dashboard also keeps a copy.
+const FORM_URL = `https://submit-form.com/${clinicConfig.formsparkFormId}`;
+
+const FAILED = "We couldn't send your request. Please try again or call the clinic.";
 
 interface FormErrors {
   name?: string;
   phone?: string;
 }
 
+/**
+ * Asks only for what the clinic needs to call back. Don't add a reason for the visit, a notes box or
+ * file uploads: they invite health details, and this form isn't meant to receive any.
+ */
 export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocation?: string }) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [preferredDate, setPreferredDate] = useState("");
+  const [preferredTime, setPreferredTime] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
-  const securityCheck = useHcaptcha(WEB3FORMS_HCAPTCHA_SITE_KEY);
-  // Until the page is ready, the browser would submit the form itself without the security check.
+  const securityCheck = useTurnstile();
+  // Until the page is ready, the browser would submit the form itself and put the visitor's
+  // details in the address. The button stays off until then.
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
 
@@ -32,9 +44,9 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
     if (!name.trim() || name.trim().length < 2) {
       nextErrors.name = "Please enter your name.";
     }
-    const digits = phone.replace(/\D/g, "");
-    if (digits.length < 10 || digits.length > 15) {
-      nextErrors.phone = "Please enter a phone number with 10 to 15 digits.";
+    const cleanPhone = phone.replace(/[^\d+]/g, "");
+    if (!cleanPhone || cleanPhone.length < 10) {
+      nextErrors.phone = "Please enter a valid 10-digit phone number.";
     }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -42,58 +54,61 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (isSubmitting || !validate()) return;
-    const form = e.currentTarget;
-    const data = new FormData(form);
-    if (data.has("botcheck")) return;
-    if (!String(data.get("message") ?? "").trim()) {
-      setSubmitError("Please enter a scheduling message.");
-      return;
-    }
+    if (!validate()) return;
 
     setIsSubmitting(true);
     setSubmitError("");
-    try {
-      data.set("h-captcha-response", await securityCheck.getToken());
-    } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : "Please try again or call the clinic.");
-      setIsSubmitting(false);
-      return;
-    }
 
     try {
-      const response = await fetch(form.action, {
+      const turnstileToken = await securityCheck.getToken();
+      const response = await fetch(FORM_URL, {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body: data,
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          Name: name.trim(),
+          Phone: phone.trim(),
+          // Formspark uses this field for the reply address.
+          ...(email.trim() ? { Email: email.trim() } : {}),
+          "Preferred date": preferredDate || "Any date",
+          "Preferred time": preferredTime || "Any time",
+          "_email.subject": "New appointment request",
+          "cf-turnstile-response": turnstileToken,
+          ...(honeypot ? { company_website: honeypot } : {}),
+        }),
         signal: AbortSignal.timeout(15_000),
       });
-      if (!response.ok || (await response.json())?.success !== true) {
-        throw new Error("Web3Forms did not accept the request.");
+      if (!response.ok) {
+        // 403 means Turnstile or Formspark's spam filter turned the request down.
+        throw new Error(
+          response.status === 403
+            ? "Your request was blocked by our spam check. Please try again or call the clinic."
+            : FAILED
+        );
       }
-    } catch {
-      setSubmitError("We couldn't send your request. Please try again or call the clinic.");
+      // Count the conversion only once the clinic has actually received the request.
+      trackConversionEvent("appointment_form_submit", {
+        ui_location: uiLocation,
+      });
+      router.push("/thank-you");
+    } catch (error) {
+      securityCheck.reset();
+      // Browser errors, such as a lost connection or a timeout, aren't written for visitors.
+      setSubmitError(error instanceof Error && error.constructor === Error ? error.message : FAILED);
       setIsSubmitting(false);
-      return;
     }
-
-    trackConversionEvent("appointment_form_submit", { ui_location: uiLocation });
-    router.push("/thank-you");
   };
 
   const todayIso = new Date().toISOString().split("T")[0];
 
   return (
     <form
-      action="https://api.web3forms.com/submit"
       onSubmit={handleSubmit}
       method="post"
+      noValidate
       aria-describedby="phi-notice"
       aria-label="Request a Dental Appointment"
       className="rounded-3xl bg-surface-white p-7 sm:p-10 border border-surface-sand/80 shadow-sm space-y-6"
     >
-      <input type="hidden" name="access_key" value="2a0a96bc-e347-49c2-978e-c000e3853587" />
-      <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
       <div className="border-b border-surface-sand/70 pb-4">
         <h2 className="font-heading text-2xl font-semibold text-primary">
           Request an Appointment
@@ -103,11 +118,25 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
         </p>
       </div>
 
+      {/* Honeypot: people never see it. Formspark rejects requests that fill it in; the name must match its Honeypot setting. */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="company_website">Leave this field blank</label>
+        <input
+          id="company_website"
+          name="company_website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
+
       <div id="phi-notice" className="rounded-2xl border border-surface-sand bg-surface-soft p-4 text-sm leading-relaxed text-charcoal">
         <p className="font-semibold">Please do not submit any Protected Health Information (PHI).</p>
         <p className="mt-1">
-          Web3Forms forwards your request by email. Leave out symptoms, conditions, treatments,
-          medications and insurance details.
+          Leave out symptoms, conditions, treatments, medications and insurance details. We&apos;ll talk about
+          those with you when we call.
         </p>
       </div>
 
@@ -185,15 +214,16 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
               htmlFor="patient-email"
               className="block font-heading text-sm font-medium text-primary mb-1.5"
             >
-              Email Address <span className="text-red-600" aria-hidden="true">*</span>
+              Email Address
             </label>
             <input
               id="patient-email"
               name="email"
               maxLength={FIELD_LIMITS.email}
               type="email"
-              required
               autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               placeholder="jane@example.com"
               className="block h-12 w-full rounded-2xl border border-surface-sand bg-surface-soft/40 px-4 text-base text-charcoal placeholder:text-charcoal-subtle/50 focus:border-primary focus:bg-surface-white focus:outline-none transition-colors"
             />
@@ -213,6 +243,8 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
               name="preferredDate"
               type="date"
               min={todayIso}
+              value={preferredDate}
+              onChange={(e) => setPreferredDate(e.target.value)}
               className="block h-12 w-full rounded-2xl border border-surface-sand bg-surface-soft/40 px-4 text-base text-charcoal focus:border-primary focus:bg-surface-white focus:outline-none transition-colors"
             />
           </div>
@@ -226,6 +258,8 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
             <select
               id="preferred-time"
               name="preferredTime"
+              value={preferredTime}
+              onChange={(e) => setPreferredTime(e.target.value)}
               className="block h-12 w-full rounded-2xl border border-surface-sand bg-surface-soft/40 px-4 text-base text-charcoal focus:border-primary focus:bg-surface-white focus:outline-none transition-colors"
             >
               <option value="">Any time</option>
@@ -237,23 +271,10 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
             </select>
           </div>
         </div>
-
-        <div>
-          <label htmlFor="scheduling-message" className="block font-heading text-sm font-medium text-primary mb-1.5">
-            Scheduling Message <span className="text-red-600" aria-hidden="true">*</span>
-          </label>
-          <textarea
-            id="scheduling-message"
-            name="message"
-            required
-            rows={3}
-            maxLength={300}
-            aria-describedby="phi-notice"
-            placeholder="For example, Tuesdays after 2 pm work best."
-            className="block w-full rounded-2xl border border-surface-sand bg-surface-soft/40 px-4 py-3 text-base text-charcoal placeholder:text-charcoal-subtle/50 focus:border-primary focus:bg-surface-white focus:outline-none transition-colors"
-          />
-        </div>
       </div>
+
+      {/* Empty unless Cloudflare needs the visitor to tick a box, which Invisible mode never does */}
+      <div ref={securityCheck.box} />
 
       <div className="pt-2">
         <button
@@ -266,14 +287,6 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
         </button>
       </div>
       {submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
-      <div>
-        <div ref={securityCheck.box} />
-        <p className="text-xs leading-relaxed text-charcoal-muted">
-          This site is protected by hCaptcha and its{" "}
-          <a href="https://www.hcaptcha.com/privacy" className="underline">Privacy Policy</a> and{" "}
-          <a href="https://www.hcaptcha.com/terms" className="underline">Terms of Service</a> apply.
-        </p>
-      </div>
     </form>
   );
 }

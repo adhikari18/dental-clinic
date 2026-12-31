@@ -4,8 +4,14 @@ import { useEffect, useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, AlertCircle } from "lucide-react";
 import { trackConversionEvent } from "@/lib/analytics";
-import { useHcaptcha } from "@/lib/useHcaptcha";
+import { clinicConfig } from "@/content/clinicConfig";
+import { useTurnstile } from "@/lib/useTurnstile";
 import { FIELD_LIMITS, PREFERRED_TIMES } from "@/lib/appointmentRequest.mjs";
+
+// Formspark emails each request to the clinic. Its dashboard also keeps a copy.
+const FORM_URL = `https://submit-form.com/${clinicConfig.formsparkFormId}`;
+
+const FAILED = "We couldn't send your request. Please try again or call the clinic.";
 
 interface FormErrors {
   name?: string;
@@ -27,7 +33,7 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
-  const securityCheck = useHcaptcha();
+  const securityCheck = useTurnstile();
   // Until the page is ready, the browser would submit the form itself and put the visitor's
   // details in the address. The button stays off until then.
   const [ready, setReady] = useState(false);
@@ -48,30 +54,36 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (honeypot) return;
-
     if (!validate()) return;
 
     setIsSubmitting(true);
     setSubmitError("");
 
     try {
-      const captchaToken = await securityCheck.getToken();
-      const response = await fetch("/api/appointment", {
+      const turnstileToken = await securityCheck.getToken();
+      const response = await fetch(FORM_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          name,
-          phone,
-          email,
-          preferredDate,
-          preferredTime,
-          "h-captcha-response": captchaToken,
+          Name: name.trim(),
+          Phone: phone.trim(),
+          // Formspark uses this field for the reply address.
+          ...(email.trim() ? { Email: email.trim() } : {}),
+          "Preferred date": preferredDate || "Any date",
+          "Preferred time": preferredTime || "Any time",
+          "_email.subject": "New appointment request",
+          "cf-turnstile-response": turnstileToken,
+          ...(honeypot ? { company_website: honeypot } : {}),
         }),
+        signal: AbortSignal.timeout(15_000),
       });
       if (!response.ok) {
-        const data: { error?: unknown } | null = await response.json().catch(() => null);
-        throw new Error(typeof data?.error === "string" ? data.error : "");
+        // 403 means Turnstile or Formspark's spam filter turned the request down.
+        throw new Error(
+          response.status === 403
+            ? "Your request was blocked by our spam check. Please try again or call the clinic."
+            : FAILED
+        );
       }
       // Count the conversion only once the clinic has actually received the request.
       trackConversionEvent("appointment_form_submit", {
@@ -79,10 +91,9 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
       });
       router.push("/thank-you");
     } catch (error) {
-      setSubmitError(
-        (error instanceof Error && error.message) ||
-          "We couldn't send your request. Please try again or call the clinic."
-      );
+      securityCheck.reset();
+      // Browser errors, such as a lost connection or a timeout, aren't written for visitors.
+      setSubmitError(error instanceof Error && error.constructor === Error ? error.message : FAILED);
       setIsSubmitting(false);
     }
   };
@@ -107,12 +118,12 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
         </p>
       </div>
 
-      {/* Honeypot field */}
+      {/* Honeypot: people never see it. Formspark rejects requests that fill it in; the name must match its Honeypot setting. */}
       <div className="hidden" aria-hidden="true">
-        <label htmlFor="clinic_website_url">Leave this field blank</label>
+        <label htmlFor="company_website">Leave this field blank</label>
         <input
-          id="clinic_website_url"
-          name="clinic_website_url"
+          id="company_website"
+          name="company_website"
           type="text"
           tabIndex={-1}
           autoComplete="off"
@@ -262,6 +273,9 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
         </div>
       </div>
 
+      {/* Empty unless Cloudflare needs the visitor to tick a box, which Invisible mode never does */}
+      <div ref={securityCheck.box} />
+
       <div className="pt-2">
         <button
           type="submit"
@@ -273,16 +287,6 @@ export function AppointmentForm({ uiLocation = "appointment_page" }: { uiLocatio
         </button>
       </div>
       {submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
-      {securityCheck.enabled && (
-        <div>
-          <div ref={securityCheck.box} />
-          <p className="text-xs leading-relaxed text-charcoal-muted">
-            This site is protected by hCaptcha and its{" "}
-            <a href="https://www.hcaptcha.com/privacy" className="underline">Privacy Policy</a> and{" "}
-            <a href="https://www.hcaptcha.com/terms" className="underline">Terms of Service</a> apply.
-          </p>
-        </div>
-      )}
     </form>
   );
 }

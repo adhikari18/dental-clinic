@@ -13,17 +13,7 @@
 
 ## Appointment delivery
 
-The booking page posts directly to Web3Forms. The public access key in
-[`AppointmentForm.tsx`](src/components/AppointmentForm.tsx) selects the destination inbox.
-Replace it with the clinic's own Web3Forms key before reusing this template.
-Test with fictional information and confirm the clinic has approved the provider and inbox
-before accepting real requests. The form includes a required scheduling message.
-
-To require verification on every submission, open the matching form in the
-[Web3Forms dashboard](https://app.web3forms.com/), select **Settings → Block Spam → hCaptcha**
-and save. The page uses the [Web3Forms public hCaptcha key](https://docs.web3forms.com/getting-started/customizations/spam-protection/hcaptcha)
-for the free plan. Web3Forms verifies the `h-captcha-response` token. This page does not
-use the Azure appointment API or its hCaptcha keys.
+The booking form sends to Formspark. See "Appointment requests" in the [root README](../../README.md#appointment-requests).
 
 ## Deploying this template
 
